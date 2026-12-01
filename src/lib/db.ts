@@ -20,6 +20,12 @@ export const dbPool =
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0,
+    // Stale Connection Guard
+    maxIdle: 5,
+    idleTimeout: 60_000,
+    enableKeepAlive: true,
+    keepAliveInitialDelay: 10_000,
+    connectTimeout: 10_000,
   });
 
 if (process.env.NODE_ENV !== "production") {

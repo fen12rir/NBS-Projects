@@ -126,6 +126,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           setIsLoading(false);
           return;
         }
+      } else if (res.status === 401) {
+        // Rejected Session Cleanup
+        clearClientAuthStorage();
+        setUser(null);
+        setIsDemoMode(false);
+        setIsLoading(false);
+        return;
       }
     } catch {
       // Network or API failure

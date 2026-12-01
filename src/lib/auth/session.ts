@@ -1,6 +1,7 @@
 import crypto from "crypto";
 import { cookies } from "next/headers";
 import { query, ensurePosCredentialColumns, generatePosCredentials } from "@/lib/db";
+import { isDemoAccessEnabled } from "./demo-access";
 import { AuthSessionUser } from "./types";
 
 export const SESSION_COOKIE_NAME = "nbs_session";
@@ -44,13 +45,8 @@ export async function createSession(
   const ttlSeconds = getSessionTtlSeconds();
   const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
 
-  // Purge any expired sessions
-  try {
-    await query("DELETE FROM sessions WHERE expires_at < NOW()");
-    lastExpiredSessionPurge = Date.now();
-  } catch {
-    // Non-fatal
-  }
+  // Expired Session Purge
+  void purgeExpiredSessions();
 
   // If single session setting is enabled, purge prior sessions for this user
   try {
@@ -113,6 +109,9 @@ export async function getSessionUser(rawToken?: string): Promise<SessionVerifica
 
   // 1. Check for Demo Admin Session
   if (token === "demo-admin-token" || demoMode === "admin") {
+    if (!(await isDemoAccessEnabled())) {
+      return { user: null, error: "NO_SESSION", message: "Instant Demo Access has been disabled." };
+    }
     const adminUser: AuthSessionUser = {
       id: "demo-admin-001",
       fullName: "System Administrator (Demo Admin)",
@@ -134,6 +133,9 @@ export async function getSessionUser(rawToken?: string): Promise<SessionVerifica
 
   // 2. Check for Demo Trainee Session
   if (token === "demo-trainee-token" || demoMode === "trainee") {
+    if (!(await isDemoAccessEnabled())) {
+      return { user: null, error: "NO_SESSION", message: "Instant Demo Access has been disabled." };
+    }
     const traineeUser: AuthSessionUser = {
       id: "demo-cashier-001",
       fullName: "Maria Santos (Demo Trainee)",
@@ -286,8 +288,8 @@ export async function getSessionUser(rawToken?: string): Promise<SessionVerifica
 
     return { user };
   } catch (error: any) {
-    // If DB is offline and token was not found, check if it's demo
-    if (token && token.includes("demo")) {
+    // Offline Demo Fallback
+    if (token && token.includes("demo") && (await isDemoAccessEnabled())) {
       return {
         user: {
           id: "demo-cashier-001",
