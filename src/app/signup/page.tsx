@@ -223,7 +223,7 @@ export default function SignupPage() {
             </div>
             <div>
               <h1 className="text-xl font-bold tracking-tight text-slate-900">
-                Trainee Sign Up
+                {inviteInfo ? `${inviteInfo.roleLabel} Sign Up` : "Trainee Sign Up"}
               </h1>
               <p className="text-xs text-slate-500 font-medium">
                 National Book Store Cashier POS Training Portal
@@ -244,18 +244,30 @@ export default function SignupPage() {
                 </h2>
                 <div className="mt-2 text-sm text-gray-600 space-y-2">
                   <p>
-                    Your trainee account registration has been submitted successfully for{" "}
+                    Your {inviteInfo ? inviteInfo.roleLabel : "trainee"} account registration has been submitted successfully for{" "}
                     <strong className="text-gray-900">{formData.fullName}</strong>.
                   </p>
                   <div className="bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 text-left font-mono">
                     <div className="font-bold text-amber-950 uppercase mb-1 flex items-center space-x-1.5">
                       <ShieldCheck className="w-4 h-4 text-amber-700" />
-                      <span>Next Steps for Branch Approval</span>
+                      <span>
+                        {inviteInfo ? "Next Steps for Super Admin Approval" : "Next Steps for Branch Approval"}
+                      </span>
                     </div>
                     <ul className="list-disc pl-4 space-y-1">
-                      <li>Assigned Branch: <strong>{formData.branchCode} - {successInfo.branchName}</strong></li>
+                      <li>
+                        {inviteInfo && (inviteInfo.role === "hr" || inviteInfo.role === "super_admin") ? (
+                          <>Assigned Scope: <strong>All NBS Branches</strong></>
+                        ) : (
+                          <>Assigned Branch: <strong>{formData.branchCode} - {successInfo.branchName}</strong></>
+                        )}
+                      </li>
                       <li>Status: <strong>Pending Administrator Verification</strong></li>
-                      <li>Your branch manager or training supervisor will review and approve your account.</li>
+                      <li>
+                        {inviteInfo
+                          ? "The Super Administrator will review and approve your staff account."
+                          : "Your branch manager or training supervisor will review and approve your account."}
+                      </li>
                     </ul>
                   </div>
                   <p className="text-xs text-gray-500">
@@ -276,6 +288,31 @@ export default function SignupPage() {
           ) : (
             /* Registration Form */
             <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Staff Invite Banner */}
+              {inviteInfo && (
+                <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-900 text-xs flex items-start space-x-2">
+                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold">
+                      Staff Invitation: Registering as {inviteInfo.roleLabel}
+                    </div>
+                    <div className="text-[11px] text-indigo-700 mt-0.5">
+                      Complete the form below. Your account will be sent to the Super Admin for approval.
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {inviteError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-start space-x-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold">Invitation Link Issue</div>
+                    <div className="text-[11px] mt-0.5">{inviteError}</div>
+                  </div>
+                </div>
+              )}
+
               {errorMessage && (
                 <div className="p-3 bg-red-50 border border-red-300 text-red-700 text-xs flex items-start space-x-2">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -345,31 +382,6 @@ export default function SignupPage() {
                   Philippine mobile number (11 digits e.g. 09XXXXXXXXX)
                 </p>
               </div>
-
-              {/* Staff Invite Banner */}
-              {inviteInfo && (
-                <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-900 text-xs flex items-start space-x-2">
-                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-bold">
-                      Staff Invitation: Registering as {inviteInfo.roleLabel}
-                    </div>
-                    <div className="text-[11px] text-indigo-700 mt-0.5">
-                      Complete the form below. Your account will be sent to the Super Admin for approval.
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {inviteError && (
-                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-start space-x-2">
-                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-bold">Invitation Link Issue</div>
-                    <div className="text-[11px] mt-0.5">{inviteError}</div>
-                  </div>
-                </div>
-              )}
 
               {/* Branch Assigned */}
               <div>
@@ -472,7 +484,11 @@ export default function SignupPage() {
                 disabled={isLoading}
                 className="w-full font-semibold py-2.5 mt-2 bg-[#E4002B] hover:bg-[#C30024] text-white"
               >
-                {isLoading ? "Submitting Sign Up..." : "Register Trainee Account"}
+                {isLoading
+                  ? "Submitting Sign Up..."
+                  : inviteInfo
+                  ? `Register ${inviteInfo.roleLabel} Account`
+                  : "Register Trainee Account"}
               </Button>
 
               <div className="text-center pt-3 border-t border-slate-100 text-xs text-slate-600">
