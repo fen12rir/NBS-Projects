@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -67,13 +67,16 @@ function shiftDateIso(baseIso: string, deltaDays: number): string {
   }).format(dt);
 }
 
+const EMPTY_BRANCHES: string[] = [];
+
 export function SendHrReportModal({
   isOpen,
   onClose,
-  selectedBranches = [],
+  selectedBranches = EMPTY_BRANCHES,
   initialDateFrom,
   initialDateTo,
 }: SendHrReportModalProps) {
+  const branchesKey = selectedBranches.join(",");
   const [dateFrom, setDateFrom] = useState<string>(
     () => initialDateFrom || getTodayManilaIso()
   );
@@ -92,9 +95,9 @@ export function SendHrReportModal({
       if (initialDateTo || initialDateFrom) {
         setDateTo(initialDateTo || initialDateFrom || getTodayManilaIso());
       }
-      setUseAllBranches(selectedBranches.length === 0);
+      setUseAllBranches(!branchesKey);
     }
-  }, [isOpen, initialDateFrom, initialDateTo, selectedBranches.length]);
+  }, [isOpen, initialDateFrom, initialDateTo, branchesKey]);
 
   const [participants, setParticipants] = useState<ReportParticipant[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -115,7 +118,7 @@ export function SendHrReportModal({
   const [signatureTitle, setSignatureTitle] = useState("IT Training & LMS Consultant");
   const [attachCsv, setAttachCsv] = useState(true);
   const [saveDefaults, setSaveDefaults] = useState(true);
-  const [defaultsLoaded, setDefaultsLoaded] = useState(false);
+  const defaultsLoadedRef = useRef(false);
 
   const [isLoading, setIsLoading] = useState(false);
   const [isSending, setIsSending] = useState(false);
@@ -133,8 +136,8 @@ export function SendHrReportModal({
         dateTo,
         mode: attemptMode,
       });
-      if (!useAllBranches && selectedBranches.length > 0) {
-        params.set("branches", selectedBranches.join(","));
+      if (!useAllBranches && branchesKey) {
+        params.set("branches", branchesKey);
       }
       const res = await fetch(`/api/admin/reports/exam-results?${params.toString()}`, {
         cache: "no-store",
@@ -153,7 +156,7 @@ export function SendHrReportModal({
       setSmtpConfigured(Boolean(data.smtpConfigured));
       setIsDemo(Boolean(data.isDemo));
 
-      if (!defaultsLoaded && data.defaults) {
+      if (!defaultsLoadedRef.current && data.defaults) {
         setRecipients(data.defaults.recipients || "");
         setCc(data.defaults.cc || "");
         setGreeting(data.defaults.greeting || "Good day, Ms. Hya and Team!");
@@ -162,14 +165,14 @@ export function SendHrReportModal({
         setSignatureTitle(
           data.defaults.signatureTitle ?? "IT Training & LMS Consultant"
         );
-        setDefaultsLoaded(true);
+        defaultsLoadedRef.current = true;
       }
     } catch (err: any) {
       setErrorMessage(err.message || "Unable to fetch exam results.");
     } finally {
       setIsLoading(false);
     }
-  }, [isOpen, dateFrom, dateTo, attemptMode, useAllBranches, selectedBranches, defaultsLoaded]);
+  }, [isOpen, dateFrom, dateTo, attemptMode, useAllBranches, branchesKey]);
 
   useEffect(() => {
     if (isOpen) {
