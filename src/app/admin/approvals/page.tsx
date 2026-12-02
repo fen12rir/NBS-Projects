@@ -28,6 +28,7 @@ interface PendingTrainee {
   branchCode: string;
   branchName: string;
   branchRegion: string;
+  role?: "trainee" | "branch_admin" | "hr" | "super_admin";
   status: string;
   createdAt: string;
 }
@@ -366,7 +367,26 @@ export default function AdminApprovalsPage() {
                         />
                       </td>
                       <td className="py-3 px-3">
-                        <div className="font-bold text-gray-900 text-sm">{t.fullName}</div>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-bold text-gray-900 text-sm">{t.fullName}</span>
+                          {t.role && t.role !== "trainee" && (
+                            <span
+                              className={`px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase leading-none ${
+                                t.role === "super_admin"
+                                  ? "bg-slate-900 text-white"
+                                  : t.role === "hr"
+                                  ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                                  : "bg-blue-50 text-blue-700 border border-blue-200"
+                              }`}
+                            >
+                              {t.role === "super_admin"
+                                ? "SUPER ADMIN"
+                                : t.role === "hr"
+                                ? "HR PARTNER"
+                                : "BRANCH ADMIN"}
+                            </span>
+                          )}
+                        </div>
                         <div className="text-[10px] text-gray-400 font-mono">ID: {t.id}</div>
                       </td>
                       <td className="py-3 px-3">

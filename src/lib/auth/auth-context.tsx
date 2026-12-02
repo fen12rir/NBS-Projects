@@ -10,6 +10,7 @@ export interface SignupData {
   branchCode: string;
   password: string;
   confirmPassword: string;
+  inviteToken?: string;
 }
 
 interface AuthContextType {

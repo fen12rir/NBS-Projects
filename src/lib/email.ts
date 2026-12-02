@@ -453,20 +453,52 @@ export async function sendHrExamReportEmail(
     const tableRowsHtml = params.rows
       .map(
         (r) => `
-          <tr>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a;">${escapeHtml(r.participantName)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a;">${escapeHtml(r.branchAssigned)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.dateDisplay)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.timeDisplay)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: right; white-space: nowrap;">${escapeHtml(r.scoreDisplay)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: right; white-space: nowrap;">${escapeHtml(r.ratingDisplay)}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; color: ${r.passed ? "#1d4ed8" : "#dc2626"};">${r.passed ? "PASSED" : "FAILED"}</td>
-            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.trainorName)}</td>
+          <tr class="hr-row">
+            <td class="hr-cell" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; word-break: break-word;"><span class="m-lbl" style="display: none; mso-hide: all;">Participant: </span>${escapeHtml(r.participantName)}</td>
+            <td class="hr-cell" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; word-break: break-word;"><span class="m-lbl" style="display: none; mso-hide: all;">Branch: </span>${escapeHtml(r.branchAssigned)}</td>
+            <td class="hr-cell hr-center" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; text-align: center;"><span class="m-lbl" style="display: none; mso-hide: all;">Date: </span>${escapeHtml(r.dateDisplay)}</td>
+            <td class="hr-cell hr-center" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; text-align: center;"><span class="m-lbl" style="display: none; mso-hide: all;">Time: </span>${escapeHtml(r.timeDisplay)}</td>
+            <td class="hr-cell hr-right" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; text-align: right;"><span class="m-lbl" style="display: none; mso-hide: all;">Score: </span>${escapeHtml(r.scoreDisplay)}</td>
+            <td class="hr-cell hr-right" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; text-align: right;"><span class="m-lbl" style="display: none; mso-hide: all;">Rating: </span>${escapeHtml(r.ratingDisplay)}</td>
+            <td class="hr-cell hr-center" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; font-weight: 700; text-align: center; color: ${r.passed ? "#1d4ed8" : "#dc2626"};"><span class="m-lbl" style="display: none; mso-hide: all; color: #0f172a;">Status: </span>${r.passed ? "PASSED" : "FAILED"}</td>
+            <td class="hr-cell hr-center" style="border: 1px solid #475569; padding: 6px 8px; font-size: 12px; color: #0f172a; text-align: center;"><span class="m-lbl" style="display: none; mso-hide: all;">Trainor: </span>${escapeHtml(r.trainorName)}</td>
           </tr>`
       )
       .join("");
 
     const html = `
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <style>
+          @media only screen and (max-width: 640px) {
+            .hr-table, .hr-table tbody { display: block !important; width: 100% !important; }
+            .hr-table thead { display: none !important; }
+            .hr-row {
+              display: block !important;
+              width: 100% !important;
+              margin-bottom: 12px !important;
+              border: 1px solid #94a3b8 !important;
+              border-radius: 6px !important;
+              background-color: #f8fafc !important;
+              overflow: hidden !important;
+            }
+            .hr-cell {
+              display: block !important;
+              width: auto !important;
+              border: none !important;
+              border-bottom: 1px solid #e2e8f0 !important;
+              text-align: left !important;
+              padding: 6px 10px !important;
+              font-size: 13px !important;
+            }
+            .hr-cell:last-child { border-bottom: none !important; }
+            .m-lbl { display: inline !important; font-weight: 700 !important; color: #475569 !important; }
+          }
+        </style>
+      </head>
+      <body style="margin: 0; padding: 0;">
       <div style="font-family: Arial, Helvetica, sans-serif; color: #1e293b; font-size: 14px; line-height: 1.6; max-width: 920px;">
         <p style="margin: 0 0 16px 0;">${escapeHtml(params.greeting)}</p>
         <p style="margin: 0 0 16px 0;">
@@ -478,18 +510,18 @@ export async function sendHrExamReportEmail(
         <p style="margin: 0 0 16px 0;">If you have any questions or concerns, please feel free to reach out.</p>
         <p style="margin: 0 0 12px 0;">Thank you!</p>
 
-        <div style="overflow-x: auto; margin: 0 0 24px 0;">
-          <table cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%; min-width: 720px; font-family: Arial, Helvetica, sans-serif;">
+        <div style="width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 24px 0;">
+          <table class="hr-table" cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%; font-family: Arial, Helvetica, sans-serif;">
             <thead>
               <tr style="background-color: #cbd5e1;">
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">PARTICIPANTS</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">BRANCH ASSIGNED</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">DATE</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TIME</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">SCORE</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">RATING</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">STATUS</th>
-                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TRAINOR</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">PARTICIPANTS</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">BRANCH ASSIGNED</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">DATE</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TIME</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">SCORE</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">RATING</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">STATUS</th>
+                <th style="border: 1px solid #475569; padding: 7px 8px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TRAINOR</th>
               </tr>
             </thead>
             <tbody>
@@ -502,6 +534,8 @@ export async function sendHrExamReportEmail(
         <p style="margin: 2px 0 0 0; font-weight: 700; color: #0f172a;">${escapeHtml(params.signatureName)}</p>
         ${params.signatureTitle ? `<p style="margin: 0; color: #334155; font-size: 13px;">${escapeHtml(params.signatureTitle)}</p>` : ""}
       </div>
+      </body>
+      </html>
     `;
 
     const attachments = params.attachCsv

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { AdminShell } from "@/components/admin/admin-shell";
 import { useAuth } from "@/lib/auth/auth-context";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,10 @@ import {
   RotateCcw,
   Trash2,
   Eye,
-  EyeOff
+  EyeOff,
+  Link2,
+  ChevronDown,
+  Copy
 } from "lucide-react";
 
 interface AdminAccount {
@@ -58,6 +61,82 @@ export default function AdminAccountsPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+
+  // Staff Invite Link State
+  const [inviteMenuOpen, setInviteMenuOpen] = useState(false);
+  const [isGeneratingInvite, setIsGeneratingInvite] = useState(false);
+  const [generatedInvite, setGeneratedInvite] = useState<{
+    roleLabel: string;
+    url: string;
+    expiresAt: string;
+  } | null>(null);
+  const inviteMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!inviteMenuOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (inviteMenuRef.current && !inviteMenuRef.current.contains(e.target as Node)) {
+        setInviteMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, [inviteMenuOpen]);
+
+  const copyTextToClipboard = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return copied;
+    } catch {
+      return false;
+    }
+  };
+
+  const handleGenerateInviteLink = async (role: "branch_admin" | "hr" | "super_admin") => {
+    setInviteMenuOpen(false);
+    setIsGeneratingInvite(true);
+    setErrorMessage(null);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/admin/accounts/invite", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ role }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to generate invite link.");
+
+      const fullUrl = `${window.location.origin}${data.path}`;
+      const copied = await copyTextToClipboard(fullUrl);
+      setGeneratedInvite({
+        roleLabel: data.roleLabel,
+        url: fullUrl,
+        expiresAt: data.expiresAt,
+      });
+      setFeedback(
+        copied
+          ? `${data.roleLabel} registration link copied to clipboard! Share it with the staff member; once registered, you can approve or reject them in Pending Approvals.`
+          : `${data.roleLabel} registration link generated below. Click Copy to share it.`
+      );
+    } catch (err: any) {
+      setErrorMessage(err.message || "Failed to generate invite link.");
+    } finally {
+      setIsGeneratingInvite(false);
+    }
+  };
 
   const fetchAccounts = async () => {
     setIsLoading(true);
@@ -209,15 +288,120 @@ export default function AdminAccountsPage() {
             </p>
           </div>
 
-          <Button
-            size="sm"
-            onClick={() => setShowCreateModal(true)}
-            className="bg-[#E4002B] hover:bg-[#C30024] text-white font-semibold flex items-center space-x-1.5 text-xs"
-          >
-            <UserPlus className="w-4 h-4" />
-            <span>Create New Administrator</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* Staff Invite Dropdown */}
+            <div ref={inviteMenuRef} className="relative">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={isGeneratingInvite}
+                onClick={() => setInviteMenuOpen((prev) => !prev)}
+                className="font-semibold flex items-center space-x-1.5 text-xs bg-white border-slate-300 text-slate-800"
+              >
+                <Link2 className="w-4 h-4 text-[#E4002B]" />
+                <span>{isGeneratingInvite ? "Generating..." : "Copy Invite Link"}</span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${inviteMenuOpen ? "rotate-180" : ""}`}
+                />
+              </Button>
+
+              {inviteMenuOpen && (
+                <div className="absolute right-0 mt-1.5 w-64 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50">
+                  <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
+                    Select Role for Registration Link
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleGenerateInviteLink("branch_admin")}
+                    className="w-full px-3.5 py-2 text-left hover:bg-slate-50 transition-colors"
+                  >
+                    <div className="text-xs font-bold text-slate-900">Branch Admin</div>
+                    <div className="text-[11px] text-slate-500">
+                      Branch-scoped supervisor (requires branch selection)
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleGenerateInviteLink("hr")}
+                    className="w-full px-3.5 py-2 text-left hover:bg-indigo-50/70 transition-colors"
+                  >
+                    <div className="text-xs font-bold text-indigo-700">HR Partner</div>
+                    <div className="text-[11px] text-slate-500">
+                      Read-only access across all branches + CSV export
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleGenerateInviteLink("super_admin")}
+                    className="w-full px-3.5 py-2 text-left hover:bg-red-50/70 transition-colors"
+                  >
+                    <div className="text-xs font-bold text-[#E4002B]">Super Admin</div>
+                    <div className="text-[11px] text-slate-500">
+                      Full administrative access across all branches
+                    </div>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            <Button
+              size="sm"
+              onClick={() => setShowCreateModal(true)}
+              className="bg-[#E4002B] hover:bg-[#C30024] text-white font-semibold flex items-center space-x-1.5 text-xs"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Create New Administrator</span>
+            </Button>
+          </div>
         </div>
+
+        {/* Generated Invite Link Banner */}
+        {generatedInvite && (
+          <div className="p-4 bg-slate-900 text-white rounded-xl border border-slate-800 space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center space-x-2 text-xs font-bold">
+                <Link2 className="w-4 h-4 text-[#E4002B]" />
+                <span>
+                  {generatedInvite.roleLabel} Registration Link (Valid until{" "}
+                  {new Date(generatedInvite.expiresAt).toLocaleDateString()})
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGeneratedInvite(null)}
+                className="text-slate-400 hover:text-white text-sm font-bold px-1"
+              >
+                ×
+              </button>
+            </div>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input
+                type="text"
+                readOnly
+                value={generatedInvite.url}
+                onFocus={(e) => e.currentTarget.select()}
+                className="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs font-mono text-slate-100 focus:outline-none"
+              />
+              <Button
+                type="button"
+                size="sm"
+                onClick={async () => {
+                  await copyTextToClipboard(generatedInvite.url);
+                  setFeedback(`${generatedInvite.roleLabel} registration link copied to clipboard.`);
+                }}
+                className="bg-[#E4002B] hover:bg-[#C30024] text-white font-semibold text-xs flex items-center justify-center space-x-1.5 shrink-0"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>Copy Link</span>
+              </Button>
+            </div>
+            <p className="text-[11px] text-slate-300">
+              Anyone who registers with this link will appear in <strong>Pending Approvals</strong> with the{" "}
+              <strong>{generatedInvite.roleLabel}</strong> role for you to approve or reject.
+            </p>
+          </div>
+        )}
 
         {/* Feedback Alerts */}
         {feedback && (

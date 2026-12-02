@@ -58,8 +58,41 @@ export default function SignupPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{ message: string; branchName: string } | null>(null);
   const [demoAccessEnabled, setDemoAccessEnabled] = useState(true);
+  const [inviteToken, setInviteToken] = useState<string | null>(null);
+  const [inviteInfo, setInviteInfo] = useState<{
+    role: "branch_admin" | "hr" | "super_admin";
+    roleLabel: string;
+    expiresAt?: string;
+  } | null>(null);
+  const [inviteError, setInviteError] = useState<string | null>(null);
 
   const isRedirectingRef = useRef(false);
+
+  // Staff Invite Verification
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get("invite") || "").trim();
+    if (!token) return;
+    setInviteToken(token);
+    fetch(`/api/auth/invite?token=${encodeURIComponent(token)}`)
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.valid && data.role) {
+          setInviteInfo({
+            role: data.role,
+            roleLabel: data.roleLabel || data.role,
+            expiresAt: data.expiresAt,
+          });
+          setInviteError(null);
+        } else {
+          setInviteError(data.error || "This invitation link is invalid or expired.");
+        }
+      })
+      .catch(() => {
+        setInviteError("Could not verify invitation link.");
+      });
+  }, []);
 
   useEffect(() => {
     fetch("/api/settings/public")
@@ -146,7 +179,10 @@ export default function SignupPage() {
 
     setIsLoading(true);
 
-    const result = await signup(formData);
+    const result = await signup({
+      ...formData,
+      ...(inviteToken && inviteInfo ? { inviteToken } : {}),
+    });
     setIsLoading(false);
 
     if (!result.success) {
@@ -310,22 +346,55 @@ export default function SignupPage() {
                 </p>
               </div>
 
+              {/* Staff Invite Banner */}
+              {inviteInfo && (
+                <div className="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-900 text-xs flex items-start space-x-2">
+                  <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold">
+                      Staff Invitation: Registering as {inviteInfo.roleLabel}
+                    </div>
+                    <div className="text-[11px] text-indigo-700 mt-0.5">
+                      Complete the form below. Your account will be sent to the Super Admin for approval.
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {inviteError && (
+                <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-700 text-xs flex items-start space-x-2">
+                  <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                  <div>
+                    <div className="font-bold">Invitation Link Issue</div>
+                    <div className="text-[11px] mt-0.5">{inviteError}</div>
+                  </div>
+                </div>
+              )}
+
               {/* Branch Assigned */}
               <div>
                 <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
                   Branch Assigned <span className="text-[#E4002B]">*</span>
                 </label>
-                <SearchableBranchSelect
-                  branches={branches}
-                  value={formData.branchCode}
-                  onChange={(code) => setFormData((prev) => ({ ...prev, branchCode: code }))}
-                  includeAllOption={false}
-                  placeholder="Type to search branch (e.g. Clark, Megamall, 2438)..."
-                  className="w-full sm:w-full"
-                />
-                <p className="text-[11px] text-gray-500 mt-1">
-                  Type store name or code to filter, or select your store from the 11 NBS branches.
-                </p>
+                {inviteInfo && (inviteInfo.role === "hr" || inviteInfo.role === "super_admin") ? (
+                  <div className="border border-slate-200 bg-slate-100 rounded-lg px-3 py-2 text-xs font-semibold text-slate-600">
+                    All NBS Branches ({inviteInfo.role === "hr" ? "HR Partner - Read-Only Global Access" : "Super Admin - Global Access"})
+                  </div>
+                ) : (
+                  <>
+                    <SearchableBranchSelect
+                      branches={branches}
+                      value={formData.branchCode}
+                      onChange={(code) => setFormData((prev) => ({ ...prev, branchCode: code }))}
+                      includeAllOption={false}
+                      placeholder="Type to search branch (e.g. Clark, Megamall, 2438)..."
+                      className="w-full sm:w-full"
+                    />
+                    <p className="text-[11px] text-gray-500 mt-1">
+                      Type store name or code to filter, or select your assigned NBS branch.
+                    </p>
+                  </>
+                )}
               </div>
 
               {/* Password & Confirm */}

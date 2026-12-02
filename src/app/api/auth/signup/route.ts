@@ -3,6 +3,7 @@ import crypto from "crypto";
 import bcrypt from "bcryptjs";
 import { query } from "@/lib/db";
 import { normalizePhilippineMobile, validatePassword } from "@/lib/auth/validation";
+import { verifyStaffInviteToken, getStaffRoleLabel } from "@/lib/auth/invite-token";
 
 export async function POST(request: NextRequest) {
   try {
@@ -10,9 +11,26 @@ export async function POST(request: NextRequest) {
     const fullName = (body.fullName || "").trim();
     const email = (body.email || "").trim().toLowerCase();
     const rawContact = (body.contactNo || "").trim();
-    const branchCode = (body.branchCode || "").trim();
+    let branchCode = (body.branchCode || "").trim();
     const password = body.password || "";
     const confirmPassword = body.confirmPassword || "";
+    const inviteToken = (body.inviteToken || "").trim();
+
+    // Invite Token Check
+    let targetRole: "trainee" | "branch_admin" | "hr" | "super_admin" = "trainee";
+    if (inviteToken) {
+      const inviteCheck = verifyStaffInviteToken(inviteToken);
+      if (!inviteCheck.valid || !inviteCheck.role) {
+        return NextResponse.json(
+          { error: inviteCheck.error || "Invalid or expired invitation link." },
+          { status: 400 }
+        );
+      }
+      targetRole = inviteCheck.role;
+      if ((targetRole === "hr" || targetRole === "super_admin") && !branchCode) {
+        branchCode = "2438";
+      }
+    }
 
     // Validation
     if (!fullName || fullName.length < 2 || fullName.length > 100) {
@@ -89,17 +107,17 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const userId = "usr-" + crypto.randomUUID();
+    const userId = (targetRole === "trainee" ? "usr-" : "adm-") + crypto.randomUUID().slice(0, 8);
     const passwordHash = await bcrypt.hash(password, 10);
 
-    // Insert user with pending status
+    // Pending User Insert
     await query(
       `INSERT INTO users (id, full_name, email, contact_no, branch_code, password_hash, role, status)
-       VALUES (?, ?, ?, ?, ?, ?, 'trainee', 'pending')`,
-      [userId, fullName, email, contactNo, branchCode, passwordHash]
+       VALUES (?, ?, ?, ?, ?, ?, ?, 'pending')`,
+      [userId, fullName, email, contactNo, branchCode, passwordHash, targetRole]
     );
 
-    // Initialize progress record
+    // Progress Record Init
     await query(
       `INSERT INTO user_progress (user_id, completed_lessons, completed_modules)
        VALUES (?, '[]', '[]')
@@ -107,26 +125,34 @@ export async function POST(request: NextRequest) {
       [userId]
     );
 
-    // Log registration in audit log
+    // Audit Log Entry
     await query(
       `INSERT INTO audit_log (actor_id, action, target_user_id, details)
-       VALUES (?, 'trainee_signup', ?, ?)`,
+       VALUES (?, ?, ?, ?)`,
       [
         userId,
+        targetRole === "trainee" ? "trainee_signup" : "staff_invite_signup",
         userId,
         JSON.stringify({
           fullName,
           email,
           contactNo,
+          role: targetRole,
           branchCode,
           branchName: branch.name,
         }),
       ]
     );
 
+    const successMessage =
+      targetRole === "trainee"
+        ? `Registration submitted successfully for ${fullName}. Your account is pending approval from your branch administrator at ${branch.name}.`
+        : `Staff registration submitted for ${fullName} (${getStaffRoleLabel(targetRole)}). Your account is pending approval from the Super Administrator.`;
+
     return NextResponse.json({
       success: true,
-      message: `Registration submitted successfully for ${fullName}. Your account is pending approval from your branch administrator at ${branch.name}.`,
+      role: targetRole,
+      message: successMessage,
     });
   } catch (error: any) {
     console.error("Signup error:", error);

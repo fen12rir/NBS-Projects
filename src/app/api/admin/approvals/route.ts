@@ -25,20 +25,21 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    const roleFilterSql = isSuper ? "" : " AND u.role = 'trainee'";
     const branchFilterSql = isSuper ? "" : " AND u.branch_code = ?";
     const branchFilterParams = isSuper ? [] : [admin.branchCode];
 
     const rows = await query<any[]>(
-      `SELECT u.id, u.full_name, u.email, u.contact_no, u.branch_code, u.status, u.created_at,
+      `SELECT u.id, u.full_name, u.email, u.contact_no, u.branch_code, u.role, u.status, u.created_at,
               b.name AS branch_name, b.region AS branch_region
        FROM users u
-       JOIN branches b ON u.branch_code = b.code
-       WHERE u.role = 'trainee' AND u.status = 'pending' ${branchFilterSql}
+       LEFT JOIN branches b ON u.branch_code = b.code
+       WHERE u.status = 'pending' ${roleFilterSql} ${branchFilterSql}
        ORDER BY u.created_at ASC`,
       branchFilterParams
     );
 
-    // Fetch default access days setting
+    // Default Access Days
     let defaultDays = 30;
     try {
       const [settingRow] = await query<any[]>(
@@ -55,8 +56,9 @@ export async function GET(request: NextRequest) {
         email: r.email,
         contactNo: r.contact_no,
         branchCode: r.branch_code,
-        branchName: r.branch_name,
-        branchRegion: r.branch_region,
+        branchName: r.branch_name || "All Branches",
+        branchRegion: r.branch_region || "",
+        role: r.role || "trainee",
         status: r.status,
         createdAt: r.created_at,
       })),
@@ -122,7 +124,7 @@ export async function POST(request: NextRequest) {
     await ensurePosCredentialColumns();
     const placeholders = targetIds.map(() => "?").join(", ");
     const userRows = await query<any[]>(
-      `SELECT u.id, u.full_name, u.email, u.branch_code, u.status, u.pos_username, u.pos_password, b.name AS branch_name
+      `SELECT u.id, u.full_name, u.email, u.branch_code, u.role, u.status, u.pos_username, u.pos_password, b.name AS branch_name
        FROM users u
        LEFT JOIN branches b ON u.branch_code = b.code
        WHERE u.id IN (${placeholders})`,
@@ -130,12 +132,14 @@ export async function POST(request: NextRequest) {
     );
 
     if (!userRows || userRows.length === 0) {
-      return NextResponse.json({ error: "No matching trainees found." }, { status: 404 });
+      return NextResponse.json({ error: "No matching accounts found." }, { status: 404 });
     }
 
-    // Branch admin permission check
+    // Branch Admin Scope Check
     if (!isSuper) {
-      const unauthorized = userRows.find((t) => t.branch_code !== admin.branchCode);
+      const unauthorized = userRows.find(
+        (t) => t.role !== "trainee" || t.branch_code !== admin.branchCode
+      );
       if (unauthorized) {
         return NextResponse.json(
           { error: "Unauthorized. You may only review trainees assigned to your branch." },
@@ -153,14 +157,17 @@ export async function POST(request: NextRequest) {
         email: string;
         branch_code: string;
         branch_name?: string;
+        role?: string;
         posUsername: string;
         posPassword: string;
       }> = [];
 
       for (const trainee of userRows) {
+        const isStaffRole = trainee.role && trainee.role !== "trainee";
         const creds = generatePosCredentials(trainee.branch_code);
         const posUsername = trainee.pos_username || creds.posUsername;
         const posPassword = trainee.pos_password || creds.posPassword;
+        const effectiveUnlimited = isUnlimited || isStaffRole;
 
         const updateSql = `
           UPDATE users 
@@ -168,10 +175,10 @@ export async function POST(request: NextRequest) {
               rejection_reason = NULL,
               pos_username = ?,
               pos_password = ?,
-              access_expires_at = ${isUnlimited ? "NULL" : `DATE_ADD(NOW(), INTERVAL ? DAY)`}
+              access_expires_at = ${effectiveUnlimited ? "NULL" : `DATE_ADD(NOW(), INTERVAL ? DAY)`}
           WHERE id = ?
         `;
-        const updateParams = isUnlimited
+        const updateParams = effectiveUnlimited
           ? [posUsername, posPassword, trainee.id]
           : [posUsername, posPassword, accessDays, trainee.id];
         await query(updateSql, updateParams);
