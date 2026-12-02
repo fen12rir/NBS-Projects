@@ -129,11 +129,11 @@ export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin({ allowHr: true });
   if (!auth.authorized) return auth.errorResponse!;
 
   const admin = auth.user!;
-  const isSuper = admin.role === "super_admin";
+  const isSuper = admin.role === "super_admin" || admin.role === "hr";
   const traineeId = params.id;
 
   if (admin.id.startsWith("demo-") || traineeId.startsWith("demo-") || traineeId.startsWith("usr-demo-")) {

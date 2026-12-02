@@ -89,11 +89,11 @@ function getFallbackStats(admin: any) {
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin({ allowHr: true });
   if (!auth.authorized) return auth.errorResponse!;
 
   const admin = auth.user!;
-  const isSuper = admin.role === "super_admin";
+  const isSuper = admin.role === "super_admin" || admin.role === "hr";
 
   // If in demo mode, directly return realistic mock stats
   if (admin.id.startsWith("demo-")) {

@@ -95,6 +95,7 @@ export default function TraineeDetailPage() {
   const router = useRouter();
   const { user: adminUser } = useAuth();
   const isSuper = adminUser?.role === "super_admin";
+  const isHr = adminUser?.role === "hr";
   const traineeId = params.id as string;
 
   const [dossier, setDossier] = useState<TraineeDossier | null>(null);
@@ -409,6 +410,7 @@ export default function TraineeDetailPage() {
         </div>
 
         {/* Access Control & Actions Card */}
+        {!isHr && (
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
           <div className="flex items-center space-x-2 pb-3 mb-4 border-b border-slate-100">
             <Lock className="w-4 h-4 text-[#E4002B]" />
@@ -539,6 +541,7 @@ export default function TraineeDetailPage() {
             </div>
           </div>
         </div>
+        )}
 
         {/* Curriculum Progress Matrix */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">

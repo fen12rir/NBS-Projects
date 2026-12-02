@@ -31,9 +31,37 @@ export default function AdminSettingsPage() {
   const [demoAccessEnabled, setDemoAccessEnabled] = useState(true);
   const [isTogglingDemo, setIsTogglingDemo] = useState(false);
 
+  // HR Report Defaults State
+  const [hrRecipients, setHrRecipients] = useState("");
+  const [hrCc, setHrCc] = useState("");
+  const [hrGreeting, setHrGreeting] = useState("Good day, Ms. Hya and Team!");
+  const [hrTrainorName, setHrTrainorName] = useState("");
+  const [hrSignatureName, setHrSignatureName] = useState("");
+  const [hrSignatureTitle, setHrSignatureTitle] = useState("IT Training & LMS Consultant");
+  const [isSavingHrSettings, setIsSavingHrSettings] = useState(false);
+
   const isSuper = user?.role === "super_admin";
+  const isHr = user?.role === "hr";
 
   useEffect(() => {
+    if (!isHr) {
+      fetch("/api/admin/reports/exam-results")
+        .then((res) => res.json())
+        .then((data) => {
+          if (data?.defaults) {
+            setHrRecipients(data.defaults.recipients || "");
+            setHrCc(data.defaults.cc || "");
+            setHrGreeting(data.defaults.greeting || "Good day, Ms. Hya and Team!");
+            setHrTrainorName(data.defaults.trainorName || "");
+            setHrSignatureName(data.defaults.signatureName || "");
+            setHrSignatureTitle(
+              data.defaults.signatureTitle ?? "IT Training & LMS Consultant"
+            );
+          }
+        })
+        .catch(() => {});
+    }
+
     if (isSuper) {
       fetch("/api/settings/public")
         .then((res) => res.json())
@@ -44,7 +72,35 @@ export default function AdminSettingsPage() {
         })
         .catch(() => {});
     }
-  }, [isSuper]);
+  }, [isSuper, isHr]);
+
+  const handleSaveHrDefaults = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setErrorMessage(null);
+    setSuccessMessage(null);
+    setIsSavingHrSettings(true);
+    try {
+      const res = await fetch("/api/admin/reports/exam-results", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          recipients: hrRecipients,
+          cc: hrCc,
+          greeting: hrGreeting,
+          trainorName: hrTrainorName,
+          signatureName: hrSignatureName,
+          signatureTitle: hrSignatureTitle,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save HR report settings.");
+      setSuccessMessage(data.message || "Default HR report settings saved.");
+    } catch (err: any) {
+      setErrorMessage(err.message || "Failed to save HR report settings.");
+    } finally {
+      setIsSavingHrSettings(false);
+    }
+  };
 
   const handleToggleDemoAccess = async () => {
     setIsTogglingDemo(true);
@@ -239,7 +295,7 @@ export default function AdminSettingsPage() {
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block">Role &amp; Privileges</span>
                 <div className="mt-1">
                   <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-none bg-slate-900 text-white font-bold leading-none inline-flex items-center">
-                    {isSuper ? "SUPER ADMIN" : "BRANCH ADMIN"}
+                    {isSuper ? "SUPER ADMIN" : isHr ? "HR PARTNER" : "BRANCH ADMIN"}
                   </span>
                 </div>
               </div>
@@ -247,7 +303,13 @@ export default function AdminSettingsPage() {
               <div>
                 <span className="text-[10px] uppercase font-bold text-gray-400 block">Assigned Scope</span>
                 <span className="font-mono text-gray-800">
-                  {user?.branchName ? `${user.branchCode} - ${user.branchName}` : (isSuper ? "All 11 Retail Branches" : `Branch ${user?.branchCode}`)}
+                  {isSuper
+                    ? "All Retail Branches"
+                    : isHr
+                    ? "All Retail Branches (Read-Only)"
+                    : user?.branchName
+                    ? `${user.branchCode} - ${user.branchName}`
+                    : `Branch ${user?.branchCode}`}
                 </span>
               </div>
 
@@ -261,6 +323,120 @@ export default function AdminSettingsPage() {
             </div>
           </div>
         </div>
+
+        {/* HR Exam Report Defaults */}
+        {!isHr && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-6 space-y-4">
+          <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
+            <Mail className="w-4 h-4 text-[#E4002B]" />
+            <div>
+              <h2 className="text-sm font-bold text-slate-900">
+                HR Exam Report Email Defaults
+              </h2>
+              <p className="text-[11px] text-slate-500">
+                Pre-fill recipient emails, greeting, trainor name, and signature when sending Practical Exam results to HR
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSaveHrDefaults} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Default HR Recipients (To)
+                </label>
+                <Input
+                  type="text"
+                  placeholder="hya@nationalbookstore.com.ph, jason@nationalbookstore.com.ph"
+                  value={hrRecipients}
+                  onChange={(e) => setHrRecipients(e.target.value)}
+                  className="text-xs"
+                />
+                <p className="text-[10px] text-slate-500 mt-1">
+                  Comma-separated HR partner emails.
+                </p>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Default CC (Optional)
+                </label>
+                <Input
+                  type="text"
+                  placeholder="branch.manager@nationalbookstore.com.ph"
+                  value={hrCc}
+                  onChange={(e) => setHrCc(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div className="md:col-span-2">
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Default Greeting
+                </label>
+                <Input
+                  type="text"
+                  value={hrGreeting}
+                  onChange={(e) => setHrGreeting(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Default Trainor
+                </label>
+                <Input
+                  type="text"
+                  placeholder="Andrei"
+                  value={hrTrainorName}
+                  onChange={(e) => setHrTrainorName(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Signature Name
+                </label>
+                <Input
+                  type="text"
+                  value={hrSignatureName}
+                  onChange={(e) => setHrSignatureName(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 uppercase mb-1">
+                  Signature Title
+                </label>
+                <Input
+                  type="text"
+                  value={hrSignatureTitle}
+                  onChange={(e) => setHrSignatureTitle(e.target.value)}
+                  className="text-xs"
+                />
+              </div>
+
+              <div className="flex justify-end">
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={isSavingHrSettings}
+                  className="font-bold uppercase tracking-wide bg-[#E4002B] hover:bg-[#C30024] text-white text-xs px-5"
+                >
+                  {isSavingHrSettings ? "Saving Defaults..." : "Save HR Report Defaults"}
+                </Button>
+              </div>
+            </div>
+          </form>
+        </div>
+        )}
 
         {/* Super Admin Portal Controls: Instant Demo Access Visibility */}
         {isSuper && (

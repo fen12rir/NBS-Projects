@@ -3,6 +3,9 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { AdminShell } from "@/components/admin/admin-shell";
+import { SendHrReportModal } from "@/components/admin/send-hr-report-modal";
+import { ActionsDropdown } from "@/components/admin/actions-dropdown";
+import { useAuth } from "@/lib/auth/auth-context";
 import { Button } from "@/components/ui/button";
 import { useAutoRefresh } from "@/lib/use-auto-refresh";
 import { 
@@ -16,6 +19,7 @@ import {
   TrendingUp,
   Building2,
   FileSpreadsheet,
+  Mail,
   Activity,
   RefreshCw
 } from "lucide-react";
@@ -53,6 +57,8 @@ interface ActivityItem {
 }
 
 export default function AdminOverviewPage() {
+  const { user } = useAuth();
+  const isHr = user?.role === "hr";
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [branches, setBranches] = useState<BranchStat[]>([]);
   const [recentActivity, setRecentActivity] = useState<ActivityItem[]>([]);
@@ -60,6 +66,7 @@ export default function AdminOverviewPage() {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isHrReportOpen, setIsHrReportOpen] = useState(false);
 
   const fetchStats = useCallback(async (silent = false) => {
     if (!silent) {
@@ -106,7 +113,43 @@ export default function AdminOverviewPage() {
               )}
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Mobile Actions Dropdown */}
+          <ActionsDropdown
+            items={[
+              {
+                label: isRefreshing ? "Refreshing..." : "Refresh",
+                icon: RefreshCw,
+                onClick: () => fetchStats(true),
+                disabled: isRefreshing,
+              },
+              ...(!isHr
+                ? [
+                    {
+                      label: "Send HR Exam Report",
+                      icon: Mail,
+                      onClick: () => setIsHrReportOpen(true),
+                      tone: "primary" as const,
+                    },
+                    {
+                      label: `Pending Approvals (${stats?.pendingApprovals || 0})`,
+                      icon: UserCheck,
+                      href: "/admin/approvals",
+                      tone: "amber" as const,
+                    },
+                  ]
+                : []),
+              {
+                label: "Export CSV",
+                icon: FileSpreadsheet,
+                href: "/api/admin/trainees?export=csv",
+                target: "_blank",
+                tone: "emerald",
+              },
+            ]}
+          />
+
+          {/* Desktop Action Buttons */}
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
             <Button
               variant="outline"
               size="sm"
@@ -117,15 +160,27 @@ export default function AdminOverviewPage() {
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
               <span>Refresh</span>
             </Button>
-            <Link href="/admin/approvals">
-              <Button
-                size="sm"
-                className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold flex items-center space-x-1.5 text-xs"
-              >
-                <UserCheck className="w-4 h-4" />
-                <span>Pending Approvals ({stats?.pendingApprovals || 0})</span>
-              </Button>
-            </Link>
+            {!isHr && (
+              <>
+                <Button
+                  size="sm"
+                  onClick={() => setIsHrReportOpen(true)}
+                  className="bg-[#E4002B] hover:bg-[#C30024] text-white font-semibold flex items-center space-x-1.5 text-xs"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Send HR Exam Report</span>
+                </Button>
+                <Link href="/admin/approvals">
+                  <Button
+                    size="sm"
+                    className="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold flex items-center space-x-1.5 text-xs"
+                  >
+                    <UserCheck className="w-4 h-4" />
+                    <span>Pending Approvals ({stats?.pendingApprovals || 0})</span>
+                  </Button>
+                </Link>
+              </>
+            )}
             <Link href="/api/admin/trainees?export=csv" target="_blank">
               <Button
                 variant="outline"
@@ -362,6 +417,11 @@ export default function AdminOverviewPage() {
           </div>
         </div>
       </div>
+
+      <SendHrReportModal
+        isOpen={isHrReportOpen}
+        onClose={() => setIsHrReportOpen(false)}
+      />
     </AdminShell>
   );
 }

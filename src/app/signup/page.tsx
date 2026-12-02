@@ -92,7 +92,7 @@ export default function SignupPage() {
     if (user && user.status === "active") {
       isRedirectingRef.current = true;
       const target =
-        user.role === "super_admin" || user.role === "branch_admin"
+        user.role === "super_admin" || user.role === "branch_admin" || user.role === "hr"
           ? "/admin"
           : "/dashboard";
       router.replace(target);

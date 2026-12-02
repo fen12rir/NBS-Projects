@@ -36,7 +36,11 @@ export function AdminShell({ children }: AdminShellProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [pendingCount, setPendingCount] = useState<number>(0);
 
+  const isSuper = user?.role === "super_admin";
+  const isHr = user?.role === "hr";
+
   const fetchPendingCount = useCallback(() => {
+    if (isHr) return;
     fetch("/api/admin/approvals", { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
@@ -45,16 +49,14 @@ export function AdminShell({ children }: AdminShellProps) {
         }
       })
       .catch(() => {});
-  }, []);
+  }, [isHr]);
 
-  // Pending approvals count
+  // Pending Approvals Poll
   useEffect(() => {
     fetchPendingCount();
   }, [pathname, fetchPendingCount]);
 
   useAutoRefresh(fetchPendingCount, { intervalMs: 20000 });
-
-  const isSuper = user?.role === "super_admin";
 
   const navItems = [
     {
@@ -63,13 +65,17 @@ export function AdminShell({ children }: AdminShellProps) {
       icon: LayoutDashboard,
       exact: true,
     },
-    {
-      title: "Pending Approvals",
-      href: "/admin/approvals",
-      icon: UserCheck,
-      badge: pendingCount > 0 ? pendingCount : null,
-      badgeColor: "bg-amber-400 text-slate-950",
-    },
+    ...(!isHr
+      ? [
+          {
+            title: "Pending Approvals",
+            href: "/admin/approvals",
+            icon: UserCheck,
+            badge: pendingCount > 0 ? pendingCount : null,
+            badgeColor: "bg-amber-400 text-slate-950",
+          },
+        ]
+      : []),
     {
       title: "Trainee List",
       href: "/admin/trainees",
@@ -115,7 +121,11 @@ export function AdminShell({ children }: AdminShellProps) {
           <span>POS Training Admin Portal</span>
           <span className="hidden md:inline text-slate-600">|</span>
           <span className="hidden md:inline text-[11px] text-slate-400">
-            {isSuper ? "All 11 Branches (Super Admin)" : `Branch Scope (${user?.branchCode})`}
+            {isSuper
+              ? "All NBS Branches (Super Admin)"
+              : isHr
+              ? "All NBS Branches (HR Partner - Read-Only)"
+              : `Branch Scope (${user?.branchCode})`}
           </span>
         </div>
         <div className="flex items-center space-x-4 text-xs">
@@ -170,10 +180,14 @@ export function AdminShell({ children }: AdminShellProps) {
               </div>
               <div className="mt-0.5 flex items-center space-x-1.5">
                 <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-none bg-slate-900 text-white font-bold shrink-0 whitespace-nowrap leading-none inline-flex items-center">
-                  {isSuper ? "SUPER ADMIN" : "BRANCH ADMIN"}
+                  {isSuper ? "SUPER ADMIN" : isHr ? "HR PARTNER" : "BRANCH ADMIN"}
                 </span>
                 <span className="text-[11px] text-slate-500 whitespace-nowrap">
-                  {user?.branchName ? `${user.branchCode} • ${user.branchName}` : (isSuper ? "All 11 Branches" : `Branch ${user?.branchCode}`)}
+                  {isSuper || isHr
+                    ? "All NBS Branches"
+                    : user?.branchName
+                    ? `${user.branchCode} • ${user.branchName}`
+                    : `Branch ${user?.branchCode}`}
                 </span>
               </div>
             </div>
@@ -233,7 +247,11 @@ export function AdminShell({ children }: AdminShellProps) {
                 Branch Scope
               </div>
               <div className="text-xs font-medium text-slate-200">
-                {isSuper ? "All 11 NBS Branches" : `${user?.branchCode} • ${user?.branchName || "Assigned Branch"}`}
+                {isSuper
+                  ? "All NBS Branches"
+                  : isHr
+                  ? "All NBS Branches (Read-Only)"
+                  : `${user?.branchCode} • ${user?.branchName || "Assigned Branch"}`}
               </div>
             </div>
           </nav>

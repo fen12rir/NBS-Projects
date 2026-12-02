@@ -30,7 +30,7 @@ interface AdminAccount {
   contactNo: string;
   branchCode: string;
   branchName: string;
-  role: "branch_admin" | "super_admin";
+  role: "branch_admin" | "super_admin" | "hr";
   status: string;
   lastLoginAt?: string | null;
   createdAt: string;
@@ -358,15 +358,23 @@ export default function AdminAccountsPage() {
                               className={`px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase shrink-0 leading-none inline-flex items-center ${
                                 a.role === "super_admin"
                                   ? "bg-slate-900 text-white"
+                                  : a.role === "hr"
+                                  ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
                                   : "bg-blue-50 text-blue-700 border border-blue-200"
                               }`}
                             >
-                              {a.role === "super_admin" ? "SUPER ADMIN" : "BRANCH ADMIN"}
+                              {a.role === "super_admin"
+                                ? "SUPER ADMIN"
+                                : a.role === "hr"
+                                ? "HR PARTNER"
+                                : "BRANCH ADMIN"}
                             </span>
                           </td>
                           <td className="py-3 px-3">
                             {a.role === "super_admin" ? (
                               <span className="text-slate-500 font-medium">All Branches</span>
+                            ) : a.role === "hr" ? (
+                              <span className="text-indigo-700 font-medium">All Branches (Read-Only)</span>
                             ) : (
                               <div>
                                 <span className="font-semibold text-slate-900">{a.branchName}</span>
@@ -508,6 +516,7 @@ export default function AdminAccountsPage() {
                       className="w-full border border-gray-300 p-2 text-xs font-bold"
                     >
                       <option value="branch_admin">Branch Admin</option>
+                      <option value="hr">HR Partner (Read-Only, All Branches)</option>
                       <option value="super_admin">Super Admin</option>
                     </select>
                   </div>
@@ -516,9 +525,11 @@ export default function AdminAccountsPage() {
                     <label className="block font-bold text-gray-700 uppercase mb-1">
                       Assigned Branch
                     </label>
-                    {form.role === "super_admin" ? (
+                    {form.role === "super_admin" || form.role === "hr" ? (
                       <div className="border border-gray-200 bg-gray-100 p-2 text-xs text-gray-500 font-mono">
-                        Global Access (All Branches)
+                        {form.role === "hr"
+                          ? "All Branches (Read-Only HR Access)"
+                          : "Global Access (All Branches)"}
                       </div>
                     ) : (
                       <SearchableBranchSelect

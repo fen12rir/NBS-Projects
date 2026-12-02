@@ -324,3 +324,209 @@ export async function sendAccountRejectionEmail(params: {
     return { sent: false, error: err?.message || "Email send failed" };
   }
 }
+
+export interface HrExamReportRow {
+  participantName: string;
+  branchAssigned: string;
+  dateDisplay: string;
+  timeDisplay: string;
+  scoreDisplay: string;
+  ratingDisplay: string;
+  passed: boolean;
+  trainorName: string;
+}
+
+export interface SendHrExamReportParams {
+  to: string[];
+  cc?: string[];
+  reportDateFormatted: string;
+  reportDateIso: string;
+  greeting: string;
+  customNote?: string;
+  rows: HrExamReportRow[];
+  signatureName: string;
+  signatureTitle: string;
+  attachCsv?: boolean;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function csvCell(value: string, forceText = false): string {
+  const safe = value.replace(/"/g, '""');
+  return forceText ? `"=""${safe}"""` : `"${safe}"`;
+}
+
+export function buildHrExamReportCsv(rows: HrExamReportRow[]): string {
+  const headers = [
+    "PARTICIPANTS",
+    "BRANCH ASSIGNED",
+    "DATE",
+    "TIME",
+    "SCORE",
+    "RATING",
+    "STATUS",
+    "TRAINOR",
+  ];
+  const lines = [headers.join(",")];
+  for (const r of rows) {
+    lines.push(
+      [
+        csvCell(r.participantName),
+        csvCell(r.branchAssigned),
+        csvCell(r.dateDisplay, true),
+        csvCell(r.timeDisplay),
+        csvCell(r.scoreDisplay, true),
+        csvCell(r.ratingDisplay),
+        csvCell(r.passed ? "PASSED" : "FAILED"),
+        csvCell(r.trainorName),
+      ].join(",")
+    );
+  }
+  return "\uFEFF" + lines.join("\r\n");
+}
+
+export function buildHrExamSummaryLine(rows: HrExamReportRow[]): string {
+  const total = rows.length;
+  const passedCount = rows.filter((r) => r.passed).length;
+  const failedCount = total - passedCount;
+  if (total > 0 && failedCount === 0) {
+    return "All trainees successfully passed the exam.";
+  }
+  if (passedCount === 0) {
+    return `0 out of ${total} trainee${total === 1 ? "" : "s"} passed the exam (${failedCount} did not pass).`;
+  }
+  return `${passedCount} out of ${total} trainee${total === 1 ? "" : "s"} successfully passed the exam (${failedCount} did not pass).`;
+}
+
+export async function sendHrExamReportEmail(
+  params: SendHrExamReportParams
+): Promise<EmailResult> {
+  if (!isEmailConfigured()) {
+    console.info(
+      `[Email] SMTP not configured. Skipping HR exam report email to ${params.to.join(", ")}.`
+    );
+    return { sent: false, skipped: true, error: "SMTP is not configured on this server." };
+  }
+
+  try {
+    const transporter = createTransporter();
+    const subject = `POS Cashier Newbie Training Result ${params.reportDateFormatted}`;
+    const summaryLine = buildHrExamSummaryLine(params.rows);
+    const trimmedNote = params.customNote?.trim() || "";
+    const referenceLine = params.attachCsv
+      ? "Please see the summary table below and the attached CSV file for your reference."
+      : "Please see the summary table below for your reference.";
+
+    const textRows = params.rows.map(
+      (r) =>
+        `- ${r.participantName} | ${r.branchAssigned} | ${r.dateDisplay} | ${r.timeDisplay} | ${r.scoreDisplay} | ${r.ratingDisplay} | ${r.passed ? "PASSED" : "FAILED"} | ${r.trainorName}`
+    );
+
+    const text = [
+      params.greeting,
+      "",
+      `Here are the results of the POS Cashier Newbie Exam conducted on ${params.reportDateFormatted}.`,
+      "",
+      summaryLine,
+      ...(trimmedNote ? ["", trimmedNote] : []),
+      "",
+      referenceLine,
+      "",
+      "If you have any questions or concerns, please feel free to reach out.",
+      "",
+      "Thank you!",
+      "",
+      ...textRows,
+      "",
+      "Kind Regards,",
+      params.signatureName,
+      ...(params.signatureTitle ? [params.signatureTitle] : []),
+    ].join("\n");
+
+    const tableRowsHtml = params.rows
+      .map(
+        (r) => `
+          <tr>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a;">${escapeHtml(r.participantName)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a;">${escapeHtml(r.branchAssigned)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.dateDisplay)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.timeDisplay)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: right; white-space: nowrap;">${escapeHtml(r.scoreDisplay)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: right; white-space: nowrap;">${escapeHtml(r.ratingDisplay)}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; font-weight: 700; text-align: center; white-space: nowrap; color: ${r.passed ? "#1d4ed8" : "#dc2626"};">${r.passed ? "PASSED" : "FAILED"}</td>
+            <td style="border: 1px solid #475569; padding: 6px 10px; font-size: 12px; color: #0f172a; text-align: center; white-space: nowrap;">${escapeHtml(r.trainorName)}</td>
+          </tr>`
+      )
+      .join("");
+
+    const html = `
+      <div style="font-family: Arial, Helvetica, sans-serif; color: #1e293b; font-size: 14px; line-height: 1.6; max-width: 920px;">
+        <p style="margin: 0 0 16px 0;">${escapeHtml(params.greeting)}</p>
+        <p style="margin: 0 0 16px 0;">
+          Here are the results of the POS Cashier Newbie Exam conducted on <strong>${escapeHtml(params.reportDateFormatted)}</strong>.
+        </p>
+        <p style="margin: 0 0 16px 0;">${escapeHtml(summaryLine)}</p>
+        ${trimmedNote ? `<p style="margin: 0 0 16px 0;">${escapeHtml(trimmedNote)}</p>` : ""}
+        <p style="margin: 0 0 16px 0;">${escapeHtml(referenceLine)}</p>
+        <p style="margin: 0 0 16px 0;">If you have any questions or concerns, please feel free to reach out.</p>
+        <p style="margin: 0 0 12px 0;">Thank you!</p>
+
+        <div style="overflow-x: auto; margin: 0 0 24px 0;">
+          <table cellpadding="0" cellspacing="0" style="border-collapse: collapse; width: 100%; min-width: 720px; font-family: Arial, Helvetica, sans-serif;">
+            <thead>
+              <tr style="background-color: #cbd5e1;">
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">PARTICIPANTS</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">BRANCH ASSIGNED</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">DATE</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TIME</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">SCORE</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">RATING</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">STATUS</th>
+                <th style="border: 1px solid #475569; padding: 7px 10px; font-size: 11px; font-weight: 700; color: #0f172a; text-align: center; text-transform: uppercase;">TRAINOR</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tableRowsHtml}
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin: 0;">Kind Regards,</p>
+        <p style="margin: 2px 0 0 0; font-weight: 700; color: #0f172a;">${escapeHtml(params.signatureName)}</p>
+        ${params.signatureTitle ? `<p style="margin: 0; color: #334155; font-size: 13px;">${escapeHtml(params.signatureTitle)}</p>` : ""}
+      </div>
+    `;
+
+    const attachments = params.attachCsv
+      ? [
+          {
+            filename: `pos-exam-results-${params.reportDateIso}.csv`,
+            content: buildHrExamReportCsv(params.rows),
+            contentType: "text/csv; charset=utf-8",
+          },
+        ]
+      : undefined;
+
+    await transporter.sendMail({
+      from: getFromAddress(),
+      to: params.to.join(", "),
+      ...(params.cc && params.cc.length > 0 ? { cc: params.cc.join(", ") } : {}),
+      subject,
+      text,
+      html,
+      attachments,
+    });
+
+    return { sent: true };
+  } catch (err: any) {
+    console.error("[Email] Failed to send HR exam report:", err?.message || err);
+    return { sent: false, error: err?.message || "Email send failed" };
+  }
+}

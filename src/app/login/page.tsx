@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 
 function getDefaultDestination(role?: string) {
-  if (role === "super_admin" || role === "branch_admin") {
+  if (role === "super_admin" || role === "branch_admin" || role === "hr") {
     return "/admin";
   }
   return "/dashboard";

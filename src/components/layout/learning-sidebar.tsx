@@ -44,7 +44,10 @@ export function LearningSidebar({
 }: LearningSidebarProps) {
   const pathname = usePathname();
   const { user } = useAuth();
-  const isAdmin = user?.role === "super_admin" || user?.role === "branch_admin";
+  const isAdmin =
+    user?.role === "super_admin" ||
+    user?.role === "branch_admin" ||
+    user?.role === "hr";
   const [progress, setProgress] = useState<UserProgress | null>(null);
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>({});
 

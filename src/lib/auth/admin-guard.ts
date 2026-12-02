@@ -9,7 +9,7 @@ export interface AdminAuthCheck {
 }
 
 export async function requireAdmin(
-  options: { requireSuperAdmin?: boolean } = {}
+  options: { requireSuperAdmin?: boolean; allowHr?: boolean } = {}
 ): Promise<AdminAuthCheck> {
   const result = await getSessionUser();
 
@@ -45,7 +45,12 @@ export async function requireAdmin(
     };
   }
 
-  if (role !== "branch_admin" && role !== "super_admin") {
+  const isAllowed =
+    role === "branch_admin" ||
+    role === "super_admin" ||
+    (Boolean(options.allowHr) && role === "hr");
+
+  if (!isAllowed) {
     return {
       authorized: false,
       errorResponse: NextResponse.json(

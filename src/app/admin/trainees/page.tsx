@@ -7,12 +7,15 @@ import { useAuth } from "@/lib/auth/auth-context";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SearchableBranchSelect } from "@/components/ui/searchable-branch-select";
+import { SendHrReportModal } from "@/components/admin/send-hr-report-modal";
+import { ActionsDropdown } from "@/components/admin/actions-dropdown";
 import { useAutoRefresh } from "@/lib/use-auto-refresh";
 import { 
   Users, 
   Search, 
   Filter, 
   FileSpreadsheet, 
+  Mail,
   Clock, 
   CheckCircle2, 
   XCircle, 
@@ -25,7 +28,8 @@ import {
   Archive,
   RotateCcw,
   Trash2,
-  RefreshCw
+  RefreshCw,
+  X
 } from "lucide-react";
 
 interface TraineeListItem {
@@ -50,11 +54,14 @@ interface TraineeListItem {
   certificateId?: string | null;
   examScore?: number | null;
   examPassed: boolean;
+  latestExamAt?: string | null;
 }
 
 export default function AdminTraineesPage() {
   const { user } = useAuth();
   const isSuper = user?.role === "super_admin";
+  const isHr = user?.role === "hr";
+  const hasGlobalScope = isSuper || isHr;
 
   const [trainees, setTrainees] = useState<TraineeListItem[]>([]);
   const [branches, setBranches] = useState<Array<{ code: string; name: string }>>([]);
@@ -64,8 +71,11 @@ export default function AdminTraineesPage() {
 
   // Filters
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedBranch, setSelectedBranch] = useState("all");
+  const [selectedBranches, setSelectedBranches] = useState<string[]>([]);
   const [selectedStatus, setSelectedStatus] = useState("all");
+  const [examFrom, setExamFrom] = useState("");
+  const [examTo, setExamTo] = useState("");
+  const [isHrReportOpen, setIsHrReportOpen] = useState(false);
 
   // Load branches
   useEffect(() => {
@@ -86,8 +96,10 @@ export default function AdminTraineesPage() {
     try {
       const params = new URLSearchParams();
       if (searchTerm) params.set("search", searchTerm);
-      if (selectedBranch !== "all") params.set("branch", selectedBranch);
+      if (selectedBranches.length > 0) params.set("branches", selectedBranches.join(","));
       if (selectedStatus !== "all") params.set("status", selectedStatus);
+      if (examFrom) params.set("examFrom", examFrom);
+      if (examTo) params.set("examTo", examTo);
 
       const res = await fetch(`/api/admin/trainees?${params.toString()}`, { cache: "no-store" });
       if (!res.ok) throw new Error("Failed to load trainees");
@@ -100,7 +112,7 @@ export default function AdminTraineesPage() {
       setIsLoading(false);
       setIsRefreshing(false);
     }
-  }, [searchTerm, selectedBranch, selectedStatus]);
+  }, [searchTerm, selectedBranches, selectedStatus, examFrom, examTo]);
 
   useEffect(() => {
     fetchTrainees(false);
@@ -108,11 +120,25 @@ export default function AdminTraineesPage() {
 
   useAutoRefresh(() => fetchTrainees(true), { intervalMs: 20000 });
 
+  const handleAddBranchFilter = (code: string) => {
+    if (code === "all") {
+      setSelectedBranches([]);
+      return;
+    }
+    setSelectedBranches((prev) => (prev.includes(code) ? prev : [...prev, code]));
+  };
+
+  const handleRemoveBranchFilter = (code: string) => {
+    setSelectedBranches((prev) => prev.filter((c) => c !== code));
+  };
+
   const handleExportCsv = () => {
     const params = new URLSearchParams();
     if (searchTerm) params.set("search", searchTerm);
-    if (selectedBranch !== "all") params.set("branch", selectedBranch);
+    if (selectedBranches.length > 0) params.set("branches", selectedBranches.join(","));
     if (selectedStatus !== "all") params.set("status", selectedStatus);
+    if (examFrom) params.set("examFrom", examFrom);
+    if (examTo) params.set("examTo", examTo);
     params.set("export", "csv");
     window.open(`/api/admin/trainees?${params.toString()}`, "_blank");
   };
@@ -183,7 +209,36 @@ export default function AdminTraineesPage() {
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          {/* Mobile Actions Dropdown */}
+          <ActionsDropdown
+            items={[
+              {
+                label: isRefreshing ? "Refreshing..." : "Refresh",
+                icon: RefreshCw,
+                onClick: () => fetchTrainees(true),
+                disabled: isRefreshing,
+              },
+              ...(!isHr
+                ? [
+                    {
+                      label: "Send HR Exam Report",
+                      icon: Mail,
+                      onClick: () => setIsHrReportOpen(true),
+                      tone: "primary" as const,
+                    },
+                  ]
+                : []),
+              {
+                label: "Export to CSV",
+                icon: FileSpreadsheet,
+                onClick: handleExportCsv,
+                tone: "emerald",
+              },
+            ]}
+          />
+
+          {/* Desktop Action Buttons */}
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
             <Button
               variant="outline"
               size="sm"
@@ -194,6 +249,16 @@ export default function AdminTraineesPage() {
               <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`} />
               <span>Refresh</span>
             </Button>
+            {!isHr && (
+              <Button
+                size="sm"
+                onClick={() => setIsHrReportOpen(true)}
+                className="font-semibold flex items-center space-x-1.5 text-xs bg-[#E4002B] hover:bg-[#C30024] text-white"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Send HR Exam Report</span>
+              </Button>
+            )}
             <Button
               size="sm"
               onClick={handleExportCsv}
@@ -206,56 +271,119 @@ export default function AdminTraineesPage() {
         </div>
 
         {/* Filter Toolbar */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div className="flex-1 relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
-            <Input
-              placeholder="Search by full name, email, or mobile..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9 text-xs h-9"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Searchable Branch Filter (Super Admin) */}
-            {isSuper && (
-              <SearchableBranchSelect
-                branches={branches}
-                value={selectedBranch}
-                onChange={setSelectedBranch}
-                placeholder="Type branch name or code..."
-                allLabel="All Branches (11)"
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs space-y-3">
+          <div className="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+            <div className="flex-1 relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <Input
+                placeholder="Search by full name, email, or mobile..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-9 text-xs h-9"
               />
-            )}
+            </div>
 
-            {/* Status Filter */}
-            <select
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              className="text-xs border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#E4002B]/20 focus:border-[#E4002B]"
-            >
-              <option value="all">All Account Statuses</option>
-              <option value="active">Active Accounts</option>
-              <option value="pending">Pending Approval</option>
-              <option value="expiring_soon">Expiring This Week</option>
-              <option value="expired">Expired Access</option>
-              <option value="deactivated">Archived / Deactivated</option>
-            </select>
+            <div className="flex flex-wrap items-center gap-2">
+              {/* Multi-Branch Picker */}
+              {hasGlobalScope && (
+                <SearchableBranchSelect
+                  branches={branches}
+                  value="all"
+                  onChange={handleAddBranchFilter}
+                  placeholder="Add branch filter..."
+                  allLabel={
+                    selectedBranches.length > 0
+                      ? `All Branches (${selectedBranches.length} selected)`
+                      : `All Branches (${branches.length || 275})`
+                  }
+                />
+              )}
 
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                setSearchTerm("");
-                setSelectedBranch("all");
-                setSelectedStatus("all");
-              }}
-              className="text-xs h-9"
-            >
-              Reset
-            </Button>
+              {/* Status Filter */}
+              <select
+                value={selectedStatus}
+                onChange={(e) => setSelectedStatus(e.target.value)}
+                className="text-xs h-9 border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#E4002B]/20 focus:border-[#E4002B]"
+              >
+                <option value="all">All Account Statuses</option>
+                <option value="active">Active Accounts</option>
+                <option value="pending">Pending Approval</option>
+                <option value="expiring_soon">Expiring This Week</option>
+                <option value="expired">Expired Access</option>
+                <option value="deactivated">Archived / Deactivated</option>
+              </select>
+
+              {/* Exam Date Range */}
+              <div className="flex items-center gap-1.5 text-xs">
+                <span className="text-[11px] font-semibold text-slate-500">Exam:</span>
+                <Input
+                  type="date"
+                  value={examFrom}
+                  onChange={(e) => setExamFrom(e.target.value)}
+                  title="Practical Exam From Date"
+                  className="text-xs h-9 w-[135px]"
+                />
+                <span className="text-slate-400">-</span>
+                <Input
+                  type="date"
+                  value={examTo}
+                  onChange={(e) => setExamTo(e.target.value)}
+                  title="Practical Exam To Date"
+                  className="text-xs h-9 w-[135px]"
+                />
+              </div>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setSearchTerm("");
+                  setSelectedBranches([]);
+                  setSelectedStatus("all");
+                  setExamFrom("");
+                  setExamTo("");
+                }}
+                className="text-xs h-9"
+              >
+                Reset
+              </Button>
+            </div>
           </div>
+
+          {/* Selected Branch Chips */}
+          {hasGlobalScope && selectedBranches.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100">
+              <span className="text-[11px] font-semibold text-slate-500 mr-1">
+                Filtered Branches ({selectedBranches.length}):
+              </span>
+              {selectedBranches.map((code) => {
+                const match = branches.find((b) => b.code === code);
+                return (
+                  <span
+                    key={code}
+                    className="inline-flex items-center gap-1 px-2 py-0.5 bg-red-50 text-[#E4002B] border border-red-200 rounded text-[11px] font-semibold"
+                  >
+                    <span>{match ? `${match.code} - ${match.name}` : code}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleRemoveBranchFilter(code)}
+                      className="hover:text-slate-900"
+                      aria-label={`Remove branch ${code}`}
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setSelectedBranches([])}
+                className="text-[11px] text-slate-500 hover:text-[#E4002B] underline ml-1"
+              >
+                Clear branches
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Trainees Table Card */}
@@ -408,19 +536,21 @@ export default function AdminTraineesPage() {
                             </Button>
                           </Link>
 
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleArchiveToggle(t)}
-                            title={t.status === "deactivated" ? "Restore Trainee" : "Archive Trainee"}
-                            className="h-7 px-2 text-[11px] font-semibold border-gray-300"
-                          >
-                            {t.status === "deactivated" ? (
-                              <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
-                            ) : (
-                              <Archive className="w-3.5 h-3.5 text-amber-600" />
-                            )}
-                          </Button>
+                          {!isHr && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => handleArchiveToggle(t)}
+                              title={t.status === "deactivated" ? "Restore Trainee" : "Archive Trainee"}
+                              className="h-7 px-2 text-[11px] font-semibold border-gray-300"
+                            >
+                              {t.status === "deactivated" ? (
+                                <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
+                              ) : (
+                                <Archive className="w-3.5 h-3.5 text-amber-600" />
+                              )}
+                            </Button>
+                          )}
 
                           {isSuper && (
                             <Button
@@ -443,6 +573,16 @@ export default function AdminTraineesPage() {
           </div>
         </div>
       </div>
+
+      {!isHr && (
+        <SendHrReportModal
+          isOpen={isHrReportOpen}
+          onClose={() => setIsHrReportOpen(false)}
+          selectedBranches={selectedBranches}
+          initialDateFrom={examFrom || undefined}
+          initialDateTo={examTo || undefined}
+        />
+      )}
     </AdminShell>
   );
 }

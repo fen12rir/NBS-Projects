@@ -193,7 +193,10 @@ export function DashboardHeader({
     router.push("/login");
   };
 
-  const isAdmin = user?.role === "branch_admin" || user?.role === "super_admin";
+  const isAdmin =
+    user?.role === "branch_admin" ||
+    user?.role === "super_admin" ||
+    user?.role === "hr";
 
   return (
     <header
@@ -283,7 +286,11 @@ export function DashboardHeader({
               <span className="truncate max-w-[160px] lg:max-w-none">{user?.fullName || user?.name || "Trainee"}</span>
               {isAdmin && (
                 <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-none bg-slate-900 text-white font-bold leading-none shrink-0">
-                  {user?.role === "super_admin" ? "SUPER ADMIN" : "BRANCH ADMIN"}
+                  {user?.role === "super_admin"
+                    ? "SUPER ADMIN"
+                    : user?.role === "hr"
+                    ? "HR PARTNER"
+                    : "BRANCH ADMIN"}
                 </span>
               )}
             </div>

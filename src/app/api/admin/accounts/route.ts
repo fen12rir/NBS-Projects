@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
               u.last_login_at, u.created_at, b.name AS branch_name
        FROM users u
        LEFT JOIN branches b ON u.branch_code = b.code
-       WHERE u.role IN ('branch_admin', 'super_admin')
+       WHERE u.role IN ('branch_admin', 'super_admin', 'hr')
        ORDER BY u.role DESC, u.created_at DESC`
     );
 
@@ -59,7 +59,12 @@ export async function POST(request: NextRequest) {
     const email = (body.email || "").trim().toLowerCase();
     const rawContact = (body.contactNo || "").trim();
     const branchCode = (body.branchCode || "2438").trim();
-    const role = body.role === "super_admin" ? "super_admin" : "branch_admin";
+    const role =
+      body.role === "super_admin"
+        ? "super_admin"
+        : body.role === "hr"
+        ? "hr"
+        : "branch_admin";
     const password = body.password || "";
 
     if (!fullName || fullName.length < 2) {
@@ -165,7 +170,7 @@ export async function PATCH(request: NextRequest) {
     }
 
     await query(
-      "UPDATE users SET status = ?, disabled_reason = ? WHERE id = ? AND role IN ('branch_admin', 'super_admin')",
+      "UPDATE users SET status = ?, disabled_reason = ? WHERE id = ? AND role IN ('branch_admin', 'super_admin', 'hr')",
       [newStatus, newStatus === "deactivated" ? "Archived by Super Admin" : null, targetId]
     );
 
@@ -226,7 +231,7 @@ export async function DELETE(request: NextRequest) {
     }
 
     await destroyAllUserSessions(targetId);
-    await query("DELETE FROM users WHERE id = ? AND role IN ('branch_admin', 'super_admin')", [targetId]);
+    await query("DELETE FROM users WHERE id = ? AND role IN ('branch_admin', 'super_admin', 'hr')", [targetId]);
 
     await query(
       `INSERT INTO audit_log (actor_id, action, target_user_id, details)

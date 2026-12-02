@@ -305,7 +305,7 @@ CREATE TABLE IF NOT EXISTS users (
   contact_no VARCHAR(32) NOT NULL,
   branch_code VARCHAR(32) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
-  role ENUM('trainee', 'branch_admin', 'super_admin') NOT NULL DEFAULT 'trainee',
+  role ENUM('trainee', 'branch_admin', 'super_admin', 'hr') NOT NULL DEFAULT 'trainee',
   status ENUM('pending', 'active', 'rejected', 'deactivated') NOT NULL DEFAULT 'pending',
   rejection_reason VARCHAR(255) NULL,
   employee_id VARCHAR(64) NULL,
@@ -417,3 +417,4 @@ CREATE TABLE IF NOT EXISTS audit_log (
 -- Safe migration for existing databases
 ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_username VARCHAR(32) NULL AFTER employee_id;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_password VARCHAR(64) NULL AFTER pos_username;
+ALTER TABLE users MODIFY COLUMN role ENUM('trainee', 'branch_admin', 'super_admin', 'hr') NOT NULL DEFAULT 'trainee';

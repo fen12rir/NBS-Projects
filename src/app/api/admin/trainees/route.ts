@@ -16,6 +16,17 @@ function csvExcelText(val: string) {
   return `"=""${safe}"""`;
 }
 
+function toManilaDateIso(val: Date | string): string {
+  const d = val instanceof Date ? val : new Date(val);
+  if (isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(d);
+}
+
 function formatTraineesCsv(trainees: any[]) {
   const headers = [
     "Full Name",
@@ -28,6 +39,7 @@ function formatTraineesCsv(trainees: any[]) {
     "Progress %",
     "Exam Passed",
     "Exam Score",
+    "Exam Date",
     "Certified",
     "Access Expiry",
     "Last Login",
@@ -48,6 +60,7 @@ function formatTraineesCsv(trainees: any[]) {
       `${t.progressPercent}%`,
       t.examPassed ? "YES" : "NO",
       t.examScore !== null && t.examScore !== undefined ? t.examScore : "N/A",
+      t.latestExamAt ? csvExcelText(toManilaDateIso(t.latestExamAt)) : '""',
       t.isCertified ? "YES" : "NO",
       t.accessExpiresAt ? new Date(t.accessExpiresAt).toISOString().split("T")[0] : "None",
       t.lastLoginAt ? new Date(t.lastLoginAt).toISOString().split("T")[0] : "Never",
@@ -56,7 +69,7 @@ function formatTraineesCsv(trainees: any[]) {
     csvRows.push(values.join(","));
   }
 
-  // Prepend UTF-8 BOM so Excel renders Filipino characters (e.g. ñ) properly
+  // UTF-8 BOM Header
   const csvContent = "\uFEFF" + csvRows.join("\r\n");
   return new NextResponse(csvContent, {
     status: 200,
@@ -67,13 +80,26 @@ function formatTraineesCsv(trainees: any[]) {
   });
 }
 
-function filterMockTrainees(admin: any, search: string, branch: string | null, status: string | null) {
+function filterMockTrainees(
+  admin: any,
+  search: string,
+  branchCodes: string[],
+  status: string | null,
+  examFrom: string,
+  examTo: string
+) {
   let list = [...MOCK_TRAINEES];
+  const hasGlobalScope = admin.role === "super_admin" || admin.role === "hr";
 
-  if (admin.role !== "super_admin") {
+  if (!hasGlobalScope) {
     list = list.filter((t) => t.branchCode === admin.branchCode);
-  } else if (branch && branch !== "all") {
-    list = list.filter((t) => t.branchCode === branch);
+  } else if (branchCodes.length > 0) {
+    const allowed = new Set(branchCodes);
+    list = list.filter((t) => allowed.has(t.branchCode));
+  }
+
+  if (examFrom || examTo) {
+    list = list.filter((t) => t.examScore !== null && t.examScore !== undefined);
   }
 
   if (status && status !== "all") {
@@ -100,20 +126,36 @@ function filterMockTrainees(admin: any, search: string, branch: string | null, s
 }
 
 export async function GET(request: NextRequest) {
-  const auth = await requireAdmin();
+  const auth = await requireAdmin({ allowHr: true });
   if (!auth.authorized) return auth.errorResponse!;
 
   const admin = auth.user!;
-  const isSuper = admin.role === "super_admin";
+  const hasGlobalScope = admin.role === "super_admin" || admin.role === "hr";
 
   const { searchParams } = new URL(request.url);
   const search = (searchParams.get("search") || "").trim();
   const branch = searchParams.get("branch");
+  const branchesParam = searchParams.get("branches");
   const status = searchParams.get("status");
+  const examFromRaw = (searchParams.get("examFrom") || "").trim();
+  const examToRaw = (searchParams.get("examTo") || "").trim();
+  const examFrom = /^\d{4}-\d{2}-\d{2}$/.test(examFromRaw) ? examFromRaw : "";
+  const examTo = /^\d{4}-\d{2}-\d{2}$/.test(examToRaw) ? examToRaw : "";
   const isCsvExport = searchParams.get("export") === "csv";
 
+  const branchCodes = Array.from(
+    new Set(
+      [
+        ...(branchesParam ? branchesParam.split(",") : []),
+        ...(branch && branch !== "all" ? [branch] : []),
+      ]
+        .map((c) => c.trim())
+        .filter((c) => c && c !== "all")
+    )
+  );
+
   if (admin.id.startsWith("demo-")) {
-    const filtered = filterMockTrainees(admin, search, branch, status);
+    const filtered = filterMockTrainees(admin, search, branchCodes, status, examFrom, examTo);
     if (isCsvExport) {
       return formatTraineesCsv(filtered);
     }
@@ -124,16 +166,53 @@ export async function GET(request: NextRequest) {
     const conditions: string[] = ["u.role = 'trainee'"];
     const params: any[] = [];
 
-    // Branch scoping
-    if (!isSuper) {
+    // Branch Scoping
+    if (!hasGlobalScope) {
       conditions.push("u.branch_code = ?");
       params.push(admin.branchCode);
-    } else if (branch && branch !== "all") {
-      conditions.push("u.branch_code = ?");
-      params.push(branch);
+    } else if (branchCodes.length > 0) {
+      conditions.push(`u.branch_code IN (${branchCodes.map(() => "?").join(", ")})`);
+      params.push(...branchCodes);
     }
 
-    // Status filtering
+    // Exam Date Range Filter
+    if (examFrom || examTo) {
+      const rangeConds: string[] = ["sa.scenario_id = 'exam-practical'"];
+      const rangeParams: any[] = [];
+      if (examFrom) {
+        rangeConds.push("sa.timestamp >= DATE_SUB(?, INTERVAL 1 DAY)");
+        rangeParams.push(examFrom);
+      }
+      if (examTo) {
+        rangeConds.push("sa.timestamp < DATE_ADD(?, INTERVAL 2 DAY)");
+        rangeParams.push(examTo);
+      }
+      const rangeRows = await query<Array<{ user_id: string; timestamp: Date }>>(
+        `SELECT sa.user_id, sa.timestamp FROM scenario_attempts sa WHERE ${rangeConds.join(" AND ")}`,
+        rangeParams
+      );
+      const matchingUserIds = Array.from(
+        new Set(
+          (rangeRows || [])
+            .filter((r) => {
+              const d = toManilaDateIso(r.timestamp);
+              if (!d) return false;
+              if (examFrom && d < examFrom) return false;
+              if (examTo && d > examTo) return false;
+              return true;
+            })
+            .map((r) => r.user_id)
+        )
+      );
+      if (matchingUserIds.length === 0) {
+        if (isCsvExport) return formatTraineesCsv([]);
+        return NextResponse.json({ totalCount: 0, trainees: [] });
+      }
+      conditions.push(`u.id IN (${matchingUserIds.map(() => "?").join(", ")})`);
+      params.push(...matchingUserIds);
+    }
+
+    // Status Filtering
     if (status && status !== "all") {
       if (status === "expired") {
         conditions.push("u.access_expires_at IS NOT NULL AND u.access_expires_at < NOW()");
@@ -145,7 +224,7 @@ export async function GET(request: NextRequest) {
       }
     }
 
-    // Search query
+    // Search Query
     if (search) {
       conditions.push("(u.full_name LIKE ? OR u.email LIKE ? OR u.contact_no LIKE ?)");
       const searchWildcard = `%${search}%`;
@@ -173,7 +252,8 @@ export async function GET(request: NextRequest) {
         up.completed_lessons,
         (SELECT COUNT(*) FROM lesson_completions lc WHERE lc.user_id = u.id) AS completions_count,
         (SELECT MAX(sa.score) FROM scenario_attempts sa WHERE sa.user_id = u.id AND sa.scenario_id = 'exam-practical') AS exam_score,
-        (SELECT MAX(sa.passed) FROM scenario_attempts sa WHERE sa.user_id = u.id AND sa.scenario_id = 'exam-practical') AS exam_passed
+        (SELECT MAX(sa.passed) FROM scenario_attempts sa WHERE sa.user_id = u.id AND sa.scenario_id = 'exam-practical') AS exam_passed,
+        (SELECT MAX(sa.timestamp) FROM scenario_attempts sa WHERE sa.user_id = u.id AND sa.scenario_id = 'exam-practical') AS latest_exam_at
       FROM users u
       JOIN branches b ON u.branch_code = b.code
       LEFT JOIN user_progress up ON u.id = up.user_id
@@ -227,6 +307,7 @@ export async function GET(request: NextRequest) {
         certificateId: r.certificate_id,
         examScore: r.exam_score !== null ? Number(r.exam_score) : null,
         examPassed: Boolean(r.exam_passed),
+        latestExamAt: r.latest_exam_at ? new Date(r.latest_exam_at).toISOString() : null,
       };
     });
 
@@ -239,7 +320,7 @@ export async function GET(request: NextRequest) {
       trainees,
     });
   } catch (error: any) {
-    const filtered = filterMockTrainees(admin, search, branch, status);
+    const filtered = filterMockTrainees(admin, search, branchCodes, status, examFrom, examTo);
     if (isCsvExport) {
       return formatTraineesCsv(filtered);
     }

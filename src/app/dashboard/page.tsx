@@ -478,7 +478,7 @@ export default function DashboardPage() {
           );
 
           return (
-            <div className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="bg-slate-900 text-white p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6">
               <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="danger" className="bg-red-500/20 text-red-200 border-red-400/30">
@@ -496,11 +496,11 @@ export default function DashboardPage() {
                   Practical Exam: Full Cashier Shift
                 </h2>
                 <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
-                  Handle 7 real customer transactions on your own without step-by-step hints—covering cash, cards, e-wallets, loyalty, discounts, voids, and eGC reloading.
+                  Handle 7 real customer transactions on your own without step-by-step hints - covering cash, cards, e-wallets, loyalty, discounts, voids, and eGC reloading.
                 </p>
               </div>
 
-              <div className="flex flex-col items-stretch gap-2.5 shrink-0 w-full sm:w-80">
+              <div className="flex flex-col items-stretch gap-2.5 shrink-0 w-full md:w-80">
                 <Link href="/simulator?exam=practical" className="w-full block">
                   <Button
                     className="w-full h-11 bg-[#E4002B] hover:bg-[#C10024] font-semibold text-sm px-4 flex items-center justify-center space-x-2 cursor-pointer shadow-md"

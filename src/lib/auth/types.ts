@@ -1,4 +1,4 @@
-export type UserRole = "trainee" | "branch_admin" | "super_admin";
+export type UserRole = "trainee" | "branch_admin" | "super_admin" | "hr";
 
 export type UserStatus = "pending" | "active" | "rejected" | "deactivated";
 
