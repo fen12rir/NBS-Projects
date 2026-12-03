@@ -426,3 +426,22 @@ WHERE scenario_id = 'exam-practical'
   AND passed = 0
   AND score >= 70
   AND steps_completed >= 5;
+
+-- Retroactive Certification Backfill
+UPDATE user_progress up
+JOIN (
+  SELECT user_id, MAX(timestamp) AS passed_at
+  FROM scenario_attempts
+  WHERE scenario_id = 'exam-practical' AND passed = 1
+  GROUP BY user_id
+) sa ON up.user_id = sa.user_id
+JOIN (
+  SELECT user_id, COUNT(DISTINCT lesson_id) AS lesson_cnt
+  FROM lesson_completions
+  GROUP BY user_id
+  HAVING lesson_cnt >= 19
+) lc ON up.user_id = lc.user_id
+SET
+  up.certification_completed_at = COALESCE(up.certification_completed_at, sa.passed_at),
+  up.certificate_id = COALESCE(up.certificate_id, CONCAT('NBS-', YEAR(sa.passed_at), '-', UPPER(LEFT(REPLACE(UUID(), '-', ''), 8))))
+WHERE up.certification_completed_at IS NULL OR up.certificate_id IS NULL;

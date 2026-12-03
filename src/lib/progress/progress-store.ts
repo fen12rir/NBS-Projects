@@ -177,6 +177,13 @@ export async function fetchProgressFromMariaDb(): Promise<UserProgress | null> {
       });
       localStorage.setItem(getStorageKey(userId), JSON.stringify(serverProgress));
       window.dispatchEvent(new Event("nbs_progress_updated"));
+      // Sync Newly Unlocked Certification
+      if (
+        (!data.certificationCompletedAt && serverProgress.certificationCompletedAt) ||
+        (!data.certificateId && serverProgress.certificateId)
+      ) {
+        void syncToMariaDb(serverProgress);
+      }
       return serverProgress;
     }
   } catch {
