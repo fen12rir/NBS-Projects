@@ -84,7 +84,7 @@ export default function DashboardPage() {
     const passedCasesCount = latestAttempt?.caseResults
       ? latestAttempt.caseResults.filter((c) => c.passed).length
       : latestAttempt?.stepsCompleted ?? 0;
-    simulatorStatusDetail = `Practical exam: ${latestAttempt?.score ?? 0}% (${passedCasesCount}/7 cases passed) • Retake required (Requires ≥80% and ≥6 of 7 cases)`;
+    simulatorStatusDetail = `Practical exam: ${latestAttempt?.score ?? 0}% (${passedCasesCount}/7 cases passed) • Retake required (Requires ≥70% and ≥5 of 7 cases)`;
   }
 
   type CertificationStatusType = "Pending" | "In Progress" | "Certified";
@@ -105,7 +105,7 @@ export default function DashboardPage() {
         ? latestAttempt.caseResults.filter((c) => c.passed).length
         : latestAttempt?.stepsCompleted ?? 0;
       certificationDetail = hasAttempts
-        ? `Assessment score (${latestAttempt?.score ?? 0}% • ${passedCasesCount}/7 cases passed) • Requires ≥80% and ≥6/7 cases passed`
+        ? `Assessment score (${latestAttempt?.score ?? 0}% • ${passedCasesCount}/7 cases passed) • Requires ≥70% and ≥5/7 cases passed`
         : "All modules completed • Complete practical exam to earn certification";
     }
   } else {

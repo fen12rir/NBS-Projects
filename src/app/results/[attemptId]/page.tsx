@@ -155,7 +155,7 @@ export default function AssessmentResultPage() {
                         className={`text-2xl sm:text-4xl font-black font-mono ${
                           isPassed
                             ? "text-emerald-600"
-                            : attempt.score >= 80
+                            : attempt.score >= 70
                             ? "text-amber-600"
                             : "text-[#E4002B]"
                         }`}
@@ -165,10 +165,10 @@ export default function AssessmentResultPage() {
                     </div>
                     <div className="text-[10px] text-gray-500 truncate">
                       {isPracticalExam
-                        ? attempt.score >= 80 && !isPassed
-                          ? "Score target met (≥80%)"
-                          : "Pass Mark: 80% (≥6/7)"
-                        : "Pass Mark: 80%"}
+                        ? attempt.score >= 70 && !isPassed
+                          ? "Score target met (≥70%)"
+                          : "Pass Mark: 70% (≥5/7)"
+                        : "Pass Mark: 70%"}
                     </div>
                   </div>
 
@@ -194,9 +194,9 @@ export default function AssessmentResultPage() {
                       {isPassed ? (
                         <span className="text-emerald-600 font-medium">Passed criteria</span>
                       ) : isPracticalExam ? (
-                        <span className="text-red-600 font-medium">{passedCasesCount}/7 cases passed (Need ≥6)</span>
+                        <span className="text-red-600 font-medium">{passedCasesCount}/7 cases passed (Need ≥5)</span>
                       ) : (
-                        <span className="text-red-600 font-medium">Score below 80%</span>
+                        <span className="text-red-600 font-medium">Score below 70%</span>
                       )}
                     </div>
                   </div>
@@ -212,8 +212,8 @@ export default function AssessmentResultPage() {
                     </div>
                     <div className="text-[10px] truncate">
                       {isPracticalExam ? (
-                        passedCasesCount >= 6 ? (
-                          <span className="text-emerald-600 font-medium">Goal met (≥6/7 passed)</span>
+                        passedCasesCount >= 5 ? (
+                          <span className="text-emerald-600 font-medium">Goal met (≥5/7 passed)</span>
                         ) : (
                           <span className="text-red-600 font-medium">{failedCasesCount} failed / need review</span>
                         )
@@ -276,7 +276,7 @@ export default function AssessmentResultPage() {
                 </div>
                 <div>
                   <h3 className="font-extrabold text-red-950 text-sm sm:text-base">
-                    Official NBS Certification Locked (Requires ≥80% &amp; ≥6/7 Cases Passed)
+                    Official NBS Certification Locked (Requires ≥70% &amp; ≥5/7 Cases Passed)
                   </h3>
                   <div className="text-xs text-red-800 leading-relaxed space-y-1">
                     {(() => {
@@ -285,25 +285,25 @@ export default function AssessmentResultPage() {
                         : attempt.stepsCompleted;
                       const failedCasesCount = Math.max(0, attempt.totalSteps - passedCasesCount);
 
-                      if (attempt.score >= 80 && passedCasesCount < 6) {
+                      if (attempt.score >= 70 && passedCasesCount < 5) {
                         return (
                           <p>
-                            You achieved an overall score of <strong>{attempt.score}%</strong> (meeting the 80% mark), but{" "}
-                            <strong>{passedCasesCount} of {attempt.totalSteps} customer cases were passed</strong> ({failedCasesCount} {failedCasesCount === 1 ? "case" : "cases"} missed critical SOP steps or tendered incorrect change). To earn official NBS certification, you must achieve <strong>both ≥80% overall score</strong> and pass <strong>at least 6 of the 7 customer cases</strong>.
+                            You achieved an overall score of <strong>{attempt.score}%</strong> (meeting the 70% mark), but{" "}
+                            <strong>{passedCasesCount} of {attempt.totalSteps} customer cases were passed</strong> ({failedCasesCount} {failedCasesCount === 1 ? "case" : "cases"} missed critical SOP steps or tendered incorrect change). To earn official NBS certification, you must achieve <strong>both ≥70% overall score</strong> and pass <strong>at least 5 of the 7 customer cases</strong>.
                           </p>
                         );
-                      } else if (attempt.score >= 80) {
+                      } else if (attempt.score >= 70) {
                         return (
                           <p>
                             You achieved an overall score of <strong>{attempt.score}%</strong>, but{" "}
                             <strong>{failedCasesCount} customer {failedCasesCount === 1 ? "case" : "cases"} failed</strong>{" "}
-                            due to critical missed milestones. Certification requires passing at least 6 of the 7 cases (max 1 failed case).
+                            due to critical missed milestones. Certification requires passing at least 5 of the 7 cases (max 2 failed cases).
                           </p>
                         );
                       } else {
                         return (
                           <p>
-                            Trainee achieved <strong>{attempt.score}%</strong> ({passedCasesCount} of {attempt.totalSteps} cases passed). To unlock official National Book Store Cashier Certification, achieve an overall score of <strong>80% or higher</strong> and successfully pass at least 6 of the 7 customer cases in a single shift.
+                            Trainee achieved <strong>{attempt.score}%</strong> ({passedCasesCount} of {attempt.totalSteps} cases passed). To unlock official National Book Store Cashier Certification, achieve an overall score of <strong>70% or higher</strong> and successfully pass at least 5 of the 7 customer cases in a single shift.
                           </p>
                         );
                       }

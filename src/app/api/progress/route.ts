@@ -12,10 +12,15 @@ function toMysqlDate(val: unknown): Date | null {
 // Progress API Route (GET)
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url);
     const rawToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
     const session = await getSessionUser(rawToken);
-    const userId = session.user?.id || searchParams.get("userId") || "demo-cashier-001";
+    if (!session.user) {
+      return NextResponse.json(
+        { error: "Authentication required." },
+        { status: 401 }
+      );
+    }
+    const userId = session.user.id;
 
     const rows = await query<any[]>(
       "SELECT completed_lessons, completed_modules, last_active_lesson_id, last_active_module_id, certification_completed_at, certificate_id FROM user_progress WHERE user_id = ?",
@@ -66,7 +71,13 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const rawToken = request.cookies.get(SESSION_COOKIE_NAME)?.value;
     const session = await getSessionUser(rawToken);
-    const userId = session.user?.id || body.userId || "demo-cashier-001";
+    if (!session.user) {
+      return NextResponse.json(
+        { error: "Authentication required." },
+        { status: 401 }
+      );
+    }
+    const userId = session.user.id;
 
     const completedLessons = JSON.stringify(body.completedLessons || []);
     const completedModules = JSON.stringify(body.completedModules || []);

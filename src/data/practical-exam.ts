@@ -622,7 +622,7 @@ export function generatePracticalExamSession(seed?: string): PracticalExamSessio
   return {
     sessionId: `exam-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
     totalTimeLimitSeconds: 15 * 60, // 15-Minute Time Limit
-    passingScore: 80,
+    passingScore: 70,
     cases: allCases,
   };
 }

@@ -231,7 +231,7 @@ export function gradeExamSession(
   );
 
   // Passing Criteria
-  const passed = totalScore >= session.passingScore && failedCasesCount <= 1;
+  const passed = totalScore >= session.passingScore && failedCasesCount <= 2;
 
   let summaryFeedback = "";
   if (passed) {

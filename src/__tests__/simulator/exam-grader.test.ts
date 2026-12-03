@@ -7,7 +7,7 @@ describe("Practical Hands-On Exam Engine", () => {
     const session = generatePracticalExamSession();
     expect(session.cases.length).toBeGreaterThanOrEqual(6);
     expect(session.totalTimeLimitSeconds).toBe(15 * 60);
-    expect(session.passingScore).toBe(80);
+    expect(session.passingScore).toBe(70);
 
     // Opening Shift Case
     expect(session.cases[0].id).toBe("case-open-shift");
@@ -92,6 +92,24 @@ describe("Practical Hands-On Exam Engine", () => {
     const sessionResult = gradeExamSession(session, mockCaseResults, 300);
     expect(sessionResult.passed).toBe(true);
     expect(sessionResult.totalScore).toBe(85);
+
+    // 5/7 Pass Threshold Check
+    const fiveOfSevenResults = session.cases.map((c, idx) => ({
+      caseId: c.id,
+      title: c.title,
+      caseNumber: c.caseNumber || idx + 1,
+      score: idx < 5 ? 100 : 0,
+      passed: idx < 5,
+      timeSpentSeconds: 45,
+      milestonesPassed: idx < 5 ? c.milestones.length : 0,
+      milestonesTotal: c.milestones.length,
+      details: { milestonesScore: idx < 5 ? 60 : 0, finalStateScore: idx < 5 ? 25 : 0, changeScore: idx < 5 ? 10 : 0, efficiencyScore: idx < 5 ? 5 : 0 },
+      feedback: [],
+    }));
+    const fiveOfSevenGraded = gradeExamSession(session, fiveOfSevenResults, 400);
+    expect(fiveOfSevenGraded.passedCasesCount).toBe(5);
+    expect(fiveOfSevenGraded.totalScore).toBeGreaterThanOrEqual(70);
+    expect(fiveOfSevenGraded.passed).toBe(true);
   });
 
   it("grades PWD discount and shift close cases at 100% regardless of navigation keys used (e.g. F11 vs F5)", () => {

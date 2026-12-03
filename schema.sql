@@ -418,3 +418,11 @@ CREATE TABLE IF NOT EXISTS audit_log (
 ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_username VARCHAR(32) NULL AFTER employee_id;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_password VARCHAR(64) NULL AFTER pos_username;
 ALTER TABLE users MODIFY COLUMN role ENUM('trainee', 'branch_admin', 'super_admin', 'hr') NOT NULL DEFAULT 'trainee';
+
+-- Past 5/7 Practical Exam Migration
+UPDATE scenario_attempts
+SET passed = 1
+WHERE scenario_id = 'exam-practical'
+  AND passed = 0
+  AND score >= 70
+  AND steps_completed >= 5;
