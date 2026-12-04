@@ -27,7 +27,7 @@ export default function HomePage() {
   const { user, signInWithGoogle, enterDemoMode } = useAuth();
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [isNavVisible, setIsNavVisible] = useState(true);
-  const [demoAccessEnabled, setDemoAccessEnabled] = useState(true);
+  const [demoAccessEnabled, setDemoAccessEnabled] = useState(false);
   const lastScrollY = useRef(0);
 
   useLockBodyScroll(showAuthModal);

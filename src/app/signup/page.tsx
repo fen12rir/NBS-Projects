@@ -57,7 +57,7 @@ export default function SignupPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{ message: string; branchName: string } | null>(null);
-  const [demoAccessEnabled, setDemoAccessEnabled] = useState(true);
+  const [demoAccessEnabled, setDemoAccessEnabled] = useState(false);
   const [inviteToken, setInviteToken] = useState<string | null>(null);
   const [inviteInfo, setInviteInfo] = useState<{
     role: "branch_admin" | "hr" | "super_admin";

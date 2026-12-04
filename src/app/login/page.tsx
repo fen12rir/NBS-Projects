@@ -41,7 +41,7 @@ function LoginForm() {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [pendingNotice, setPendingNotice] = useState<string | null>(null);
-  const [demoAccessEnabled, setDemoAccessEnabled] = useState(true);
+  const [demoAccessEnabled, setDemoAccessEnabled] = useState(false);
 
   useEffect(() => {
     fetch("/api/settings/public")
