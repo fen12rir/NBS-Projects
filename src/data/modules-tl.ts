@@ -13,8 +13,8 @@ export interface ModuleTranslation {
 
 export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
   "mod-1": {
-    title: "Mga Batayan ng POS at Ayos ng Screen",
-    shortDesc: "Unawain ang 12 pangunahing bahagi ng screen, status ng login ng cashier, at mga detalye ng transaksyon.",
+    title: "Mga Batayan ng POS, Ayos ng Screen at Function Keys",
+    shortDesc: "Unawain ang 12 pangunahing bahagi ng screen at lahat ng function keys sa Main, 2nd, 3rd, 4th, at Payment screens.",
   },
   "mod-2": {
     title: "Pagsisimula ng Araw, Pag-login, at Pag-logout",
@@ -34,7 +34,7 @@ export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
   },
   "mod-6": {
     title: "Mga Function sa 3rd Page at Store Readings",
-    shortDesc: "Cashier (Y) Reading sa pagtatapos ng shift, Terminal (Z) Reading sa pagsasara ng tindahan, at Sales Data Verification (SDV).",
+    shortDesc: "Electronic journals, Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, at Terminal (Z) Reading.",
   },
   "mod-7": {
     title: "Mga Function sa 4th Page at Espesyal na Transaksyon",
@@ -52,7 +52,7 @@ export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
 
 export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
   "les-1-1": {
-    title: "Panimula sa Point of Sale at Ayos ng Terminal",
+    title: "Panimula sa Point of Sale, Ayos ng Terminal at Function Keys",
     objective: "Kilalanin ang 12 pangunahing bahagi ng NBS POS screen kabilang ang barcode entry, line items, at function keys.",
     instructions: [
       "Unawain na pinagsasama ng POS ang hardware (terminal, barcode scanner, receipt printer) at software.",
@@ -142,7 +142,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-3-2": {
-    title: "NBS Loyalty (LNC at LNQR)",
+    title: "Bonus Buy at NBS Loyalty (LNC at LNQR)",
     objective: "Tamang pagtatanong at pag-tag ng loyalty membership ng customer at pagkumpleto ng LNQR flow habang nagbabayad.",
     instructions: [
       "I-scan o ilagay ang mga item sa active register, pagkatapos ay pindutin ang F4 (Payment) para magpatuloy sa bayad.",
@@ -178,7 +178,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-4-1": {
-    title: "Paglalagay ng Quantity at Pag-scan ng Item",
+    title: "Paglalagay ng Quantity (F3) at Non-Merchandise (F6)",
     objective: "Magtakda ng item multiplier bago mag-scan para maiwasan ang paulit-ulit na pag-scan ng parehong item.",
     instructions: [
       "Kapag bumili ang customer ng maraming piraso ng parehong item, pindutin ang F3 (Quantity).",
@@ -225,7 +225,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-5-1": {
-    title: "Mga Transaction Discount (Senior Citizen, PWD, Employee)",
+    title: "Mga Transaction Discount (F6) at Price Change (F3)",
     objective: "Magbigay ng tamang statutory o company discount na may pahintulot ng supervisor.",
     instructions: [
       "Para sa Transaction Discounts (Senior Citizen, PWD, Employee, LNQR Family): Ilapat MUNA ang diskwento BAGO mag-scan o maglagay ng item ng customer. Pindutin ang F5 (Option) mula sa Main Screen para pumasok sa 2nd Page.",
@@ -254,7 +254,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-5-2": {
-    title: "Suspend, Recall, at Reprint",
+    title: "Suspend, Recall, Reprint at No Sale",
     objective: "Ligtas na i-hold ang transaksyon kapag may kukunin pang item ang customer, at mag-reprint ng lumang resibo.",
     instructions: [
       "Kailan Ginagamit ang Suspend (F9) at Recall (F7) - Aktwal na Halimbawa: Gamitin ang F9 (Suspend) sa Main Page kapag may nakalimutang kunin na item ang customer sa aisle upang pansamantalang i-hold ang kanyang binibili at maasikaso mo ang susunod na customer sa pila. Tandaan: Kapag nag-Suspend (o nag-Trx Void gamit ang F8), kusang mare-reset ang anumang nakalapat na Transaction Discount upang malinis ang susunod na transaksyon.",
@@ -280,7 +280,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-6-1": {
-    title: "Cashier (Y) Reading at Terminal (Z) Reading",
+    title: "Journals, Cashier (Y) at Terminal (Z) Readings",
     objective: "Isagawa ang pormal na shift at daily reconciliation na kinakailangan ng store accounting.",
     instructions: [
       "Pindutin nang dalawang beses ang F5 para lumipat mula Main -> 2nd -> 3rd Page.",
@@ -304,7 +304,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-6-2": {
-    title: "Sales Data Verification (SDV)",
+    title: "Post Void (F2) at Sales Data Verification (SDV)",
     objective: "Siguraduhing tugma ang sales header, item detail, at payment tallies sa POS database.",
     instructions: [
       "Kailan Ginagamit ang Post Void (F2 sa 3rd Page) - Aktwal na Halimbawa: Hindi tulad ng Trx Void (na ginagamit bago magbayad), ginagamit lamang ang F2 (Post Void) kapag NABAYARAN NA at NAI-PRINT NA ang Official Receipt sa parehong shift - halimbawa, kailangang kanselahin ang natapos na resibo dahil maling tender method ang nagamit at kailangang ulitin ang transaksyon. Tawagin ang iyong Store Supervisor o Branch Manager upang suriin ang nai-print na resibo at ilagay ang kanilang Manager Override credentials, at kumpirmahin ang OR number.",
@@ -322,7 +322,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-7-1": {
-    title: "Mga Transaction Comment (TIN at Corporate Billing)",
+    title: "Mga Transaction Comment (F3) at Non-Sales (F4)",
     objective: "Maglagay ng BIR-compliant customer details para sa corporate o tax-exempt transactions.",
     instructions: [
       "Pindutin nang tatlong beses ang F5 para pumunta sa 4th Page (o pindutin ang F11 Page Up mula Main Screen para direkta sa 4th Page; gamitin ang F12 para bumalik sa Main).",
@@ -371,7 +371,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-7-3": {
-    title: "eGC Reloading",
+    title: "eGC Reloading (F4 Non Sales)",
     objective: "Iproseso ang LNQR eGC reloading gamit ang F4 Non Sales sa 4th Screen at tapusin ang Acknowledgement Receipt payment.",
     instructions: [
       "Pumunta sa 4th Page ng POS (pindutin nang tatlong beses ang F5 o pindutin ang F11 Page Up mula sa Main Screen) at pindutin ang F4 (Non Sales).",

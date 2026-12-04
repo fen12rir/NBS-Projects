@@ -233,10 +233,10 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Suppose you notice a date/time discrepancy during Start of Day. Select [No] (press ENTER on [No] or click [No]) to test the Service Desk alert screen.",
+        instruction: "Step 1: Check the POS Date & Time shown on the screen - it does NOT match today's actual date and time! Select [No] (press ENTER on [No] or click [No]) to report the discrepancy to the Service Desk.",
         expectedAction: "VERIFY_DATE_NO",
-        hint: "Click [No] or press Enter while [No] is highlighted.",
-        errorFeedback: "Select [No] to test the incorrect date/time alert."
+        hint: "Click [No] or press Enter while [No] is highlighted because the displayed POS Date & Time is incorrect.",
+        errorFeedback: "The POS Date & Time is incorrect - select [No] to trigger the Service Desk alert."
       },
       {
         stepNumber: 2,
@@ -2306,49 +2306,106 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   // =========================================================================
   {
     id: "scen-les-9-1",
-    title: "Lesson 9-1 Practice: Pre-Certification Warmup (Void & Readiness)",
-    description: "Quick warmup before the final certification: scan an item, initiate Item Void with supervisor override, select the void reason, and complete the line void to ensure total register readiness.",
+    title: "Lesson 9-1 Practice: Pre-Certification End-to-End Review",
+    reminder: "Reminder: Apply Discounts (F6 on 2nd Page) BEFORE scanning items, settle payment cleanly, and verify SDV (F10 on 3rd Page) before closing.",
+    description: "Final end-to-end review before the Practical Exam: apply a Senior Citizen Discount FIRST, scan an item, complete a Cash checkout, and run an SDV check on the 3rd Screen.",
     moduleRef: "mod-9",
     lessonRef: "les-9-1",
     passingScore: 70,
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Scan or enter barcode 'NBS-ART-004' (Faber-Castell Color Pencils) and press ENTER.",
+        instruction: "Step 1: A Senior Citizen customer presents their ID before checkout. Press F5 (OPTION) to go to the 2nd Screen and apply the discount FIRST before scanning items.",
+        expectedAction: "NAV_SECOND",
+        hint: "Click F5 Option on the right keypad or press F5.",
+        errorFeedback: "Press F5 (OPTION) to navigate to the 2nd Screen."
+      },
+      {
+        stepNumber: 2,
+        instruction: "Step 2: On the 2nd Screen, press F6 (TRX DISC) to open the Transaction Discount list.",
+        expectedAction: "TRX_DISC",
+        hint: "Click F6 Trx Disc on the 2nd Screen.",
+        errorFeedback: "Press F6 (TRX DISC) on the 2nd Screen."
+      },
+      {
+        stepNumber: 3,
+        instruction: "Step 3: Select Senior Citizen Discount (ZSEN, 20%) and click [SELECT <Alt-Enter>] (or press Alt+Enter / ENTER) to return to the Main Screen.",
+        expectedAction: "APPLY_DISCOUNT",
+        hint: "Select Senior Citizen Discount (ZSEN, 20%) and press Alt+Enter / Enter.",
+        errorFeedback: "Select a discount and click [SELECT <Alt-Enter>] to apply it."
+      },
+      {
+        stepNumber: 4,
+        instruction: "Step 4: Back on the Main Screen with the discount active, scan or enter 'NBS-ART-004' (Faber-Castell Color Pencils) and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-ART-004",
         hint: "Type NBS-ART-004 into the barcode box and press Enter.",
         errorFeedback: "Please scan or type NBS-ART-004."
       },
       {
-        stepNumber: 2,
-        instruction: "Step 2: Customer decides to cancel this item (remember: we only use Item Void if we punched a wrong item, punched too many, or the customer changed his/her mind). Press F7 (ITEM VOID).",
-        expectedAction: "ITEM_VOID",
-        hint: "Click F7 ITEM VOID in the right column or press F7.",
-        errorFeedback: "Press F7 for Item Void."
-      },
-      {
-        stepNumber: 3,
-        instruction: "Step 3: The Manager Override screen opens. Call your Store Supervisor or Branch Manager to authorize the void, then click [Yes] (or press ENTER).",
-        expectedAction: "CONFIRM_OVERRIDE",
-        hint: "Click [Yes] or press ENTER in the Manager Override screen.",
-        errorFeedback: "Click [Yes] (or press ENTER) to continue with the void."
-      },
-      {
-        stepNumber: 4,
-        instruction: "Step 4: Choose 'Customer Cancel' in Select a Reason, then click [Ok] (or press Alt+Enter / ENTER).",
-        expectedAction: "CONFIRM_ITEM_VOID",
-        expectedData: "Customer Cancel",
-        hint: "Select Customer Cancel in the Item Void reason list and click [Ok] (or press Alt+Enter).",
-        errorFeedback: "Select Customer Cancel and click [Ok] to confirm the item-void reason."
-      },
-      {
         stepNumber: 5,
-        instruction: "Step 5: Select the Faber-Castell Color Pencils line item and confirm the void with Alt+Enter (or click 'Confirm Void Item <Alt+Enter>').",
-        expectedAction: "SCAN_VOID_SKU",
-        expectedData: "NBS-ART-004",
-        hint: "Click the NBS-ART-004 line item, then click Confirm Void Item <Alt+Enter> or press Alt+Enter.",
-        errorFeedback: "Select NBS-ART-004 and confirm the item void."
+        instruction: "Step 5: Press F4 (PAYMENT) to proceed to checkout.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Click F4 Payment or press F4.",
+        errorFeedback: "Press F4 (PAYMENT) to proceed to checkout."
+      },
+      {
+        stepNumber: 6,
+        instruction: "Step 6: On the BONUS BUY LIST, no paper bag is needed. Press Alt+B (or click [CANCEL]) and confirm [Yes].",
+        expectedAction: "CONFIRM_BEST_BUY",
+        hint: "Press Alt+B or click [CANCEL] then confirm [Yes].",
+        errorFeedback: "Cancel the Bonus Buy List with Alt+B -> Yes."
+      },
+      {
+        stepNumber: 7,
+        instruction: "Step 7: Press F4 (PAYMENT) again to open the 'Choose Option' loyalty dialog.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 or click F4 Payment.",
+        errorFeedback: "Press F4 (PAYMENT) again to open the loyalty dialog."
+      },
+      {
+        stepNumber: 8,
+        instruction: "Step 8: Select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to proceed to the Payment Screen."
+      },
+      {
+        stepNumber: 9,
+        instruction: "Step 9: Notice the 20% Senior Citizen discount is now applied on the Payment Screen! Enter cash tender '200' and press ENTER (or click [Ok]) to complete the sale.",
+        expectedAction: "CONFIRM_TENDER",
+        expectedData: 200,
+        hint: "Type 200 in the Cash Amount field and press Enter.",
+        errorFeedback: "Enter 200 as the cash tender and confirm."
+      },
+      {
+        stepNumber: 10,
+        instruction: "Step 10: Press F5 (OPTION) once to advance to the 2nd Screen on your way to the 3rd Screen for SDV.",
+        expectedAction: "NAV_SECOND",
+        hint: "Press F5 (OPTION) once.",
+        errorFeedback: "Press F5 (OPTION) to advance to the 2nd Screen."
+      },
+      {
+        stepNumber: 11,
+        instruction: "Step 11: Press F5 (OPTION) again to advance to the 3rd Screen.",
+        expectedAction: "NAV_THIRD",
+        hint: "Press F5 (OPTION) again.",
+        errorFeedback: "Press F5 (OPTION) to advance to the 3rd Screen."
+      },
+      {
+        stepNumber: 12,
+        instruction: "Step 12: On the 3rd Screen, press F10 (SDV) to verify Sales Data before closing.",
+        expectedAction: "SDV_CHECK",
+        hint: "Click F10 SDV at the bottom of the 3rd Screen keypad.",
+        errorFeedback: "Press F10 (SDV) on the 3rd Screen."
+      },
+      {
+        stepNumber: 13,
+        instruction: "Step 13: Confirm that Saleshdr, Salesdtl, and Paydtl all show 'Tally', then press ESC (or click CANCEL <Alt-B>) to complete the Final Review!",
+        expectedAction: "CLOSE_SDV",
+        hint: "Press ESC or click CANCEL <Alt-B> to close SDV.",
+        errorFeedback: "Close SDV with ESC or CANCEL <Alt-B>."
       }
     ]
   },

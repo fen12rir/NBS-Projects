@@ -4,7 +4,12 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TRAINING_MODULES } from "@/data/modules";
-import { getLocalProgress, UserProgress } from "@/lib/progress/progress-store";
+import {
+  getLocalProgress,
+  UserProgress,
+  isModuleUnlocked,
+  getBlockingModuleFor,
+} from "@/lib/progress/progress-store";
 import { useAuth } from "@/lib/auth/auth-context";
 import { useLockBodyScroll } from "@/lib/use-lock-body-scroll";
 import { 
@@ -22,7 +27,8 @@ import {
   FileCheck2,
   Sparkles,
   Monitor,
-  Shield
+  Shield,
+  Lock
 } from "lucide-react";
 
 interface LearningSidebarProps {
@@ -226,7 +232,9 @@ export function LearningSidebar({
           <div className="space-y-1">
             {TRAINING_MODULES.map((mod, modIdx) => {
               const isCurrentMod = currentModuleId === mod.id;
-              const isExpanded = Boolean(expandedModules[mod.id] || isCurrentMod);
+              const isUnlocked = isModuleUnlocked(mod.id, progress, isAdmin);
+              const blockingMod = !isUnlocked ? getBlockingModuleFor(mod.id, progress) : null;
+              const isExpanded = isUnlocked && Boolean(expandedModules[mod.id] || isCurrentMod);
               const isCompleted = isModuleCompleted(mod);
               const inProgress = isModuleInProgress(mod);
 
@@ -234,22 +242,35 @@ export function LearningSidebar({
                 <div
                   key={mod.id}
                   className={`rounded-lg border transition-all overflow-hidden ${
-                    isCurrentMod
+                    !isUnlocked
+                      ? "border-gray-100 bg-gray-50/80 opacity-70"
+                      : isCurrentMod
                       ? "border-red-200 bg-red-50/20 shadow-xs"
                       : "border-gray-100 hover:border-gray-200 bg-white"
                   }`}
                 >
                   {/* Module Bar */}
                   <div
-                    className={`flex items-center justify-between px-2.5 py-2 cursor-pointer text-xs transition-colors select-none ${
-                      isCurrentMod
-                        ? "bg-[#FFF1F2]/80 text-[#E4002B] font-bold border-l-4 border-[#E4002B]"
-                        : "text-gray-800 hover:bg-gray-50"
+                    className={`flex items-center justify-between px-2.5 py-2 text-xs transition-colors select-none ${
+                      !isUnlocked
+                        ? "cursor-not-allowed text-gray-400"
+                        : isCurrentMod
+                        ? "cursor-pointer bg-[#FFF1F2]/80 text-[#E4002B] font-bold border-l-4 border-[#E4002B]"
+                        : "cursor-pointer text-gray-800 hover:bg-gray-50"
                     }`}
-                    onClick={() => toggleModule(mod.id)}
+                    title={
+                      !isUnlocked && blockingMod
+                        ? `Pass Module ${blockingMod.number} Practical Assessment to unlock`
+                        : undefined
+                    }
+                    onClick={() => {
+                      if (isUnlocked) toggleModule(mod.id);
+                    }}
                   >
                     <div className="flex items-center space-x-2 flex-1 min-w-0 pr-1">
-                      {isCompleted ? (
+                      {!isUnlocked ? (
+                        <Lock className="w-3.5 h-3.5 text-gray-400 shrink-0" />
+                      ) : isCompleted ? (
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                       ) : inProgress ? (
                         <CircleDot className="w-3.5 h-3.5 text-amber-500 shrink-0" />

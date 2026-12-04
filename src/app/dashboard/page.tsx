@@ -11,7 +11,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TRAINING_MODULES } from "@/data/modules";
 import { TRAINING_SCENARIOS } from "@/data/scenarios";
-import { getLocalProgress, fetchProgressFromMariaDb, UserProgress } from "@/lib/progress/progress-store";
+import {
+  getLocalProgress,
+  fetchProgressFromMariaDb,
+  UserProgress,
+  isModuleUnlocked,
+  getBlockingModuleFor,
+} from "@/lib/progress/progress-store";
 import { getLocalizedModule, useModuleLanguage } from "@/lib/i18n/module-language";
 import { ModuleLanguageToggle } from "@/components/ui/module-language-toggle";
 import { PortalLoadingScreen } from "@/components/ui/portal-loading-screen";
@@ -25,7 +31,8 @@ import {
   Flame, 
   Clock, 
   RotateCcw,
-  FileText
+  FileText,
+  Lock
 } from "lucide-react";
 
 export default function DashboardPage() {
@@ -388,6 +395,12 @@ export default function DashboardPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {TRAINING_MODULES.map((rawMod) => {
+              const isStaff =
+                user?.role === "super_admin" ||
+                user?.role === "branch_admin" ||
+                user?.role === "hr";
+              const isModUnlocked = isModuleUnlocked(rawMod.id, progress, isStaff);
+              const blockingMod = !isModUnlocked ? getBlockingModuleFor(rawMod.id, progress) : null;
               const mod = getLocalizedModule(rawMod, lang);
               const modLessonIds = mod.lessons.map((l) => l.id);
               const completedInMod = modLessonIds.filter((id) =>
@@ -401,20 +414,26 @@ export default function DashboardPage() {
               return (
                 <Card
                   key={mod.id}
-                  className="flex flex-col justify-between hover:border-[#E4002B]/60 hover:shadow-md transition-all group"
+                  className={`flex flex-col justify-between transition-all group ${
+                    isModUnlocked
+                      ? "hover:border-[#E4002B]/60 hover:shadow-md"
+                      : "opacity-75 bg-slate-50/70"
+                  }`}
                 >
                   <CardHeader className="space-y-2.5 pb-4">
                     <div className="flex items-center justify-between gap-2">
                       <Badge
                         variant={
-                          isModComplete
+                          !isModUnlocked
+                            ? "secondary"
+                            : isModComplete
                             ? "success"
                             : isModInProgress
                             ? "default"
                             : "secondary"
                         }
                       >
-                        Module {mod.number} • {isModComplete ? "Done" : isModInProgress ? "In Progress" : "Not Started"}
+                        Module {mod.number} • {!isModUnlocked ? "Locked" : isModComplete ? "Done" : isModInProgress ? "In Progress" : "Not Started"}
                       </Badge>
                       <span className="text-[11px] text-slate-400 font-medium flex items-center space-x-1">
                         <Clock className="w-3 h-3" />
@@ -448,22 +467,36 @@ export default function DashboardPage() {
                       </div>
                     </div>
 
-                    <Link href={`/modules/${mod.id}`} className="block">
+                    {isModUnlocked ? (
+                      <Link href={`/modules/${mod.id}`} className="block">
+                        <Button
+                          variant={isModComplete ? "outline" : "primary"}
+                          size="sm"
+                          className="w-full font-semibold text-xs flex items-center justify-center space-x-1"
+                        >
+                          <span>
+                            {isModComplete
+                              ? "Review Module"
+                              : isModInProgress
+                              ? "Continue Module"
+                              : "Start Module"}
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </Button>
+                      </Link>
+                    ) : (
                       <Button
-                        variant={isModComplete ? "outline" : "primary"}
+                        variant="outline"
                         size="sm"
-                        className="w-full font-semibold text-xs flex items-center justify-center space-x-1"
+                        disabled
+                        className="w-full font-semibold text-xs flex items-center justify-center space-x-1.5 text-slate-500 cursor-not-allowed"
                       >
+                        <Lock className="w-3.5 h-3.5 shrink-0" />
                         <span>
-                          {isModComplete
-                            ? "Review Module"
-                            : isModInProgress
-                            ? "Continue Module"
-                            : "Start Module"}
+                          Pass Module {blockingMod?.number ?? mod.number - 1} Assessment
                         </span>
-                        <ChevronRight className="w-3.5 h-3.5" />
                       </Button>
-                    </Link>
+                    )}
                   </CardContent>
                 </Card>
               );

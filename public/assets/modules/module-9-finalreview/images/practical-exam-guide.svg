@@ -4,11 +4,8 @@
   <rect x="0" y="0" width="1280" height="10" fill="#E4002B" />
 
   <!-- Top Header -->
-  <text x="56" y="76" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="44" fill="#E4002B">National</text>
-  <text x="116" y="98" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" fill="#E4002B">BOOK STORE</text>
-
-  <rect x="276" y="34" width="948" height="64" rx="32" fill="#E5E7EB" />
-  <text x="316" y="76" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" letter-spacing="1.5" fill="#111827">PRACTICAL CERTIFICATION EXAM GUIDE</text>
+  <rect x="56" y="34" width="1168" height="64" rx="32" fill="#E5E7EB" />
+  <text x="640" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="30" letter-spacing="1.5" fill="#111827">PRACTICAL CERTIFICATION EXAM GUIDE</text>
 
   <!-- Subtitle Strip -->
   <rect x="56" y="122" width="1168" height="48" rx="8" fill="#FEF2F2" stroke="#FECACA" stroke-width="1.5" />

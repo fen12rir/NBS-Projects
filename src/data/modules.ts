@@ -32,13 +32,13 @@ export const TRAINING_MODULES: TrainingModule[] = [
   {
     id: "mod-1",
     number: 1,
-    title: "POS Basics and Screen Layout",
-    shortDesc: "Understand the 12 core screen sections, cashier login status, and transaction details.",
+    title: "POS Basics, Screen Layout & Function Keys",
+    shortDesc: "Understand the 12 core screen sections and all POS function keys across Main, 2nd, 3rd, 4th, and Payment screens.",
     deckPages: "Slides 3-6",
     lessons: [
       {
         id: "les-1-1",
-        title: "Introduction to Point of Sale & Terminal Layout",
+        title: "Introduction to Point of Sale, Terminal Layout & Function Keys",
         objective: "Identify the 12 key sections of the NBS POS screen including barcode entry, line items, and function keys.",
         deckSlideRef: "Slides 3-6",
         visualAssets: [
@@ -211,7 +211,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
       },
       {
         id: "les-3-2",
-        title: "NBS Loyalty (LNC & LNQR)",
+        title: "Bonus Buy & NBS Loyalty (LNC & LNQR)",
         objective: "Correctly prompt and tag customer loyalty membership and complete the LNQR flow during a transaction.",
         deckSlideRef: "Slides 21-24",
         visualAssets: [
@@ -281,7 +281,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-4-1",
-        title: "Quantity Entry & Scanning Items",
+        title: "Quantity Entry (F3) & Non-Merchandise (F6)",
         objective: "Set item multiplier before scanning to avoid repetitive single-item entries.",
         deckSlideRef: "Slides 27, 29-31",
         visualAssets: [
@@ -384,7 +384,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-5-1",
-        title: "Transaction Discounts (Senior Citizen, PWD, Employee)",
+        title: "Transaction Discounts (F6) & Price Change (F3)",
         objective: "Apply mandated statutory or company discounts with supervisor authorization.",
         deckSlideRef: "Slides 48, 50-53, 63-66",
         visualAssets: [
@@ -442,7 +442,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
       },
       {
         id: "les-5-2",
-        title: "Suspend, Recall, and Reprint",
+        title: "Suspend, Recall, Reprint & No Sale",
         objective: "Safely hold transactions when a customer needs to grab an extra item, and reprint past receipts.",
         deckSlideRef: "Slides 44, 48, 55-61",
         visualAssets: [
@@ -505,12 +505,12 @@ export const TRAINING_MODULES: TrainingModule[] = [
     id: "mod-6",
     number: 6,
     title: "Third-Page Functions & Store Readings",
-    shortDesc: "End-of-shift Cashier (Y) Reading, End-of-day Terminal (Z) Reading, and Sales Data Verification (SDV).",
+    shortDesc: "Electronic journals, Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, and Terminal (Z) Reading.",
     deckPages: "Slides 68-82",
     lessons: [
       {
         id: "les-6-1",
-        title: "Cashier (Y) Reading & Terminal (Z) Reading",
+        title: "Journals, Cashier (Y) & Terminal (Z) Readings",
         objective: "Perform formal shift and daily reconciliations mandated by store accounting.",
         deckSlideRef: "Slides 68-76",
         visualAssets: [
@@ -551,7 +551,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
       },
       {
         id: "les-6-2",
-        title: "Sales Data Verification (SDV)",
+        title: "Post Void (F2) & Sales Data Verification (SDV)",
         objective: "Ensure sales header, item detail, and payment tallies align across the POS database.",
         deckSlideRef: "Slides 70-71",
         visualAssets: [
@@ -589,7 +589,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-7-1",
-        title: "Transaction Comments (TIN & Corporate Billing)",
+        title: "Transaction Comments (F3) & Non-Sales (F4)",
         objective: "Enter BIR-compliant customer details for corporate or tax-exempt transactions.",
         deckSlideRef: "Slides 83, 86-88",
         visualAssets: [
@@ -684,7 +684,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
       },
       {
         id: "les-7-3",
-        title: "eGC Reloading",
+        title: "eGC Reloading (F4 Non Sales)",
         objective: "Process LNQR eGC reloading using the 4th-Screen F4 Non Sales function and complete the Acknowledgement Receipt payment.",
         deckSlideRef: "Slides 84-85, eGC Reloading SOP",
         visualAssets: [

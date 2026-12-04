@@ -39,8 +39,8 @@ export function ReturnRefundScreen({
   const [returnStep, setReturnStep] = useState<"STORE" | "MANAGER_OVERRIDE" | "DETAILS">(
     mode === "RETURN" ? "STORE" : "DETAILS"
   );
-  const [managerUsername, setManagerUsername] = useState("");
-  const [managerPassword, setManagerPassword] = useState("");
+  const [managerUsername, setManagerUsername] = useState("admin");
+  const [managerPassword, setManagerPassword] = useState("1234");
   const [managerAuthError, setManagerAuthError] = useState("");
 
   const confirmRefund = () => {

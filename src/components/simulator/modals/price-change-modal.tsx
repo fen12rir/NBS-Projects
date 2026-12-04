@@ -23,7 +23,7 @@ export function PriceChangeModal({
   const [selectedItemId, setSelectedItemId] = useState(defaultItem?.id || "");
   const [newPrice, setNewPrice] = useState("");
   const [selectedReason, setSelectedReason] = useState("Manager Discretion / Markdown");
-  const [supervisorPass, setSupervisorPass] = useState("");
+  const [supervisorPass, setSupervisorPass] = useState("1234");
   const [isSupervisorOverridden, setIsSupervisorOverridden] = useState(false);
   const [authError, setAuthError] = useState("");
 

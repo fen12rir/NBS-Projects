@@ -4539,7 +4539,11 @@ function SimulatorContent() {
           {/* Start of Day Verify */}
           {terminalMode === "START_OF_DAY_VERIFY" && (
             <StartOfDayVerifyScreen
-              now={now}
+              now={
+                activeScenario?.steps[currentStepIndex]?.expectedAction === "VERIFY_DATE_NO"
+                  ? new Date(now.getTime() - (2 * 24 * 60 + 3 * 60 + 17) * 60 * 1000)
+                  : now
+              }
               selectedButton={selectedSodButton}
               onVerifyYes={handleVerifyDateYes}
               onVerifyNo={handleVerifyDateNo}

@@ -14,8 +14,11 @@ import {
   getLocalProgress, 
   fetchProgressFromMariaDb,
   markLessonAsCompleted, 
-  UserProgress 
+  UserProgress,
+  isModuleUnlocked,
+  getBlockingModuleFor,
 } from "@/lib/progress/progress-store";
+import { useAuth } from "@/lib/auth/auth-context";
 import { getLocalizedLesson, getLocalizedModule, useModuleLanguage } from "@/lib/i18n/module-language";
 import { ModuleLanguageToggle } from "@/components/ui/module-language-toggle";
 import { useSpeech } from "@/lib/speech/use-speech";
@@ -38,11 +41,15 @@ import {
   Volume2,
   VolumeX,
   Settings,
-  Globe
+  Globe,
+  Lock
 } from "lucide-react";
 
 function LessonDetailContent() {
   const params = useParams();
+  const { user } = useAuth();
+  const isStaff =
+    user?.role === "branch_admin" || user?.role === "super_admin" || user?.role === "hr";
   const router = useRouter();
   const searchParams = useSearchParams();
   const moduleId = params.moduleId as string;
@@ -177,6 +184,45 @@ function LessonDetailContent() {
           </Link>
         </div>
       </div>
+    );
+  }
+
+  const isUnlocked = isModuleUnlocked(currentModule.id, progress, isStaff);
+  const blockingModule = getBlockingModuleFor(currentModule.id, progress);
+
+  if (!isUnlocked && blockingModule) {
+    return (
+      <LearningShell currentModuleId={moduleId} currentLessonId={lessonId}>
+        <div className="max-w-3xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="bg-white border-2 border-amber-300 p-6 sm:p-8 text-center space-y-4 shadow-sm">
+            <div className="w-12 h-12 mx-auto rounded-full bg-amber-100 text-amber-700 flex items-center justify-center">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl sm:text-2xl font-black text-gray-900">
+              Module {currentModule.number} is Locked
+            </h1>
+            <p className="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
+              You must complete and pass the{" "}
+              <strong className="text-gray-900">
+                Module {blockingModule.number} Practical Assessment
+              </strong>{" "}
+              before continuing to Module {currentModule.number}.
+            </p>
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link href={`/simulator?module=${blockingModule.id}`}>
+                <Button className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-5 py-2.5">
+                  Take Module {blockingModule.number} Assessment
+                </Button>
+              </Link>
+              <Link href={`/modules/${blockingModule.id}`}>
+                <Button variant="outline" className="font-bold text-xs px-5 py-2.5">
+                  Go to Module {blockingModule.number}
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </LearningShell>
     );
   }
 

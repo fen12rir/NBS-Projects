@@ -25,9 +25,9 @@ export function ManagerOverrideScreen({
   onConfirm,
   onCancel,
 }: ManagerOverrideScreenProps) {
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [focusedField, setFocusedField] = useState<"USERNAME" | "PASSWORD" | "YES" | "NO">("USERNAME");
+  const [username, setUsername] = useState("admin");
+  const [password, setPassword] = useState("1234");
+  const [focusedField, setFocusedField] = useState<"USERNAME" | "PASSWORD" | "YES" | "NO">("PASSWORD");
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

@@ -1,4 +1,5 @@
 import { TRAINING_MODULES } from "@/data/modules";
+import { getScenarioForModule } from "@/data/scenarios";
 
 export interface AttemptRecord {
   id: string;
@@ -264,4 +265,40 @@ export function recordScenarioAttempt(attempt: AttemptRecord): UserProgress {
   });
   saveLocalProgress(updated, attempt);
   return updated;
+}
+
+// Module Assessment Unlock Helpers
+export function hasPassedModuleAssessment(
+  moduleId: string,
+  progress: UserProgress | null | undefined
+): boolean {
+  const assessment = getScenarioForModule(moduleId);
+  if (!assessment) return true;
+  if (!progress?.scenarioAttempts) return false;
+  return progress.scenarioAttempts.some(
+    (a) => a.scenarioId === assessment.id && a.passed
+  );
+}
+
+export function getBlockingModuleFor(
+  moduleId: string,
+  progress: UserProgress | null | undefined
+) {
+  const idx = TRAINING_MODULES.findIndex((m) => m.id === moduleId);
+  if (idx <= 0) return null;
+  for (let i = 0; i < idx; i++) {
+    if (!hasPassedModuleAssessment(TRAINING_MODULES[i].id, progress)) {
+      return TRAINING_MODULES[i];
+    }
+  }
+  return null;
+}
+
+export function isModuleUnlocked(
+  moduleId: string,
+  progress: UserProgress | null | undefined,
+  bypassLock = false
+): boolean {
+  if (bypassLock) return true;
+  return getBlockingModuleFor(moduleId, progress) === null;
 }

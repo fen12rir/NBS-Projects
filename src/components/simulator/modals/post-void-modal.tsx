@@ -19,7 +19,7 @@ export function PostVoidModal({
   const [orNumber, setOrNumber] = useState("");
   const [selectedReason, setSelectedReason] = useState("Customer Request / Changed Mind");
   const [isSupervisorOverridden, setIsSupervisorOverridden] = useState(false);
-  const [supervisorPass, setSupervisorPass] = useState("");
+  const [supervisorPass, setSupervisorPass] = useState("1234");
   const [authError, setAuthError] = useState("");
 
   useLockBodyScroll(true);
