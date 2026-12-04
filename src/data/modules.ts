@@ -49,28 +49,43 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             src: "/assets/modules/module-4-main-page-keys/images/function-keys-mainpage.png",
-            caption: "Function Keys - Main Page: F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, and F9 Suspend.",
-            alt: "Main Page POS function keys description slide"
+            caption: "Function Keys - Main Page (Right Column): F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, and F9 Suspend.",
+            alt: "Main Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-mainpage-2.png",
+            caption: "Function Keys - Main Page (Bottom Row): F11 Page Up, F12 Page Down, F10 CSA ON/OFF (currently not in use), and F2 Lookup (Item Inquiry for SRP/Promo).",
+            alt: "Main Page POS bottom-row function keys description slide"
           },
           {
             src: "/assets/modules/module-5-second-page-functions/images/functionkeys-2ndpage.png",
-            caption: "Function Keys - 2nd Page: Press F5 (Option) from the Main Page to access Reprint, Price Change, Trx Disc, Recall, Logout, and No Sale.",
-            alt: "2nd Page POS function keys description slide"
+            caption: "Function Keys - 2nd Page (Right Column): Press F5 (Option) from the Main Page to access Price Change, Trx Disc, Recall, Logout, and No Sale.",
+            alt: "2nd Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-2ndpage-2.png",
+            caption: "Function Keys - 2nd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Reprint (reprint POS receipt).",
+            alt: "2nd Page POS bottom-row function keys description slide"
           },
           {
             src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
-            caption: "Function Keys - 3rd Page (Part 1): Post Void, Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
-            alt: "3rd Page POS function keys description slide part 1"
+            caption: "Function Keys - 3rd Page (Right Column): Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
+            alt: "3rd Page POS right-column function keys description slide"
           },
           {
             src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage-2.png",
-            caption: "Function Keys - 3rd Page (Part 2): Press F5 twice from the Main Page (Main -> 2nd -> 3rd Page) to reach auditing and closing keys.",
-            alt: "3rd Page POS function keys description slide part 2"
+            caption: "Function Keys - 3rd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Post Void.",
+            alt: "3rd Page POS bottom-row function keys description slide"
           },
           {
             src: "/assets/modules/module-7-fourth-page-functions/images/functionkeys-4thpage.png",
-            caption: "Function Keys - 4th Page: Press F5 three times (or F11 from Main) to access Best Buy, Trx Comment, Non Sales, Zero Rated, Return, and Refund.",
-            alt: "4th Page POS function keys description slide"
+            caption: "Function Keys - 4th Page (Right Column): Trx Comment, Non Sales, Zero Rated, Return, and Refund.",
+            alt: "4th Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-4thpage-2.png",
+            caption: "Function Keys - 4th Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Best Buy (Bonus Buy items).",
+            alt: "4th Page POS bottom-row function keys description slide"
           },
           {
             src: "/assets/modules/module-8-payment-screens/images/functionkeys-paymentscreen.png",
@@ -81,10 +96,12 @@ export const TRAINING_MODULES: TrainingModule[] = [
         instructions: [
           "Understand that POS combines hardware (terminal, barcode scanner, receipt printer) and software.",
           "Familiarize with the 12 screen regions: Transaction No, Cashier ID, Branch Code, Barcode input, Textfield area, POS Terminal, Function Keys panel, Line item table, Total Sales, Current Date, Total Quantity, and Time.",
-          "Use F5 (Option / Next Option) to cycle forward across Main -> 2nd -> 3rd -> 4th Screens, F11 (Page Up) to jump backward (or from Main directly to 4th Screen), and F12 (Page Down) to return immediately to the Main Screen.",
+          "Important - Function Keys Change on Every Page: When you move from Main -> 2nd -> 3rd -> 4th Page using F5 (Option / Next Option), F11 (Page Up), or F12 (Page Down), BOTH the right-side function keys and the bottom-row function keys change to match that page's actions.",
+          "Notice how F2 on the bottom row changes per page: F2 is Lookup (Item Inquiry) on the Main Page, Reprint on the 2nd Page, Post Void on the 3rd Page, and Best Buy (Bonus Buy) on the 4th Page.",
+          "Note on Inactive Keys: F10 (CSA ON/OFF) on the Main Page bottom row is currently not in use, and F1 (Help) on the 2nd, 3rd, and 4th Page bottom rows is currently disabled.",
           "Observe how scanning a test item updates the Line Item Table, the black/green real-time Subtotal & Price Display, and the bottom Total Qty / Total Sales footer."
         ],
-        keyCallouts: ["F5: Option / Next Page", "F11: Page Up (Reverse / Jump to 4th)", "F12: Page Down (Return to Main)"]
+        keyCallouts: ["F5: Option / Next Page", "F11: Page Up", "F12: Page Down", "F2 Changes Per Page: Lookup / Reprint / Post Void / Best Buy"]
       }
     ]
   },
@@ -201,11 +218,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
           }
         ],
         instructions: [
-          "Press F2 (Lookup) from the main POS screen - the Lookup screen will open in F2 SKU / Barcode mode by default.",
+          "Press F2 (Lookup) on the bottom row of the Main POS screen (make sure you are on the Main Page, since F2 changes function on other pages) - the Lookup screen opens in F2 SKU / Barcode mode by default.",
           "In F2 (SKU / Barcode) mode: scan or type the GTIN/SKU (e.g. 'NBS-BK-001') in 'Look for:' and press ENTER.",
           "Press F3 inside Lookup to switch to Description search: type a title keyword (e.g. 'harvard') and press ENTER.",
           "Press F4 inside Lookup to switch to Author / Brand search: type an author or brand name (e.g. 'Casio') and press ENTER.",
-          "The PROMO column on the right displays any active promotional price alongside the regular SRP. Press Alt+Enter (CONTINUE) or double-click a row to add the item to the sale, or press ALT+B (CANCEL) to exit without adding."
+          "Use F11 / F12 (or arrow keys) to move between result rows. The PROMO column on the right displays any active promotional price alongside the regular SRP. Press Alt+Enter (CONTINUE) or double-click a row to add the item to the sale, or press ALT+B (CANCEL) to exit without adding."
         ],
         keyCallouts: ["F2: Open Lookup / SKU Search", "F3 (inside Lookup): Description search", "F4 (inside Lookup): Author search", "Alt+Enter: Continue (Add Item)", "Alt+B: Cancel Lookup"]
       },
@@ -253,7 +270,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
         instructions: [
           "Scan or enter the item(s) into the active register, then press F4 (Payment) to proceed to payment.",
-          "The BONUS BUY LIST appears first. If no bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (only use [OK] Alt+Enter when a bonus bag checkbox is checked).",
+          "The BONUS BUY LIST appears first (it can also be opened manually via F2 Best Buy on the 4th Page bottom row). If the customer wants a bonus paper bag, check the item and press Alt+Enter ([OK]); if no bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
           "Press F4 (Payment) again. A 'Choose Option' loyalty dialog appears - ask the customer if they have an NBS Loyalty membership:",
           "  • Press 1 - if the customer has NO loyalty card or QR code.",
           "  • Press 2 - if the customer has a physical Laking National Card (LNC).",
@@ -491,7 +508,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "When to Use Suspend (F9) & Recall (F7) - Real Store Example: Use F9 (Suspend) on the Main Page when a customer is at the counter and realizes they need to run back to an aisle to grab an extra item or check their wallet, so you can hold their transaction and serve the next customer in line. Note: Suspending (or voiding via F8 Trx Void) automatically clears any applied Transaction Discount from the active register so the next customer starts with a clean transaction.",
           "To recall a held sale: When the customer returns, go to the 2nd Page via F5, press F7 (Recall), call your Store Supervisor or Branch Manager to authorize the Manager Override screen, and pick the suspended transaction (returns automatically to Main Screen).",
           "When to Use No Sale (F9 on 2nd Page) - Real Store Example: Only use F9 (No Sale) when a Supervisor needs to open the cash drawer without a sale (e.g., to break bills for change or conduct a spot cash audit). Call your Supervisor or Branch Manager to enter their Manager Override credentials.",
-          "When to Use Reprint (F2 on 2nd Page) - Real Store Example: Only use F2 (Reprint) if the receipt printer paper jammed or ran out of thermal paper during printing. Call your Supervisor or Branch Manager for Manager Override, select the Official Receipt (OR) number, and confirm."
+          "When to Use Reprint (F2 on 2nd Page bottom row) - Real Store Example: Only use F2 (Reprint) if the receipt printer paper jammed or ran out of thermal paper during printing. Navigate to the 2nd Page via F5 (notice F2 on the bottom row changes from Lookup to Reprint), call your Supervisor or Branch Manager for Manager Override, select the Official Receipt (OR) number, and confirm."
         ],
         keyCallouts: ["F9 (Main): Suspend", "F7 (2nd): Recall", "F9 (2nd): No Sale", "F2 (2nd): Reprint"]
       }
@@ -567,7 +584,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           }
         ],
         instructions: [
-          "When to Use Post Void (F2 on 3rd Page) - Real Store Example: Unlike Trx Void (which cancels an unpaid transaction), use F2 (Post Void) only when a transaction was ALREADY paid and the Official Receipt was already printed earlier in the same shift - for example, the customer immediately realized the wrong payment tender was used or needs the completed receipt cancelled and re-rung. Call your Store Supervisor or Branch Manager to inspect the printed receipt and enter their Manager Override credentials, then confirm the OR number.",
+          "When to Use Post Void (F2 on 3rd Page bottom row) - Real Store Example: Unlike Trx Void (which cancels an unpaid transaction), use F2 (Post Void) only when a transaction was ALREADY paid and the Official Receipt was already printed earlier in the same shift - for example, the customer immediately realized the wrong payment tender was used or needs the completed receipt cancelled and re-rung. Navigate to the 3rd Page (F5 twice - notice F2 on the bottom row changes to Post Void), call your Store Supervisor or Branch Manager to inspect the printed receipt and enter their Manager Override credentials, then confirm the OR number.",
           "On the 3rd Page, press F10 (SDV) to verify Sales Data before printing your end-of-shift readings.",
           "Check whether the Header, Detail, and PayDetail counts are listed as 'Tally'.",
           "If any row indicates 'Not Tally', take note of the discrepancy and immediately contact your Supervisor and the Service Desk."
@@ -760,7 +777,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
         instructions: [
           "When all items are entered on the Main screen, press F4 (Payment).",
-          "The BONUS BUY LIST appears first. If no bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (only use [OK] Alt+Enter when a bonus bag checkbox is checked).",
+          "The BONUS BUY LIST appears first (it can also be opened manually via F2 Best Buy on the 4th Page bottom row). If the customer wants a bonus paper bag, check the item and press Alt+Enter ([OK]); if no bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
           "Press F4 (Payment) again. In the Choose Option dialog, select option 1 (None) if the customer has no loyalty card (or 2 for LNC / 3 for LNQR).",
           "Note on Applied Discounts: Any Transaction Discount (such as Senior Citizen or PWD 20%) is hidden on the Main Screen but automatically takes effect here on the Payment Screen (Sales shows the discounted total due) and prints on the Electronic Journal receipt.",
           "On the Payment Screen, Cash is already selected by default - no need to press F2 again. Directly type the amount handed by the customer (e.g. 250.00 or 500.00).",
@@ -868,6 +885,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
             src: "/assets/modules/module-8-payment-screens/images/pos-coupon-step2-f6.png",
             caption: "Coupon Step 2: Fill in the required details of the promotional coupon and press Process Payment / Ok.",
             alt: "Coupon details entry prompt"
+          },
+          {
+            src: "/assets/modules/module-8-payment-screens/images/pos-creditmemo-step1-f8.png",
+            caption: "Credit Memo (F8): Press F8 (Credit Memo) on the Payment Screen, enter the Credit Memo number and amount, and press Ok.",
+            alt: "Payment screen showing F8 Credit Memo tender entry"
           }
         ],
         instructions: [

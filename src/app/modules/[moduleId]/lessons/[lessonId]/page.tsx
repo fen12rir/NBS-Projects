@@ -881,10 +881,10 @@ function LessonDetailContent() {
               style={{
                 transform: `translate3d(${imagePan.x}px, ${imagePan.y}px, 0) scale(${imageScale})`,
                 transformOrigin: "center center",
-                maxHeight: "78vh",
-                maxWidth: "94vw",
+                maxHeight: "76vh",
+                maxWidth: "100%",
               }}
-              className={`object-contain select-none pointer-events-none shadow-2xl rounded ${
+              className={`w-auto h-auto object-contain select-none pointer-events-none shadow-2xl rounded ${
                 isDraggingImage ? "" : "transition-transform duration-150 ease-out"
               }`}
             />
