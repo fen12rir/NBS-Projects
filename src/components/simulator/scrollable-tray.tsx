@@ -7,12 +7,14 @@ interface ScrollableTrayProps {
   children: React.ReactNode;
   className?: string;
   contentKey?: string | number;
+  alwaysScrollable?: boolean;
 }
 
 export function ScrollableTray({
   children,
   className = "",
   contentKey,
+  alwaysScrollable = false,
 }: ScrollableTrayProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -53,8 +55,10 @@ export function ScrollableTray({
     <div className="relative min-w-0 flex-1">
       <div
         ref={scrollRef}
-        className={`${className} ${canScrollRight ? "pr-14 md:pr-0" : ""} ${
-          canScrollLeft ? "pl-6 md:pl-0" : ""
+        className={`${className} ${
+          canScrollRight ? (alwaysScrollable ? "pr-14" : "pr-14 lg:pr-0") : ""
+        } ${
+          canScrollLeft ? (alwaysScrollable ? "pl-6" : "pl-6 lg:pl-0") : ""
         }`}
       >
         {children}
@@ -66,7 +70,9 @@ export function ScrollableTray({
           type="button"
           onClick={() => scrollByAmount(-160)}
           aria-label="Scroll left"
-          className="md:hidden absolute left-0 top-1/2 -translate-y-1/2 z-10 h-5 px-1 bg-slate-800 border border-slate-500 text-amber-300 rounded flex items-center justify-center shadow"
+          className={`${
+            alwaysScrollable ? "" : "lg:hidden"
+          } absolute left-0 top-1/2 -translate-y-1/2 z-10 h-5 px-1 bg-slate-800 border border-slate-500 text-amber-300 rounded flex items-center justify-center shadow`}
         >
           <ChevronLeft className="w-3 h-3" />
         </button>
@@ -78,7 +84,9 @@ export function ScrollableTray({
           type="button"
           onClick={() => scrollByAmount(160)}
           aria-label="Scroll right for more"
-          className="md:hidden absolute right-0 top-1/2 -translate-y-1/2 z-10 h-5 px-1.5 bg-amber-400 text-slate-950 border border-amber-600 rounded flex items-center gap-0.5 text-[9px] font-extrabold uppercase tracking-tight shadow"
+          className={`${
+            alwaysScrollable ? "" : "lg:hidden"
+          } absolute right-0 top-1/2 -translate-y-1/2 z-10 h-5 px-1.5 bg-amber-400 text-slate-950 border border-amber-600 rounded flex items-center gap-0.5 text-[9px] font-extrabold uppercase tracking-tight shadow`}
         >
           <span>More</span>
           <ChevronRight className="w-3 h-3" />

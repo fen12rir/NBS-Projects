@@ -30,6 +30,7 @@ interface CustomerPanelProps {
   hasSuspendedTrx?: boolean;
   isKeyboardOpen?: boolean;
   actionLog?: ActionLogEntry[];
+  isTouchDevice?: boolean;
 }
 
 // Event Trigger Aliases
@@ -64,6 +65,7 @@ export function CustomerPanel({
   hasSuspendedTrx,
   isKeyboardOpen = false,
   actionLog = [],
+  isTouchDevice = false,
 }: CustomerPanelProps) {
   const formatTime = (secs: number | null) => {
     if (secs === null) return "--:--";
@@ -207,13 +209,22 @@ export function CustomerPanel({
       : []),
   ]);
 
+  const expandDesktop = !isTouchDevice;
+
   return (
     <div className="w-full bg-[#1F2937] text-white border-b-2 border-yellow-500 shadow-md select-none">
       {/* Row 1: Customer Identity & Active Dialogue */}
-      <div className="max-w-[1080px] mx-auto px-2.5 sm:px-4 py-1 md:py-1.5 flex items-center md:items-start justify-between gap-2">
+      <div
+        className={`max-w-[1080px] mx-auto px-2.5 sm:px-4 flex justify-between gap-2 ${
+          expandDesktop ? "py-1 lg:py-1.5 items-center lg:items-start" : "py-0.5 items-center"
+        }`}
+      >
         <ScrollableTray
-          contentKey={`${currentCase.id}-${stageNumber}`}
-          className="flex items-center md:flex-wrap gap-x-2 gap-y-1 overflow-x-auto md:overflow-visible scrollbar-none whitespace-nowrap md:whitespace-normal"
+          contentKey={`${currentCase.id}-${stageNumber}-${isTouchDevice}`}
+          alwaysScrollable={isTouchDevice}
+          className={`flex items-center gap-x-2 gap-y-1 overflow-x-auto scrollbar-none whitespace-nowrap ${
+            expandDesktop ? "lg:flex-wrap lg:overflow-visible lg:whitespace-normal" : ""
+          }`}
         >
           <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-yellow-400 text-gray-900 flex items-center justify-center font-bold shadow-inner shrink-0">
             <User className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-gray-900 shrink-0" />
@@ -240,7 +251,11 @@ export function CustomerPanel({
           )}
 
           {/* Active Customer Dialogue */}
-          <span className="text-[11px] sm:text-xs md:text-[13px] text-gray-100 italic font-medium shrink-0 md:shrink md:leading-snug">
+          <span
+            className={`text-[11px] sm:text-xs text-gray-100 italic font-medium shrink-0 ${
+              expandDesktop ? "lg:text-[13px] lg:shrink lg:leading-snug" : ""
+            }`}
+          >
             &ldquo;{activeQuote}&rdquo;
           </span>
         </ScrollableTray>
@@ -263,43 +278,52 @@ export function CustomerPanel({
       {/* Row 2: Progressive Items & Tender Tray */}
       <div
         className={`bg-[#111827] border-t border-gray-700 px-2.5 sm:px-4 text-xs font-sans ${
-          isKeyboardOpen ? "py-0.5" : "py-1 md:py-1.5"
+          isKeyboardOpen || isTouchDevice ? "py-0.5" : "py-1 lg:py-1.5"
         }`}
       >
         <div className="max-w-[1080px] mx-auto flex">
           <ScrollableTray
-            contentKey={`${currentCase.id}-tray-${stageNumber}-${handedItems.length}-${tenderItems.length}`}
-            className="flex items-center md:flex-wrap gap-2 overflow-x-auto overflow-y-hidden md:overflow-visible whitespace-nowrap md:whitespace-normal overscroll-contain scrollbar-none"
+            contentKey={`${currentCase.id}-tray-${stageNumber}-${handedItems.length}-${tenderItems.length}-${isTouchDevice}`}
+            alwaysScrollable={isTouchDevice}
+            className={`flex items-center gap-2 overflow-x-auto overflow-y-hidden whitespace-nowrap overscroll-contain scrollbar-none ${
+              expandDesktop ? "lg:flex-wrap lg:overflow-visible lg:whitespace-normal" : ""
+            }`}
           >
             {handedItems.length > 0 || tenderItems.length > 0 ? (
-              <div className="flex items-center md:flex-wrap gap-2 shrink-0 md:shrink">
+              <div className={`flex items-center gap-2 shrink-0 ${expandDesktop ? "lg:flex-wrap lg:shrink" : ""}`}>
                 {handedItems.length > 0 && (
-                  <div className="flex items-center md:flex-wrap gap-1.5 shrink-0 md:shrink">
+                  <div className={`flex items-center gap-1.5 shrink-0 ${expandDesktop ? "lg:flex-wrap lg:shrink" : ""}`}>
                     <span className="bg-emerald-900/90 text-emerald-200 border border-emerald-600 text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shrink-0">
                       Items:
                     </span>
-                    <div className="flex items-center md:flex-wrap gap-1.5 shrink-0 md:shrink">{handedItems}</div>
+                    <div className={`flex items-center gap-1.5 shrink-0 ${expandDesktop ? "lg:flex-wrap lg:shrink" : ""}`}>{handedItems}</div>
                   </div>
                 )}
 
                 {tenderItems.length > 0 && (
                   <div
-                    className={`flex items-center md:flex-wrap gap-1.5 shrink-0 md:shrink ${
-                      handedItems.length > 0 ? "pl-2 border-l border-gray-700 md:pl-0 md:border-l-0" : ""
+                    className={`flex items-center gap-1.5 shrink-0 ${
+                      expandDesktop ? "lg:flex-wrap lg:shrink" : ""
+                    } ${
+                      handedItems.length > 0
+                        ? expandDesktop
+                          ? "pl-2 border-l border-gray-700 lg:pl-0 lg:border-l-0"
+                          : "pl-2 border-l border-gray-700"
+                        : ""
                     }`}
                   >
                     <span className="bg-blue-900/90 text-blue-200 border border-blue-600 text-[9px] sm:text-[10px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded shrink-0">
                       Customer Details:
                     </span>
-                    <div className="flex items-center md:flex-wrap gap-1.5 shrink-0 md:shrink">{tenderItems}</div>
+                    <div className={`flex items-center gap-1.5 shrink-0 ${expandDesktop ? "lg:flex-wrap lg:shrink" : ""}`}>{tenderItems}</div>
                   </div>
                 )}
               </div>
             ) : (
-              <div className="bg-emerald-950/80 border border-emerald-600 rounded px-2 py-0.5 flex items-center gap-x-1.5 text-emerald-200 font-sans shadow-sm shrink-0 md:shrink text-[11px] sm:text-xs">
+              <div className={`bg-emerald-950/80 border border-emerald-600 rounded px-2 py-0.5 flex items-center gap-x-1.5 text-emerald-200 font-sans shadow-sm shrink-0 text-[11px] sm:text-xs ${expandDesktop ? "lg:shrink" : ""}`}>
                 <Info className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                 <span className="font-bold text-white shrink-0">Task:</span>
-                <span className="md:leading-snug">{activeEvent?.note || activeQuote}</span>
+                <span className={expandDesktop ? "lg:leading-snug" : ""}>{activeEvent?.note || activeQuote}</span>
               </div>
             )}
           </ScrollableTray>

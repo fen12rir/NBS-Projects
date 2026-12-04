@@ -4259,6 +4259,7 @@ function SimulatorContent() {
             hasSuspendedTrx={state.suspendedTransactions.length > 0}
             isKeyboardOpen={showOsk}
             actionLog={examActionLog}
+            isTouchDevice={isTouchDevice}
           />
         ) : (
           <GuidedStepBar
@@ -4274,6 +4275,7 @@ function SimulatorContent() {
             onFillBarcode={handleFillBarcode}
             remainingSeconds={remainingSeconds}
             pageNudge={activePageNudge}
+            isTouchDevice={isTouchDevice}
           />
         )
       )}
@@ -4442,6 +4444,7 @@ function SimulatorContent() {
                 hasSuspendedTrx={state.suspendedTransactions.length > 0}
                 isKeyboardOpen={showOsk}
                 actionLog={examActionLog}
+                isTouchDevice={isTouchDevice}
               />
             ) : (
               <GuidedStepBar
@@ -4457,6 +4460,7 @@ function SimulatorContent() {
                 onFillBarcode={handleFillBarcode}
                 remainingSeconds={remainingSeconds}
                 pageNudge={activePageNudge}
+                isTouchDevice={isTouchDevice}
               />
             )}
           </div>

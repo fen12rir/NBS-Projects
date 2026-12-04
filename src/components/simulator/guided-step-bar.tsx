@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TrainingScenario, TRAINING_SCENARIOS } from "@/data/scenarios";
 import { Button } from "@/components/ui/button";
 import { useSpeech } from "@/lib/speech/use-speech";
+import { formatGuideForDevice } from "@/lib/simulator/guide-formatter";
 import { ScrollableTray } from "./scrollable-tray";
 import {
   HelpCircle,
@@ -37,6 +38,7 @@ interface GuidedStepBarProps {
   onFillBarcode: (code: string) => void;
   remainingSeconds?: number | null;
   pageNudge?: string | null;
+  isTouchDevice?: boolean;
 }
 
 const SAMPLE_BARCODES = [
@@ -68,12 +70,23 @@ export function GuidedStepBar({
   onFillBarcode,
   remainingSeconds,
   pageNudge,
+  isTouchDevice = false,
 }: GuidedStepBarProps) {
   const [isTtsEnabled, setIsTtsEnabled] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
 
-  const currentInstruction = scenario?.steps[currentStepIndex]?.instruction;
+  const rawInstruction = scenario?.steps[currentStepIndex]?.instruction;
+  const currentInstruction = rawInstruction
+    ? formatGuideForDevice(rawInstruction, isTouchDevice)
+    : undefined;
+  const formattedHint = activeHint
+    ? formatGuideForDevice(activeHint, isTouchDevice)
+    : null;
+  const rawReminder = scenario?.steps[currentStepIndex]?.reminder || scenario?.reminder;
+  const formattedReminder = rawReminder
+    ? formatGuideForDevice(rawReminder, isTouchDevice)
+    : null;
   const isStepFinished = scenario ? currentStepIndex >= scenario.steps.length : false;
   const stepKey = scenario && !isStepFinished ? `${scenario.id}:${currentStepIndex}` : null;
   const { speechSupported, isSpeaking, speak, stop } = useSpeech();
@@ -118,7 +131,7 @@ export function GuidedStepBar({
     if (!speechSupported || !currentInstruction) return;
     const parts = [currentInstruction];
     if (pageNudge) parts.push(pageNudge);
-    if (activeHint) parts.push(`Hint: ${activeHint}`);
+    if (formattedHint) parts.push(`Hint: ${formattedHint}`);
     speak(parts.join(". "), "en-US");
   };
 
@@ -393,11 +406,14 @@ export function GuidedStepBar({
 
       {/* Row 2: Step Instruction */}
       <ScrollableTray
-        contentKey={`${scenario.id}-${currentStepIndex}-${pageNudge || ""}`}
-        className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal md:flex-wrap touch-pan-x py-0.5 md:py-1 flex items-center gap-2 scrollbar-none"
+        contentKey={`${scenario.id}-${currentStepIndex}-${pageNudge || ""}-${isTouchDevice}`}
+        alwaysScrollable={isTouchDevice}
+        className={`w-full overflow-x-auto whitespace-nowrap touch-pan-x py-0.5 flex items-center gap-2 scrollbar-none ${
+          !isTouchDevice ? "lg:overflow-visible lg:whitespace-normal lg:flex-wrap lg:py-1" : ""
+        }`}
       >
         {isFinished ? (
-          <div className="text-emerald-400 font-bold flex items-center flex-wrap gap-1.5 text-xs shrink-0 md:shrink">
+          <div className="text-emerald-400 font-bold flex items-center flex-wrap gap-1.5 text-xs shrink-0 lg:shrink">
             <CheckCircle className="w-3.5 h-3.5 shrink-0" />
             <span>
               {isLessonPractice ? "Practice Complete!" : "Assessment Complete!"} Finished all steps.
@@ -409,11 +425,19 @@ export function GuidedStepBar({
           </div>
         ) : (
           <>
-            <span className="text-[11px] sm:text-xs md:text-[13px] font-semibold text-yellow-200 shrink-0 md:shrink md:leading-snug">
+            <span
+              className={`text-[11px] sm:text-xs font-semibold text-yellow-200 shrink-0 ${
+                !isTouchDevice ? "lg:text-[13px] lg:shrink lg:leading-snug" : ""
+              }`}
+            >
               {currentInstruction}
             </span>
             {pageNudge && (
-              <span className="text-[10px] sm:text-[11px] bg-amber-950/90 border border-amber-500/80 text-amber-200 px-2 py-0.5 font-mono rounded shrink-0 md:shrink">
+              <span
+                className={`text-[10px] sm:text-[11px] bg-amber-950/90 border border-amber-500/80 text-amber-200 px-2 py-0.5 font-mono rounded shrink-0 ${
+                  !isTouchDevice ? "lg:shrink" : ""
+                }`}
+              >
                 {pageNudge}
               </span>
             )}
@@ -422,16 +446,23 @@ export function GuidedStepBar({
       </ScrollableTray>
 
       {/* Row 2b: SOP Reminder Notice */}
-      {!isFinished && (scenario.steps[currentStepIndex]?.reminder || scenario.reminder) && (
-        <div className="pt-1 border-t border-gray-800/80">
+      {!isFinished && formattedReminder && (
+        <div className="pt-0.5 lg:pt-1 border-t border-gray-800/80">
           <ScrollableTray
-            contentKey={`${scenario.id}-reminder-${currentStepIndex}`}
-            className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal touch-pan-x flex items-center scrollbar-none"
+            contentKey={`${scenario.id}-reminder-${currentStepIndex}-${isTouchDevice}`}
+            alwaysScrollable={isTouchDevice}
+            className={`w-full overflow-x-auto whitespace-nowrap touch-pan-x flex items-center scrollbar-none ${
+              !isTouchDevice ? "lg:overflow-visible lg:whitespace-normal" : ""
+            }`}
           >
-            <span className="text-[10px] sm:text-[11px] md:text-xs bg-amber-950/90 border border-amber-500/80 text-amber-100 px-2 py-0.5 font-sans inline-flex items-start md:items-center gap-1.5 rounded shrink-0 md:shrink">
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5 md:mt-0" />
-              <span className="md:leading-snug">
-                {scenario.steps[currentStepIndex]?.reminder || scenario.reminder}
+            <span
+              className={`text-[10px] sm:text-[11px] bg-amber-950/90 border border-amber-500/80 text-amber-100 px-2 py-0.5 font-sans inline-flex items-center gap-1.5 rounded shrink-0 ${
+                !isTouchDevice ? "lg:text-xs lg:items-start lg:shrink" : ""
+              }`}
+            >
+              <AlertTriangle className="w-3 h-3 text-amber-400 shrink-0" />
+              <span className={!isTouchDevice ? "lg:leading-snug" : ""}>
+                {formattedReminder}
               </span>
             </span>
           </ScrollableTray>
@@ -439,16 +470,23 @@ export function GuidedStepBar({
       )}
 
       {/* Row 3: Active Hint */}
-      {!isFinished && activeHint && (
-        <div className="pt-1 border-t border-gray-800/80">
+      {!isFinished && formattedHint && (
+        <div className="pt-0.5 lg:pt-1 border-t border-gray-800/80">
           <ScrollableTray
-            contentKey={`${scenario.id}-hint-${currentStepIndex}`}
-            className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal touch-pan-x flex items-center scrollbar-none"
+            contentKey={`${scenario.id}-hint-${currentStepIndex}-${isTouchDevice}`}
+            alwaysScrollable={isTouchDevice}
+            className={`w-full overflow-x-auto whitespace-nowrap touch-pan-x flex items-center scrollbar-none ${
+              !isTouchDevice ? "lg:overflow-visible lg:whitespace-normal" : ""
+            }`}
           >
-            <span className="text-[10px] sm:text-[11px] md:text-xs bg-yellow-950/80 border border-yellow-600 text-yellow-200 px-2 py-0.5 font-mono inline-flex items-start md:items-center space-x-1.5 rounded shrink-0 md:shrink">
-              <Lightbulb className="w-3 h-3 text-yellow-300 shrink-0 mt-0.5 md:mt-0" />
-              <span className="md:leading-snug">
-                <strong>Hint:</strong> {activeHint}
+            <span
+              className={`text-[10px] sm:text-[11px] bg-yellow-950/80 border border-yellow-600 text-yellow-200 px-2 py-0.5 font-mono inline-flex items-center space-x-1.5 rounded shrink-0 ${
+                !isTouchDevice ? "lg:text-xs lg:items-start lg:shrink" : ""
+              }`}
+            >
+              <Lightbulb className="w-3 h-3 text-yellow-300 shrink-0" />
+              <span className={!isTouchDevice ? "lg:leading-snug" : ""}>
+                <strong>Hint:</strong> {formattedHint}
               </span>
             </span>
           </ScrollableTray>
