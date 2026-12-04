@@ -7,12 +7,14 @@ export interface ScenarioStep {
   expectedData?: string | number;
   hint: string;
   errorFeedback: string;
+  reminder?: string;
 }
 
 export interface TrainingScenario {
   id: string;
   title: string;
   description: string;
+  reminder?: string;
   moduleRef: string;
   lessonRef?: string; 
   passingScore: number; 
@@ -152,6 +154,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-2-1",
     title: "Lesson 2-1 Practice: Start of Day Verification",
+    reminder: "Reminder: Always verify the POS Date & Time first before opening the terminal. If it is incorrect, select NO and contact the Service Desk.",
     description: "Practice the start-of-day terminal sequence: verify date and time, close setup window with Ctrl+Alt+C, and reload with F5 to reach the login screen.",
     moduleRef: "mod-2",
     lessonRef: "les-2-1",
@@ -183,6 +186,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-2-2",
     title: "Lesson 2-2 Practice: Cashier Login & Safe Logout",
+    reminder: "Reminder: Use F8 (Logout) on the 2nd Screen only for mid-day cashier shift handovers - never after an End-of-Day Z-Reading.",
     description: "Practice entering your credentials in USER LOGIN, opening the register, and executing the approved F5 → F8 safe logout sequence.",
     moduleRef: "mod-2",
     lessonRef: "les-2-2",
@@ -221,6 +225,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-2",
     title: "Module 2 Assessment: Full Opening, Date Discrepancy Check & Safe Handover",
+    reminder: "Reminder: Verify Date & Time before opening, and use F8 (Logout) on the 2nd Screen for mid-day shift handovers.",
     description: "Complete an end-to-end shift opening and closing assessment: test the Start-of-Day incorrect date alert ([No]), return and verify [Yes], close setup, reload POS, sign in, and execute safe F5 -> F8 logout.",
     moduleRef: "mod-2",
     passingScore: 70,
@@ -353,6 +358,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-3-2",
     title: "Lesson 3-2 Practice: Bonus Buy Paper Bag & NBS Loyalty (LNQR Flow)",
+    reminder: "Reminder: When pressing F4 (Payment), the Bonus Buy List appears first. If no bag is selected, cancel it (Alt+B -> Yes) and press F4 again for the Loyalty dialog.",
     description: "Complete the authentic Bonus Buy + LNQR flow: scan a calculator, press F4 Payment, check the Bonus Buy Paper Bag checkbox and confirm with Alt+Enter [OK], press F4 Payment again, choose option 3 for LNQR, scan the customer QR code, tender cash, and confirm the LNQR updated dialog.",
     moduleRef: "mod-3",
     lessonRef: "les-3-2",
@@ -428,6 +434,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-3",
     title: "Module 3 Assessment: Lookup Item Selection & Laking National Card (LNC) Checkout",
+    reminder: "Reminder: Press F4 (Payment) to pass the Bonus Buy List first, then press F4 again to select Loyalty (1 None, 2 LNC, 3 LNQR).",
     description: "Test your Module 3 mastery: find an item without a barcode using F2 Lookup (F3 Description search) and add it directly to the sale with CONTINUE <Alt-Enter>, scan a second item, skip the Bonus Buy bag with Alt+B, attach a physical Laking National Card (Option 2), and complete cash tender.",
     moduleRef: "mod-3",
     passingScore: 70,
@@ -525,6 +532,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-4-1",
     title: "Lesson 4-1 Practice: Quantity Multiplier & Non-Merchandise Entry",
+    reminder: "Reminder: Press F3 (Quantity) and enter the piece count BEFORE scanning or punching the item barcode.",
     description: "Practice using F3 (Quantity) to set an item multiplier before scanning a barcode, and F6 (Non Mdse) to record unused coupon balance/variance and issue a new coupon as change.",
     moduleRef: "mod-4",
     lessonRef: "les-4-1",
@@ -572,6 +580,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-4-2",
     title: "Lesson 4-2 Practice: Item Void (F7) & Transaction Void (F8)",
+    reminder: "Reminder: Item Void (F7) and Trx Void (F8) require Manager Override. Always call your Supervisor or Branch Manager to authorize before voiding.",
     description: "Practice line-level Item Void (F7) and full Transaction Void (F8) with Manager Override authorization, strictly matching the lesson video walkthroughs.",
     moduleRef: "mod-4",
     lessonRef: "les-4-2",
@@ -657,6 +666,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-cash-sale-basic",
     title: "Module 4 Assessment: Quantity Multiplier, Non-Merchandise & Cash Checkout",
+    reminder: "Reminder: Press F3 (Quantity) BEFORE scanning the item barcode so the multiplier applies automatically.",
     description: "End-of-module practical assessment: apply the F3 quantity multiplier, scan gel pens, issue a new coupon for unused coupon balance via F6 Non-Merchandise, proceed through Bonus Buy and loyalty selection, and complete a full cash checkout.",
     moduleRef: "mod-4",
     passingScore: 70,
@@ -745,6 +755,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-5-1",
     title: "Lesson 5-1 Practice: Transaction Discounts (F6) & Price Change (F3)",
+    reminder: "Reminder: Apply Transaction Discounts (F6 on 2nd Page) FIRST before scanning or punching any items. Discounted totals appear on the Payment Screen and receipt.",
     description: "Practice applying a Transaction Discount (F6 Trx Disc) on the 2nd Screen FIRST before scanning the item, then scanning the item and executing a Price Change (F3) with Manager Override.",
     moduleRef: "mod-5",
     lessonRef: "les-5-1",
@@ -812,6 +823,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-5-2",
     title: "Lesson 5-2 Practice: Suspend, No Sale, Recall & Reprint",
+    reminder: "Reminder: Suspending a transaction (F9) resets any applied discount. Recall (F7), Reprint (F2), and No Sale (F9 on 2nd Page) require Manager Override.",
     description: "Practice suspending an active transaction (F9), authorizing a No Sale drawer open (F9 on 2nd Screen), and recalling the suspended sale (F7 Recall).",
     moduleRef: "mod-5",
     lessonRef: "les-5-2",
@@ -893,6 +905,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-5",
     title: "Module 5 Assessment: Discount First, Suspend, Recall & Receipt Reprint",
+    reminder: "Reminder: Always apply Transaction Discounts (F6 on 2nd Page) FIRST before punching items. Suspending clears any active discount.",
     description: "Test all Module 5 skills in one combined scenario: apply a Transaction Discount on the 2nd Screen FIRST before scanning an item, scan the calculator, suspend and recall the transaction, and execute an Official Receipt Reprint.",
     moduleRef: "mod-5",
     passingScore: 70,
@@ -1006,6 +1019,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-6-1",
     title: "Lesson 6-1 Practice: Journals, Cashier (Y) & Terminal (Z) Readings",
+    reminder: "Reminder: End-of-Day Closing order is SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Once Z-Reading prints, the terminal clears automatically (no F8 Logout).",
     description: "Navigate to the 3rd Screen, inspect and close the Transaction Journal (F4) and Sales Journal (F6), print the shift Cashier Reading (F8 -> Print), and complete the end-of-day Terminal Reading (F9 -> Yes -> Print).",
     moduleRef: "mod-6",
     lessonRef: "les-6-1",
@@ -1093,6 +1107,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-6-2",
     title: "Lesson 6-2 Practice: Post Void (F2) & Sales Data Verification (SDV)",
+    reminder: "Reminder: Post Void (F2) is only for already-paid receipts from the same shift and requires Manager Override. Confirm SDV shows 'Tally' before closing.",
     description: "Navigate to the 3rd Screen, execute a same-day Post Void (F2) with supervisor override, and run a Sales Data Verification (F10 SDV) check.",
     moduleRef: "mod-6",
     lessonRef: "les-6-2",
@@ -1152,6 +1167,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-6",
     title: "Module 6 Assessment: Journal Review, Post-Void Audit & Closing Readings",
+    reminder: "Reminder: Close in order: SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Do not run F8 Logout after Z-Reading.",
     description: "Put all 3rd-Screen accounting utilities to the test: navigate to the 3rd Screen, review the Transaction Journal (F4), execute a Post Void (F2) with supervisor override, verify database integrity via SDV (F10), and print both Y-Reading (F8) and Z-Reading (F9).",
     moduleRef: "mod-6",
     passingScore: 70,
@@ -1330,6 +1346,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-7-2",
     title: "Lesson 7-2 Practice: Item Returns (F8), Refunds (F10) & Zero-Rated Sales (F7)",
+    reminder: "Reminder: Apply Zero-Rated (F7 on 4th Page) BEFORE scanning items. Returns (F8), Refunds (F10), and Zero-Rated sales all require Manager Override.",
     description: "Practice all three 4th-Screen exception workflows covered in Lesson 7-2: execute an item Return (F8) and scan the returned SKU on the Main Screen, process a Cash Refund (F10) with original ORNO, and authorize a Zero-Rated VAT-exempt sale (F7) with Supervisor Override.",
     moduleRef: "mod-7",
     lessonRef: "les-7-2",
@@ -1508,6 +1525,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-7",
     title: "Module 7 Assessment: Zero-Rated Corporate Sale & Refund Exception",
+    reminder: "Reminder: Apply Zero-Rated (F7 on 4th Page) BEFORE scanning items, and call your Supervisor for Manager Override on Zero-Rated and Refund.",
     description: "Test all 4th-Screen exception workflows: navigate to the 4th Screen, record Corporate TIN Comments (F3), return to the 4th Screen to activate Zero-Rated VAT exemption (F7), and process a Cash Refund (F10) with supervisor override.",
     moduleRef: "mod-7",
     passingScore: 70,
@@ -1613,6 +1631,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-8-1",
     title: "Lesson 8-1 Practice: Cash Tender & Change Computation",
+    reminder: "Reminder: Cash is already selected by default on the Payment Screen - directly enter the cash amount handed by the customer.",
     description: "Scan A4 Copy Paper, open Payment, skip the Bonus Buy bag with Alt+B, select option 1 (None) for non-loyalty customers, and tender PHP 250.00 cash to compute change due.",
     moduleRef: "mod-8",
     lessonRef: "les-8-1",
@@ -1668,6 +1687,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-8-2",
     title: "Lesson 8-2 Practice: Credit Card Terminal & E-Wallets (GCash / Maya)",
+    reminder: "Reminder: For Credit/Debit Cards, enter 16 zeros on Swipe, press 'H' then 'X' for Card Holder, pick the exact terminal (BDO / BDO EPS / METROBANK), and copy Auth Code and Slip #.",
     description: "Practice two back-to-back customer electronic checkouts under F3 Bank Card: Customer 1 pays by Credit Card (with card swipe & terminal approval), and Customer 2 pays via GCash E-Wallet.",
     moduleRef: "mod-8",
     lessonRef: "les-8-2",
@@ -2130,6 +2150,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-8",
     title: "Module 8 Assessment: Multi-Customer Tender Mastery (Card, GCash & Gift Cert)",
+    reminder: "Reminder: Cash is selected by default on Payment; press F3 for Card/E-Wallet (16 zeros on Swipe, H->X for Card Holder) and F5 for Gift Certificates.",
     description: "Test your payment tender mastery across two customer transactions: Customer 1 buys 2 Calculators + Copy Paper (₱1,080.00) using a Credit Card, and Customer 2 buys Color Pencils (₱180.00) using a Gift Certificate (F5).",
     moduleRef: "mod-8",
     passingScore: 70,
@@ -2334,6 +2355,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-mod-9",
     title: "Module 9 Practical Assessment: Comprehensive Cashier Certification",
+    reminder: "Reminder: Apply Discounts (F6) and Zero-Rated (F7) BEFORE punching items, press F3 Quantity BEFORE scanning, and close in order: SDV (F10) -> Y-Reading (F8) -> Z-Reading (F9).",
     description: "Final practical certification combining Lookup search, Quantity Multiplier, Multi-Item Scanning, Item Void with Manager Override, Loyalty prompt selection, and Cash Tender checkout.",
     moduleRef: "mod-9",
     passingScore: 75,
@@ -2472,9 +2494,10 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
   id: "scen-practical-assessment",
   title: "Practical Assessment: Full Shift Operations & POS Mastery",
+  reminder: "Reminder: Apply Discounts (F6) and Zero-Rated (F7) BEFORE punching items, press F3 Quantity BEFORE scanning, and close in order: SDV (F10) -> Y-Reading (F8) -> Z-Reading (F9).",
   description: "Complete an end-to-end practical assessment covering terminal opening, price inquiries, quantity sales, PWD discounts, corporate billing comments, zero-rated sales, item voids, closing readings (SDV, Y, Z), and safe cashier sign-out.",
-  moduleRef: "mod-9", // Use the relevant existing module ID
-  passingScore: 80,
+  moduleRef: "mod-9",
+  passingScore: 70,
   timeLimitSeconds: 10 * 60,
   steps: [
     {
@@ -2501,7 +2524,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
 
       {
         stepNumber: 4,
-        instruction: "Step 4: In the USER LOGIN window, enter or verify UserName '241209' and Password, then click [Ok] or press ENTER to sign in.",
+        instruction: "Step 4: In the USER LOGIN window, enter your assigned POS UserName and Password, then click [Ok] or press ENTER to sign in.",
         expectedAction: "LOGIN_SUBMIT",
         hint: "Click [Ok] or press ENTER in the USER LOGIN dialog to log in.",
         errorFeedback: "Enter your cashier credentials and click [Ok] to log in."
@@ -2921,56 +2944,13 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 60,
-        instruction: "Step 60: Print the final Terminal Z-Reading report by pressing ENTER or clicking 'Print (Enter)'.",
+        instruction: "Step 60: Print the final Terminal Z-Reading report by pressing ENTER or clicking 'Print (Enter)'. Once printed, the terminal displays 'This terminal has been cleared. It can be used again on the next day.' and ends your shift.",
         expectedAction: "PRINT_READING_Z",
-        hint: "Click 'Print (Enter)' or press Enter.",
+        hint: "Click 'Print (Enter)' or press Enter to complete the Z-Reading and clear the terminal for the day.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Z-Reading."
-      },
-      {
-        stepNumber: 61,
-        instruction: "Step 61: Navigate back to the 2nd Screen (e.g., press F11 Page Up, or cycle via F5 / F12).",
-        expectedAction: "NAV_FOURTH",
-        hint: "Press F11 Page Up (or cycle F5 -> F12 -> F5) to reach the 2nd Screen.",
-        errorFeedback: "Navigate to the 2nd Screen."
-      },
-      {
-        stepNumber: 62,
-        instruction: "Step 62: Continue to the Main Screen (or press F11 Page Up from 3rd Screen to go directly to 2nd Screen).",
-        expectedAction: "PAGE_DOWN",
-        hint: "Navigate to the 2nd Screen to access F8 Logout.",
-        errorFeedback: "Navigate toward the 2nd Screen."
-      },
-      {
-        stepNumber: 63,
-        instruction: "Step 63: Open the 2nd Screen where F8 (LOGOUT) is located.",
-        expectedAction: "NAV_SECOND",
-        hint: "Ensure you are on the 2nd Screen.",
-        errorFeedback: "Open the 2nd Screen."
-      },
-      {
-        stepNumber: 64,
-        instruction: "Step 64: On the 2nd Screen, initiate safe cashier sign-out by clicking F8 (LOGOUT).",
-        expectedAction: "TRIGGER_LOGOUT",
-        hint: "Click F8 LOGOUT in the right function key column or press F8.",
-        errorFeedback: "Click F8 LOGOUT on the 2nd screen."
-      },
-      {
-        stepNumber: 65,
-        instruction: "Step 65: The LOGOUT screen appears ('Are you sure you want to LOGOUT?'). Press TAB to [Yes] and press ENTER (or click [Yes]) to safely return to the User Login screen.",
-        expectedAction: "CONFIRM_LOGOUT_YES",
-        hint: "Click [Yes] or press TAB then ENTER to confirm logout and return to the User Login screen.",
-        errorFeedback: "Confirm logout by selecting [Yes] on the Logout screen."
       }
-
-    
-
-
-   
-  ],
-}
-
-
-
+    ],
+  }
 ];
 
 export function getScenarioForModule(moduleRef: string): TrainingScenario | null {

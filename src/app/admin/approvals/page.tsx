@@ -47,7 +47,7 @@ export default function AdminApprovalsPage() {
 
   // Approval Modal State (supports single or mass approval)
   const [approvingTrainees, setApprovingTrainees] = useState<PendingTrainee[]>([]);
-  const [selectedDays, setSelectedDays] = useState<number>(30);
+  const [selectedDays, setSelectedDays] = useState<number | "">(30);
   const [isUnlimited, setIsUnlimited] = useState<boolean>(false);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
 
@@ -119,7 +119,7 @@ export default function AdminApprovalsPage() {
         body: JSON.stringify({
           userIds: targetIds,
           action: "approve",
-          days: isUnlimited ? 0 : selectedDays,
+          days: isUnlimited ? 0 : Math.max(1, Number(selectedDays) || 1),
         }),
       });
 
@@ -536,11 +536,21 @@ export default function AdminApprovalsPage() {
                       min="1"
                       max="365"
                       value={selectedDays}
-                      onChange={(e) => setSelectedDays(Math.max(1, parseInt(e.target.value) || 1))}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (raw === "") {
+                          setSelectedDays("");
+                          return;
+                        }
+                        const parsed = parseInt(raw, 10);
+                        if (!isNaN(parsed) && parsed >= 0) {
+                          setSelectedDays(parsed);
+                        }
+                      }}
                       className="text-xs font-mono h-8"
                     />
                     <p className="text-[11px] text-gray-500 mt-1">
-                      Account will be active until: <strong className="text-gray-900">{new Date(Date.now() + selectedDays * 86400000).toLocaleDateString()}</strong>
+                      Account will be active until: <strong className="text-gray-900">{selectedDays !== "" && selectedDays >= 1 ? new Date(Date.now() + selectedDays * 86400000).toLocaleDateString() : "Enter number of days"}</strong>
                     </p>
                   </div>
                 ) : (

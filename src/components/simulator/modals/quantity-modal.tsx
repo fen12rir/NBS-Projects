@@ -14,7 +14,7 @@ export function QuantityModal({
   onConfirm,
   onCancel,
 }: QuantityModalProps) {
-  const [qtyInput, setQtyInput] = useState(initialQuantity.toString());
+  const [qtyInput, setQtyInput] = useState("");
 
   useLockBodyScroll(true);
 

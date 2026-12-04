@@ -32,19 +32,14 @@ export function ElectronicPaymentModal({
   onCancel,
 }: ElectronicPaymentModalProps) {
   const [tenderType, setTenderType] = useState<CardTenderType>(initialType);
-  const [cardNumber, setCardNumber] = useState("************4012");
-  const [approvalCode, setApprovalCode] = useState("847291");
-  const [gcashRef, setGcashRef] = useState("100293847561");
-  const [voucherSerial, setVoucherSerial] = useState("GC-2026-88410");
-  const [tenderAmount, setTenderAmount] = useState(totalDue.toFixed(2));
-  const [coinsRedeem, setCoinsRedeem] = useState(Math.min(totalDue, 150).toFixed(2));
+  const [cardNumber, setCardNumber] = useState("");
+  const [approvalCode, setApprovalCode] = useState("");
+  const [gcashRef, setGcashRef] = useState("");
+  const [voucherSerial, setVoucherSerial] = useState("");
+  const [tenderAmount, setTenderAmount] = useState("");
+  const [coinsRedeem, setCoinsRedeem] = useState("");
 
   useLockBodyScroll(true);
-
-  useEffect(() => {
-    setTenderAmount(totalDue.toFixed(2));
-    setCoinsRedeem(Math.min(totalDue, 150).toFixed(2));
-  }, [totalDue]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

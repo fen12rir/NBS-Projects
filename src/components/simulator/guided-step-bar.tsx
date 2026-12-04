@@ -21,6 +21,7 @@ import {
   VolumeX,
   Repeat,
   Settings,
+  AlertTriangle,
 } from "lucide-react";
 
 interface GuidedStepBarProps {
@@ -419,6 +420,23 @@ export function GuidedStepBar({
           </>
         )}
       </ScrollableTray>
+
+      {/* Row 2b: SOP Reminder Notice */}
+      {!isFinished && (scenario.steps[currentStepIndex]?.reminder || scenario.reminder) && (
+        <div className="pt-1 border-t border-gray-800/80">
+          <ScrollableTray
+            contentKey={`${scenario.id}-reminder-${currentStepIndex}`}
+            className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal touch-pan-x flex items-center scrollbar-none"
+          >
+            <span className="text-[10px] sm:text-[11px] md:text-xs bg-amber-950/90 border border-amber-500/80 text-amber-100 px-2 py-0.5 font-sans inline-flex items-start md:items-center gap-1.5 rounded shrink-0 md:shrink">
+              <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5 md:mt-0" />
+              <span className="md:leading-snug">
+                {scenario.steps[currentStepIndex]?.reminder || scenario.reminder}
+              </span>
+            </span>
+          </ScrollableTray>
+        </div>
+      )}
 
       {/* Row 3: Active Hint */}
       {!isFinished && activeHint && (

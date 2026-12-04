@@ -86,9 +86,7 @@ export function NonMerchandiseScreen({
     NON_MDSE_OPTIONS.find((o) => o.description === selectedCharge) ||
     NON_MDSE_OPTIONS[0];
 
-  const [price, setPrice] = useState(
-    initialAmount || (matchedOpt ? matchedOpt.defaultAmount : "7.00")
-  );
+  const [price, setPrice] = useState("");
   const priceInputRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = useCallback(() => {
@@ -168,12 +166,6 @@ export function NonMerchandiseScreen({
                   value={selectedCharge}
                   onChange={(e) => {
                     setSelectedCharge(e.target.value);
-                    const found = NON_MDSE_OPTIONS.find(
-                      (o) => o.description === e.target.value
-                    );
-                    if (found && !initialAmount) {
-                      setPrice(found.defaultAmount);
-                    }
                   }}
                   className="w-72 bg-white border border-gray-600 px-2 py-1 text-xs font-bold text-gray-900 shadow-inner focus:outline-none focus:ring-1 focus:ring-green-600 cursor-pointer text-center"
                 >

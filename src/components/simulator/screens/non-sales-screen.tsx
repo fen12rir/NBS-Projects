@@ -54,7 +54,7 @@ export function NonSalesScreen({
   onCancel,
 }: NonSalesScreenProps) {
   const [selectedCharge, setSelectedCharge] = useState(NON_SALES_OPTIONS[0].description);
-  const [price, setPrice] = useState("500");
+  const [price, setPrice] = useState("");
   const [showConfirmPopup, setShowConfirmPopup] = useState(false);
   const [popupFocusedBtn, setPopupFocusedBtn] = useState<"OK" | "CANCEL">("OK");
 
@@ -85,7 +85,8 @@ export function NonSalesScreen({
   const handleOpenPopup = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!price.trim() || isNaN(parsedAmount) || parsedAmount <= 0) {
-      setPrice("500");
+      priceInputRef.current?.focus();
+      return;
     }
     setShowConfirmPopup(true);
   };
@@ -185,10 +186,6 @@ export function NonSalesScreen({
                 value={selectedCharge}
                 onChange={(e) => {
                   setSelectedCharge(e.target.value);
-                  const found = NON_SALES_OPTIONS.find(
-                    (o) => o.description === e.target.value
-                  );
-                  if (found) setPrice(found.defaultAmount);
                 }}
                 className="w-full bg-white border border-gray-600 px-2 py-1 text-xs font-sans text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600 cursor-pointer"
               >

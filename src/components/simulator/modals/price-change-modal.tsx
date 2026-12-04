@@ -21,7 +21,7 @@ export function PriceChangeModal({
   const defaultItem = activeItems[activeItems.length - 1];
 
   const [selectedItemId, setSelectedItemId] = useState(defaultItem?.id || "");
-  const [newPrice, setNewPrice] = useState(defaultItem ? defaultItem.unitPrice.toFixed(2) : "");
+  const [newPrice, setNewPrice] = useState("");
   const [selectedReason, setSelectedReason] = useState("Manager Discretion / Markdown");
   const [supervisorPass, setSupervisorPass] = useState("");
   const [isSupervisorOverridden, setIsSupervisorOverridden] = useState(false);

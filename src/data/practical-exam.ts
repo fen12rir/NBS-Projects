@@ -87,7 +87,7 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     events: [
       {
         say: "Good morning! First, verify the terminal date and time on the Start of Day screen.",
-        note: "Use your assigned POS UserName and Password (or 241209 / 9999 in Demo Mode).",
+        note: "Check the User icon in the top-right header if you need your assigned POS UserName and Password.",
       },
       {
         triggerAfterAction: "VERIFY_DATE_YES",

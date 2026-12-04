@@ -250,14 +250,19 @@ function SimulatorContent() {
   const [isIOS, setIsIOS] = useState(false);
 
   // In-App On-Screen Keyboard States
-  const [isTouchDevice, setIsTouchDevice] = useState(() => {
+  const detectTouchOnlyDevice = () => {
     if (typeof window === "undefined") return false;
-    return (
-      Boolean(window.matchMedia?.("(pointer: coarse)").matches) ||
-      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0 && window.innerWidth < 1100) ||
-      "ontouchstart" in window
-    );
-  });
+    const coarsePointer = Boolean(window.matchMedia?.("(pointer: coarse)").matches);
+    const noHover = Boolean(window.matchMedia?.("(hover: none)").matches);
+    const finePointer = Boolean(window.matchMedia?.("(pointer: fine)").matches);
+    if (finePointer && !coarsePointer) return false;
+    if (coarsePointer && noHover) return true;
+    const hasTouch =
+      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0) ||
+      "ontouchstart" in window;
+    return hasTouch && window.innerWidth < 1024;
+  };
+  const [isTouchDevice, setIsTouchDevice] = useState(detectTouchOnlyDevice);
   const [oskFocusedField, setOskFocusedField] = useState<HTMLInputElement | HTMLTextAreaElement | null>(null);
   const [oskShiftY, setOskShiftY] = useState(0);
   const oskShiftRef = useRef(0);
@@ -269,15 +274,23 @@ function SimulatorContent() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const touch =
-      Boolean(window.matchMedia?.("(pointer: coarse)").matches) ||
-      (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0 && window.innerWidth < 1100) ||
-      "ontouchstart" in window;
-    setIsTouchDevice(touch);
+    const updateTouch = () => {
+      const touch = detectTouchOnlyDevice();
+      setIsTouchDevice(touch);
+      if (!touch) setOskFocusedField(null);
+    };
+    updateTouch();
+    const coarseMq = window.matchMedia?.("(pointer: coarse)");
+    coarseMq?.addEventListener?.("change", updateTouch);
+    window.addEventListener("resize", updateTouch);
     try {
       window.localStorage.removeItem("nbs-pos-keyboard");
       window.sessionStorage.removeItem("nbs-pos-keyboard");
     } catch {}
+    return () => {
+      coarseMq?.removeEventListener?.("change", updateTouch);
+      window.removeEventListener("resize", updateTouch);
+    };
   }, []);
 
   useEffect(() => {
@@ -861,12 +874,12 @@ function SimulatorContent() {
 
   // Option 2: Laking National Card
   const [isLncCardScreenOpen, setIsLncCardScreenOpen] = useState(false);
-  const [customerLncInput, setCustomerLncInput] = useState("1008-2024-9901");
+  const [customerLncInput, setCustomerLncInput] = useState("");
   const [selectedLncButton, setSelectedLncButton] = useState<"OK" | "CANCEL" | null>(null);
 
   // Option 3: LNQR
   const [isLnqrScanScreenOpen, setIsLnqrScanScreenOpen] = useState(false);
-  const [customerQrInput, setCustomerQrInput] = useState("20221003LN000004");
+  const [customerQrInput, setCustomerQrInput] = useState("");
   const [selectedLnqrButton, setSelectedLnqrButton] = useState<"OK" | "CANCEL" | null>(null);
 
   // Payment Screen States
@@ -896,7 +909,7 @@ function SimulatorContent() {
   // Bank Card In-Screen Flow States
   const [bankCardStep, setBankCardStep] = useState<"SELECT_TYPE" | "SWIPE_CARD" | "DETAILS" | "EWALLET_DETAILS" | "SODEXHO_SERIES" | "SODEXHO_DETAILS" | "FINAL_TEAROFF">("SELECT_TYPE");
   const [sodexhoSeriesType, setSodexhoSeriesType] = useState("-SELECT-");
-  const [sodexhoNumber, setSodexhoNumber] = useState("1");
+  const [sodexhoNumber, setSodexhoNumber] = useState("");
   const [sodexhoValidUntil, setSodexhoValidUntil] = useState("2026-12-31");
   const [sodexhoDenom, setSodexhoDenom] = useState("--Select Sodexho Denom--");
   const [sodexhoAvailAmount, setSodexhoAvailAmount] = useState("");
@@ -940,30 +953,30 @@ function SimulatorContent() {
 
   // In-Screen Payment Details (Module 8)
   const [cardSubtype, setCardSubtype] = useState<"CREDIT_CARD" | "GCASH" | "NBS_GIFTCARD" | "SULIT_COINS">("CREDIT_CARD");
-  const [creditCardNum, setCreditCardNum] = useState("****0000");
-  const [creditCardHolder, setCreditCardHolder] = useState("JAN ANGELA CATINDIG");
+  const [creditCardNum, setCreditCardNum] = useState("");
+  const [creditCardHolder, setCreditCardHolder] = useState("");
   const [creditCardTerminal, setCreditCardTerminal] = useState("-SELECT-");
   const [creditCardValid, setCreditCardValid] = useState("2028-12-31");
-  const [creditCardAuth, setCreditCardAuth] = useState("123456");
-  const [creditCardSlip, setCreditCardSlip] = useState("987654");
-  const [gcashAmount, setGcashAmount] = useState("2990.00");
-  const [gcashRef, setGcashRef] = useState("100293847561");
-  const [giftCardCode, setGiftCardCode] = useState("GC-99482");
-  const [giftCardAmount, setGiftCardAmount] = useState("2990.00");
-  const [sulitCoinsAmount, setSulitCoinsAmount] = useState("1");
-  const [sulitCoinsQr, setSulitCoinsQr] = useState("20221003LN000004");
+  const [creditCardAuth, setCreditCardAuth] = useState("");
+  const [creditCardSlip, setCreditCardSlip] = useState("");
+  const [gcashAmount, setGcashAmount] = useState("");
+  const [gcashRef, setGcashRef] = useState("");
+  const [giftCardCode, setGiftCardCode] = useState("");
+  const [giftCardAmount, setGiftCardAmount] = useState("");
+  const [sulitCoinsAmount, setSulitCoinsAmount] = useState("");
+  const [sulitCoinsQr, setSulitCoinsQr] = useState("");
   const [giftCertType, setGiftCertType] = useState("-SELECT-");
-  const [giftCertNumber, setGiftCertNumber] = useState("123456789");
+  const [giftCertNumber, setGiftCertNumber] = useState("");
   const [couponSeries, setCouponSeries] = useState("-SELECT-");
   const [couponEntryMode, setCouponEntryMode] = useState<"SELECT" | "WITH_SERIES" | "WITHOUT_SERIES">("SELECT");
   const [couponType, setCouponType] = useState("--PLEASE SELECT--");
-  const [couponNumber, setCouponNumber] = useState("CP-99214");
-  const [couponDenom, setCouponDenom] = useState("50.00");
-  const [couponAvail, setCouponAvail] = useState("50.00");
+  const [couponNumber, setCouponNumber] = useState("");
+  const [couponDenom, setCouponDenom] = useState("");
+  const [couponAvail, setCouponAvail] = useState("");
   const [couponRedemption, setCouponRedemption] = useState("2026-02-18");
   const [couponValid, setCouponValid] = useState("2026-12-31");
-  const [creditMemoNumber, setCreditMemoNumber] = useState("CM-2026-0041");
-  const [creditMemoAmount, setCreditMemoAmount] = useState("2990.00");
+  const [creditMemoNumber, setCreditMemoNumber] = useState("");
+  const [creditMemoAmount, setCreditMemoAmount] = useState("");
   const [isTrxDiscOpen, setIsTrxDiscOpen] = useState(false);
   const [isRecallOpen, setIsRecallOpen] = useState(false);
   const [isReprintOpen, setIsReprintOpen] = useState(false);
@@ -1231,7 +1244,7 @@ function SimulatorContent() {
   const posContainerRef = useRef<HTMLDivElement>(null);
   const cashTenderInputRef = useRef<HTMLInputElement>(null);
 
-  const [cashTenderInput, setCashTenderInput] = useState("500");
+  const [cashTenderInput, setCashTenderInput] = useState("");
   const [overridePass, setOverridePass] = useState("");
 
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
@@ -1729,7 +1742,7 @@ function SimulatorContent() {
           setIsLnqrCashPaymentOpen(true);
           setIsLnqrTenderProcessed(false);
           setIsFinalTenderStep(false);
-          setLnqrCashTenderInput(isExamMode ? "500.00" : "3000.00");
+          setLnqrCashTenderInput("");
         } else {
           // Full Sulit Coins Payment
           setSelectedTenderMethod("BANK_CARD");
@@ -1951,8 +1964,7 @@ function SimulatorContent() {
   const handleConfirmEwalletType = (cardType: string) => {
     setSelectedBankCardType(cardType);
     validateScenarioStep("SELECT_CARD_TYPE", cardType);
-    const remainingDue = getRemainingBalanceDue();
-    setBankCardAmountInput((remainingDue || totals.totalAmount || 2990).toFixed(2));
+    setBankCardAmountInput("");
     setBankCardRefNo("");
     if (cardType.toUpperCase() === "GCASH") {
       const examGcashTender = isExamMode && examSession
@@ -1971,8 +1983,7 @@ function SimulatorContent() {
       setMayaGeneratedAt(new Date());
       setGcashReferenceNumber("");
     } else if (cardType.toUpperCase() === "LNQR SULIT COINS") {
-      setCustomerQrInput((prev) => prev.trim() || "20221003LN000004");
-      setBankCardAmountInput("29.00");
+      setBankCardAmountInput("");
       setGcashReferenceNumber("");
       setMayaTraceNumber("");
       setMayaReferenceNumber("");
@@ -2027,7 +2038,7 @@ function SimulatorContent() {
         setBankCardHolder("");
         setCardHolderHPressed(false);
         setBankCardValidUntil(getTodayIsoDate());
-        setBankCardAmountInput((getRemainingBalanceDue() || totals.totalAmount || 0).toFixed(2));
+        setBankCardAmountInput("");
         validateScenarioStep("SWIPE_CARD", swipeVal);
         setBankCardStep("DETAILS");
         return;
@@ -2650,7 +2661,7 @@ function SimulatorContent() {
           e.preventDefault();
           setSelectedTenderMethod("COUPON");
           setCouponEntryMode("SELECT");
-          setCouponDenom((totals.totalAmount || 85).toFixed(2));
+          setCouponDenom("");
           setElectronicPaymentType("Promo Coupon");
           validateScenarioStep("PAY_COUPON");
           return;
@@ -2664,7 +2675,7 @@ function SimulatorContent() {
         if (e.key === "F8") {
           e.preventDefault();
           setSelectedTenderMethod("CREDIT_MEMO");
-          setCreditMemoAmount((totals.totalAmount || 180).toFixed(2));
+          setCreditMemoAmount("");
           setElectronicPaymentType("Debit Card / BancNet");
           validateScenarioStep("PAY_CREDIT_MEMO");
           return;
@@ -3539,7 +3550,7 @@ function SimulatorContent() {
           setSelectedTenderMethod("CASH");
           setIsLnqrTenderProcessed(false);
           setIsFinalTenderStep(false);
-          setLnqrCashTenderInput(totals.totalAmount ? totals.totalAmount.toFixed(0) : "500");
+          setLnqrCashTenderInput("");
           setReceiptGeneratedAt(new Date());
           dispatch({ type: "OPEN_PAYMENT" });
           setIsLnqrCashPaymentOpen(true);
@@ -3970,10 +3981,10 @@ function SimulatorContent() {
     setIsLoyaltyOptionOpen(false);
     setSelectedLoyaltyOption(null);
     setIsLncCardScreenOpen(false);
-    setCustomerLncInput("1008-2024-9901");
+    setCustomerLncInput("");
     setSelectedLncButton(null);
     setIsLnqrScanScreenOpen(false);
-    setCustomerQrInput("20221003LN000004");
+    setCustomerQrInput("");
     setSelectedLnqrButton(null);
     setIsLnqrCashPaymentOpen(false);
     setLnqrCashTenderInput("");
@@ -4097,13 +4108,13 @@ function SimulatorContent() {
               Authentication Required
             </h2>
             <p className="text-sm text-gray-600 mt-2 leading-relaxed">
-              The POS Terminal Simulator is restricted to authorized employees and trainees. Please sign in or use Local Demo Mode to access the terminal.
+              The POS Terminal Simulator is restricted to authorized employees and trainees. Please sign in to access the terminal.
             </p>
           </div>
           <div className="pt-2">
-            <Link href="/">
+            <Link href="/login">
               <Button className="w-full bg-[#E4002B] hover:bg-[#C10024] font-bold text-white py-3">
-                Go to Sign In / Demo Mode
+                Go to Sign In
               </Button>
             </Link>
           </div>
@@ -4816,6 +4827,10 @@ function SimulatorContent() {
                 />
               ) : isRecallOpen ? (
                 <RecallModal
+                  clerkName={state.cashierName}
+                  terminalId={state.terminalId}
+                  branchCode={state.branchCode}
+                  trxNumber={state.transactionNumber}
                   suspendedList={state.suspendedTransactions.map((s) => ({
                     id: s.id,
                     transactionNumber: s.trxNumber,
@@ -6499,7 +6514,7 @@ function SimulatorContent() {
                           onClick: () => {
                             setSelectedTenderMethod("COUPON");
                             setCouponEntryMode("SELECT");
-                            setCouponDenom((totals.totalAmount || 85).toFixed(2));
+                            setCouponDenom("");
                             setElectronicPaymentType("Promo Coupon");
                             validateScenarioStep("PAY_COUPON");
                           },
@@ -6523,7 +6538,7 @@ function SimulatorContent() {
                           variant: "gray",
                           onClick: () => {
                             setSelectedTenderMethod("CREDIT_MEMO");
-                            setCreditMemoAmount((totals.totalAmount || 180).toFixed(2));
+                            setCreditMemoAmount("");
                             setElectronicPaymentType("Debit Card / BancNet");
                             validateScenarioStep("PAY_CREDIT_MEMO");
                           },
@@ -7362,7 +7377,7 @@ function SimulatorContent() {
                       setIsLnqrCashPaymentOpen(true);
                       setIsLnqrTenderProcessed(false);
                       setIsFinalTenderStep(false);
-                      setLnqrCashTenderInput(recorded.remainingBalance.toFixed(2));
+                      setLnqrCashTenderInput("");
                     }}
                     className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
                   >
@@ -7386,7 +7401,7 @@ function SimulatorContent() {
                       setSelectedTenderMethod("BANK_CARD");
                       setSelectedBankCardType("-SELECT-");
                       setBankCardStep("SELECT_TYPE");
-                      setBankCardAmountInput(recorded.remainingBalance.toFixed(2));
+                      setBankCardAmountInput("");
                     }}
                     className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
                   >

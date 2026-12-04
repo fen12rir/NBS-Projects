@@ -67,6 +67,12 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
     visualCaptions: [
       "Bahagi ng POS Screen: Mga pangunahing rehiyon tulad ng Transaction Info, Barcode Scanner Box, Function Keys Panel, at Totals Display.",
+      "Function Keys - Main Page: F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, at F9 Suspend.",
+      "Function Keys - 2nd Page: Pindutin ang F5 (Option) mula sa Main Page para sa Reprint, Price Change, Trx Disc, Recall, Logout, at No Sale.",
+      "Function Keys - 3rd Page (Bahagi 1): Post Void, Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, at SDV.",
+      "Function Keys - 3rd Page (Bahagi 2): Pindutin ang F5 nang dalawang beses mula sa Main Page (Main -> 2nd -> 3rd Page) para sa mga audit at closing keys.",
+      "Function Keys - 4th Page: Pindutin ang F5 nang tatlong beses (o F11 mula sa Main) para sa Best Buy, Trx Comment, Non Sales, Zero Rated, Return, at Refund.",
+      "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, at F9 Sulit Coins.",
     ],
   },
   "les-2-1": {
@@ -186,7 +192,6 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "ENTER / Alt+Enter: Kumpirmahin",
     ],
     visualCaptions: [
-      "Main POS Function Key Panel: Matatagpuan ang F3 Quantity key sa kanang function keys panel.",
       "Hakbang 1: Pindutin ang F3 (Quantity) para buksan ang quantity prompt, ilagay ang dami (hal. 5), at pindutin ang ENTER.",
       "Hakbang 2: I-scan o i-type ang item barcode. Kusang mare-record ang item na may tamang quantity.",
       "Video Walkthrough: Pagpapakita ng paggamit ng F3 quantity multiplier at pag-scan ng mga item.",
@@ -238,7 +243,6 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Alt+Enter: Ilapat",
     ],
     visualCaptions: [
-      "Pindutin ang F5 (Option) mula sa Main Screen para makapasok sa 2nd Screen function keys.",
       "Hakbang 1: Pumunta sa 2nd Screen ng POS register.",
       "Hakbang 2: Pindutin ang F6 (TRX Disc) para buksan ang discount category list.",
       "Hakbang 3: Piliin ang tamang discount type (hal. Senior 20%) at pindutin ang Alt + Enter.",
@@ -282,7 +286,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Pindutin nang dalawang beses ang F5 para lumipat mula Main -> 2nd -> 3rd Page.",
       "Para suriin ang electronic journals: Pindutin ang F4 (Trx Journal) o F6 (Sales Journal) sa 3rd Page.",
       "Para sa palitan ng shift ng cashier: Pindutin ang F8 (Cashier Reading) para i-print ang Y-Reading summary.",
-      "Para sa pagsasara ng terminal: Pindutin ang F9 (Terminal Reading), pindutin ang Tab papuntang YES, at pindutin ang ENTER para mabuo ang panghuling Z-Reading.",
+      "Para sa panghuling pagsasara ng terminal (pagkatapos ng SDV at Y-Reading): Pindutin ang F9 (Terminal Reading), pindutin ang Tab papuntang YES, at pindutin ang ENTER para i-print ang panghuling Z-Reading.",
+      "Mahalaga: Kapag natapos nang mag-print ang Z-Reading, lalabas sa POS ang 'This terminal has been cleared. It can be used again on the next day.' at hindi na ito magagamit sa natitirang bahagi ng araw. Hindi na kailangang mag-F8 Logout pagkatapos ng Z-Reading (ang F8 Logout ay para lamang sa palitan ng shift sa loob ng araw).",
     ],
     keyCallouts: [
       "F4 (3rd): Trx Journal",
@@ -291,8 +296,6 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "F9 (3rd): Terminal Z-Reading",
     ],
     visualCaptions: [
-      "3rd Screen Function Keys: Post Void, Sales Journal, Cashier Reading, Terminal Reading, at SDV.",
-      "Pindutin ang F5 nang dalawang beses para umabot sa 3rd Screen: Main -> 2nd -> 3rd.",
       "Cashier Y-Reading Hakbang 1: Pindutin ang F8 (Cashier Rdg) sa 3rd Screen para sa end-of-shift reconciliation.",
       "Cashier Y-Reading Hakbang 2: Pindutin ang ENTER para i-print ang shift Y-Reading summary.",
       "Terminal Z-Reading Hakbang 1: Pindutin ang F9 (Terminal Rdg) sa 3rd Screen para sa pagsasara ng tindahan.",
@@ -335,7 +338,6 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "F11: Page Up",
     ],
     visualCaptions: [
-      "Pindutin ang F5 nang tatlong beses mula Main -> 2nd -> 3rd -> 4th Screen (gamitin ang F12 pabalik sa Main).",
       "Hakbang 1: Pindutin ang F3 (TRX Comment) sa 4th Screen para buksan ang corporate billing details.",
       "Hakbang 2: Ilagay ang pangalan ng kumpanya, business address, at TIN, pagkatapos ay pindutin ang OK.",
       "Hakbang 3: Mare-record ang mga detalye at kusang mai-print sa official sales invoice receipt.",
@@ -413,8 +415,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Enter: Kumpirmahin ang Cash Tender",
     ],
     visualCaptions: [
-      "Payment Screen Function Keys: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, F9 Sulit Coins.",
       "Cash Tender: Kusang naka-select ang Cash pagbukas ng Payment Screen. Diretso nang ilagay ang halagang ibinayad ng customer.",
+      "Pagkalkula ng Sukli: Pagkatapos kumpirmahin ang cash tender, i-ha-highlight sa Change row ang eksaktong sukli para sa customer bago mabuo ang resibo.",
     ],
   },
   "les-8-2": {
@@ -492,13 +494,14 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     instructions: [
       "Balikan ang mga function key sa lahat ng 5 POS screens (Main, 2nd, 3rd, 4th, Payment).",
       "Tandaan ang Patakaran sa Pag-tawag sa Supervisor / Branch Manager (Manager Override): Sa aktwal na tindahan, tuwing may aksyon na humihingi ng Manager Override - tulad ng Item Void (F7, kapag maling item ang na-punch, nasobrahan ang punch, o nagbago ang isip ng customer), Transaction Void (F8), Transaction Discounts (F6), Price Change (F3), Recall (F7), Reprint (F2), No Sale (F9), Post Void (F2), Zero-Rated (F7), Return (F8), o Refund (F10) - kailangan mong tawagin ang iyong Supervisor o Branch Manager upang i-verify at ilagay ang kanilang override credentials.",
-      "Magpatuloy sa Practical POS Simulator upang tapusin ang iyong may-gradong cashier scenario.",
+      "Tandaan ang Tamang Pagkakasunod-sunod sa Pagsasara ng Shift: SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Kapag natapos na ang Z-Reading, lalabas ang 'This terminal has been cleared. It can be used again on the next day.' at awtomatikong magtatapos ang shift (hindi na kailangan ng Logout pagkatapos ng Z-Reading).",
+      "Pamantayan sa Pagpasa ng Practical Exam: Makapasa sa hindi bababa sa 5 sa 7 customer cases at makakuha ng 70% o mas mataas na kabuuang marka sa loob ng 15 minuto upang makuha ang iyong Official NBS Cashier Certificate.",
     ],
     keyCallouts: [
       "Simulan ang Practical Assessment: Subukan ang iyong galing",
     ],
     visualCaptions: [
-      "Preview ng Practical Certification Assessment: Komprehensibong pagsusuri sa lahat ng 5 POS screens at function keys.",
+      "Gabay sa Practical Certification Exam: Buod ng 7 customer cases, 70%+ / 5-sa-7 na pamantayan sa pagpasa, at tamang SDV -> Y-Reading -> Z-Reading na pagsasara ng shift.",
     ],
   },
 };

@@ -46,6 +46,36 @@ export const TRAINING_MODULES: TrainingModule[] = [
             src: "/assets/modules/module-1-pos-basics/images/pos-screen-details.png",
             caption: "POS Screen Anatomy: Key screen regions including Transaction Info, Barcode Scanner Box, Function Keys Panel, and Totals Display.",
             alt: "Diagram of National Book Store POS Screen Details labeling all 12 key screen regions"
+          },
+          {
+            src: "/assets/modules/module-4-main-page-keys/images/function-keys-mainpage.png",
+            caption: "Function Keys - Main Page: F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, and F9 Suspend.",
+            alt: "Main Page POS function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-5-second-page-functions/images/functionkeys-2ndpage.png",
+            caption: "Function Keys - 2nd Page: Press F5 (Option) from the Main Page to access Reprint, Price Change, Trx Disc, Recall, Logout, and No Sale.",
+            alt: "2nd Page POS function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
+            caption: "Function Keys - 3rd Page (Part 1): Post Void, Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
+            alt: "3rd Page POS function keys description slide part 1"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage-2.png",
+            caption: "Function Keys - 3rd Page (Part 2): Press F5 twice from the Main Page (Main -> 2nd -> 3rd Page) to reach auditing and closing keys.",
+            alt: "3rd Page POS function keys description slide part 2"
+          },
+          {
+            src: "/assets/modules/module-7-fourth-page-functions/images/functionkeys-4thpage.png",
+            caption: "Function Keys - 4th Page: Press F5 three times (or F11 from Main) to access Best Buy, Trx Comment, Non Sales, Zero Rated, Return, and Refund.",
+            alt: "4th Page POS function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-8-payment-screens/images/functionkeys-paymentscreen.png",
+            caption: "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, and F9 Sulit Coins.",
+            alt: "Payment Screen POS function keys description slide"
           }
         ],
         instructions: [
@@ -256,11 +286,6 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 27, 29-31",
         visualAssets: [
           {
-            src: "/assets/modules/module-4-main-page-keys/images/function-keys-mainpage.png",
-            caption: "Main POS Screen Function Key Panel: F3 Quantity multiplier key located on the right function keys panel.",
-            alt: "Main POS screen function keys column highlighting F3 Quantity button"
-          },
-          {
             src: "/assets/modules/module-4-main-page-keys/images/pos-quantity-step1-f3.png",
             caption: "Step 1: Press F3 (Quantity) to open the quantity multiplier prompt, enter the number of pieces (e.g. 5), then press ENTER.",
             alt: "Checkout screen displaying the F3 Quantity prompt with multiplier input"
@@ -363,11 +388,6 @@ export const TRAINING_MODULES: TrainingModule[] = [
         objective: "Apply mandated statutory or company discounts with supervisor authorization.",
         deckSlideRef: "Slides 48, 50-53, 63-66",
         visualAssets: [
-          {
-            src: "/assets/modules/module-5-second-page-functions/images/functionkeys-2ndpage.png",
-            caption: "Press F5 (Option) from the Main Screen to enter the 2nd Screen function key panel.",
-            alt: "2nd Screen function key layout showing Reprint, Trx Disc, Recall, and Logout"
-          },
           {
             src: "/assets/modules/module-5-second-page-functions/images/pos-trxdisc-step1-f6.png",
             caption: "Step 1: Navigate to the 2nd Screen of the POS register.",
@@ -495,16 +515,6 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 68-76",
         visualAssets: [
           {
-            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
-            caption: "3rd Screen Function Keys Overview: Post Void, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
-            alt: "3rd Screen function keys column diagram"
-          },
-          {
-            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage-2.png",
-            caption: "Press F5 twice to cycle through function screens: Main -> 2nd -> 3rd Screen.",
-            alt: "Navigation sequence to reach 3rd screen"
-          },
-          {
             src: "/assets/modules/module-6-third-page-functions/images/pos-cashierread-step1-f8.png",
             caption: "Cashier Y-Reading Step 1: Press F8 (Cashier Rdg) on the 3rd Screen for end-of-shift reconciliation.",
             alt: "3rd Screen with F8 Cashier Rdg button highlighted"
@@ -534,7 +544,8 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "Press F5 twice to navigate from Main -> 2nd -> 3rd Page.",
           "To inspect electronic journals: Press F4 (Trx Journal) or F6 (Sales Journal) on the 3rd Page.",
           "For cashier change of shift: Press F8 (Cashier Reading) to print the Y-Reading summary.",
-          "For terminal closing: Press F9 (Terminal Reading), press Tab to YES, and press ENTER to generate the final Z-Reading."
+          "For end-of-day terminal closing (after SDV and Y-Reading): Press F9 (Terminal Reading), press Tab to YES, and press ENTER to print the final Z-Reading.",
+          "Important: Once the Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and locks for the rest of the day. You do NOT need to perform F8 Logout after a Z-Reading (F8 Logout is only for mid-day cashier shift handovers)."
         ],
         keyCallouts: ["F4 (3rd): Trx Journal", "F6 (3rd): Sales Journal", "F8 (3rd): Cashier Y-Reading", "F9 (3rd): Terminal Z-Reading"]
       },
@@ -582,11 +593,6 @@ export const TRAINING_MODULES: TrainingModule[] = [
         objective: "Enter BIR-compliant customer details for corporate or tax-exempt transactions.",
         deckSlideRef: "Slides 83, 86-88",
         visualAssets: [
-          {
-            src: "/assets/modules/module-7-fourth-page-functions/images/functionkeys-4thpage.png",
-            caption: "Press F5 three times to advance from Main -> 2nd -> 3rd -> 4th Screen (use F12 to return to Main).",
-            alt: "4th Screen function key layout showing Best Buy, Trx Comment, Non Sales, Zero Rated, Return, Refund"
-          },
           {
             src: "/assets/modules/module-7-fourth-page-functions/images/pos-trxcomment-step1-f3.png",
             caption: "Step 1: Press F3 (TRX Comment) on the 4th Screen to open corporate billing details.",
@@ -742,14 +748,14 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 102-103",
         visualAssets: [
           {
-            src: "/assets/modules/module-8-payment-screens/images/functionkeys-paymentscreen.png",
-            caption: "Payment Screen Function Keys: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, F9 Sulit Coins.",
-            alt: "Payment screen tender buttons layout"
-          },
-          {
             src: "/assets/modules/module-8-payment-screens/images/pos-cashpayment-step1-f2.png",
             caption: "Cash Tender: Cash is selected by default upon opening the Payment Screen. Directly enter the amount handed by the customer.",
             alt: "Payment screen with F2 Cash tender button highlighted"
+          },
+          {
+            src: "/assets/modules/module-3-item-lookup-loyalty/images/lnqr-payment-change-display.png",
+            caption: "Change Computation: After confirming the cash tender, the Change row highlights the exact change due to the customer before receipt generation.",
+            alt: "Payment screen displaying calculated Change due to customer"
           }
         ],
         instructions: [
@@ -891,15 +897,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 119-120",
         visualAssets: [
           {
-            src: "/assets/modules/module-9-finalreview/images/exam-feedback.png",
-            caption: "Practical Certification Assessment Preview: Comprehensive evaluation across all 5 POS screens and function keys.",
-            alt: "Exam feedback overview illustrating practical simulator certification assessment"
+            src: "/assets/modules/module-9-finalreview/images/practical-exam-guide.svg",
+            caption: "Practical Certification Exam Guide: Overview of the 7 customer cases, 70%+ / 5-of-7 passing criteria, and SDV -> Y-Reading -> Z-Reading closing sequence.",
+            alt: "Practical Certification Exam Guide showing exam format, passing requirements, closing sequence, and reminders"
           }
         ],
         instructions: [
           "Review function key actions across all 5 POS screens (Main, 2nd, 3rd, 4th, Payment).",
           "Remember the Store Supervisor / Branch Manager Override Rule: In the store, whenever an operation requires a Manager Override - such as Item Void (F7, when you punched a wrong item, punched too many, or the customer changed their mind), Transaction Void (F8), Transaction Discounts (F6), Price Change (F3), Recall (F7), Reprint (F2), No Sale (F9), Post Void (F2), Zero-Rated (F7), Return (F8), or Refund (F10) - you must call your Supervisor or Branch Manager to verify and enter their override credentials.",
-          "Proceed to the Practical POS Simulator to complete your graded cashier scenario."
+          "Remember the End-of-Day Closing Sequence: Run SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Once Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and ends the shift automatically (no Logout step after Z-Reading).",
+          "Practical Exam Pass Mark: Accommodate at least 5 of 7 customer cases with an overall score of 70% or higher within 15 minutes to earn your Official NBS Cashier Certificate."
         ],
         keyCallouts: ["Start Practical Assessment: Test your skills"]
       }

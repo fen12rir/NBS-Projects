@@ -58,9 +58,9 @@ export function BonusBuyScreen({
   const initialRow = isEligibleForFree ? 0 : 1;
 
   const [selectedRow, setSelectedRow] = useState<number>(initialRow);
-  const [quantities, setQuantities] = useState<Record<number, number>>({
-    0: 1,
-    1: 1,
+  const [quantities, setQuantities] = useState<Record<number, string>>({
+    0: "",
+    1: "",
   });
   const [checkedRow, setCheckedRow] = useState<number | null>(null);
   const [lookForText, setLookForText] = useState("");
@@ -178,11 +178,13 @@ export function BonusBuyScreen({
   };
 
   const handleQuantityChange = (rowIdx: number, val: string) => {
+    if (val === "") {
+      setQuantities((prev) => ({ ...prev, [rowIdx]: "" }));
+      return;
+    }
     const num = parseInt(val, 10);
     if (!isNaN(num) && num > 0) {
-      setQuantities((prev) => ({ ...prev, [rowIdx]: num }));
-    } else if (val === "") {
-      setQuantities((prev) => ({ ...prev, [rowIdx]: 1 }));
+      setQuantities((prev) => ({ ...prev, [rowIdx]: String(num) }));
     }
   };
 
@@ -197,7 +199,7 @@ export function BonusBuyScreen({
       setConfirmDialogAction(null);
       if (checkedRow !== null) {
         const promo = BONUS_BUY_PROMOS[checkedRow];
-        const qty = quantities[checkedRow] || 1;
+        const qty = parseInt(quantities[checkedRow] || "", 10) || 1;
         onConfirm({
           promoCode: promo.promoCode,
           promoItem: promo.promoItem,
@@ -357,7 +359,8 @@ export function BonusBuyScreen({
                         type="number"
                         min="1"
                         max="99"
-                        value={quantities[idx] || 1}
+                        value={quantities[idx] ?? ""}
+                        placeholder="1"
                         onFocus={() => setSelectedRow(idx)}
                         onChange={(e) => handleQuantityChange(idx, e.target.value)}
                         onKeyDown={(e) => {

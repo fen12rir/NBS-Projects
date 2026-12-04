@@ -16,7 +16,7 @@ export function PostVoidModal({
   onConfirm,
   onCancel,
 }: PostVoidModalProps) {
-  const [orNumber, setOrNumber] = useState(currentOrNumber || "TRX-0212202629990003000592");
+  const [orNumber, setOrNumber] = useState("");
   const [selectedReason, setSelectedReason] = useState("Customer Request / Changed Mind");
   const [isSupervisorOverridden, setIsSupervisorOverridden] = useState(false);
   const [supervisorPass, setSupervisorPass] = useState("");

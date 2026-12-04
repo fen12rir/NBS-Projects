@@ -32,15 +32,15 @@ export function ReturnRefundScreen({
   const isReturn = mode === "RETURN";
 
   const [reason, setReason] = useState("Wrong Author");
-  const [orNumber, setOrNumber] = useState("0218202629990003000660");
+  const [orNumber, setOrNumber] = useState("");
   const [isRefundConfirmationOpen, setIsRefundConfirmationOpen] = useState(false);
   const [refundReason, setRefundReason] = useState("Wrong Product");
   const [selectedStore, setSelectedStore] = useState("");
   const [returnStep, setReturnStep] = useState<"STORE" | "MANAGER_OVERRIDE" | "DETAILS">(
     mode === "RETURN" ? "STORE" : "DETAILS"
   );
-  const [managerUsername, setManagerUsername] = useState("admin");
-  const [managerPassword, setManagerPassword] = useState("1234");
+  const [managerUsername, setManagerUsername] = useState("");
+  const [managerPassword, setManagerPassword] = useState("");
   const [managerAuthError, setManagerAuthError] = useState("");
 
   const confirmRefund = () => {
