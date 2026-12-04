@@ -63,7 +63,19 @@ export function ReadingsScreen({
           e.preventDefault();
           onPrint?.();
           if (onShowAlert) {
-            onShowAlert(`${isY ? "Y" : "Z"} Reading printed successfully. Tape printed and archived.`, `${isY ? "Y" : "Z"} Reading Output`, "success");
+            if (isY) {
+              onShowAlert(
+                "Y Reading printed successfully. Tape printed and archived.",
+                "Y Reading Output",
+                "success"
+              );
+            } else {
+              onShowAlert(
+                "This terminal has been cleared. It can be used again on the next day.",
+                "Terminal Cleared - Z Reading",
+                "warning"
+              );
+            }
           }
           onClose();
         }
@@ -166,7 +178,19 @@ export function ReadingsScreen({
               onClick={() => {
                 onPrint?.();
                 if (onShowAlert) {
-                  onShowAlert(`${isY ? "Y" : "Z"} Reading printed successfully. Tape printed and archived.`, `${isY ? "Y" : "Z"} Reading Output`, "success");
+                  if (isY) {
+                    onShowAlert(
+                      "Y Reading printed successfully. Tape printed and archived.",
+                      "Y Reading Output",
+                      "success"
+                    );
+                  } else {
+                    onShowAlert(
+                      "This terminal has been cleared. It can be used again on the next day.",
+                      "Terminal Cleared - Z Reading",
+                      "warning"
+                    );
+                  }
                 }
                 onClose();
               }}

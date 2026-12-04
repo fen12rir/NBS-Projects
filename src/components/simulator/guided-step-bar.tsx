@@ -5,6 +5,7 @@ import Link from "next/link";
 import { TrainingScenario, TRAINING_SCENARIOS } from "@/data/scenarios";
 import { Button } from "@/components/ui/button";
 import { useSpeech } from "@/lib/speech/use-speech";
+import { ScrollableTray } from "./scrollable-tray";
 import {
   HelpCircle,
   CheckCircle,
@@ -390,9 +391,12 @@ export function GuidedStepBar({
       </div>
 
       {/* Row 2: Step Instruction */}
-      <div className="w-full overflow-x-auto whitespace-nowrap touch-pan-x py-0.5 flex items-center gap-2 [scrollbar-width:thin]">
+      <ScrollableTray
+        contentKey={`${scenario.id}-${currentStepIndex}-${pageNudge || ""}`}
+        className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal md:flex-wrap touch-pan-x py-0.5 md:py-1 flex items-center gap-2 scrollbar-none"
+      >
         {isFinished ? (
-          <div className="text-emerald-400 font-bold flex items-center space-x-1 text-xs shrink-0">
+          <div className="text-emerald-400 font-bold flex items-center flex-wrap gap-1.5 text-xs shrink-0 md:shrink">
             <CheckCircle className="w-3.5 h-3.5 shrink-0" />
             <span>
               {isLessonPractice ? "Practice Complete!" : "Assessment Complete!"} Finished all steps.
@@ -404,27 +408,32 @@ export function GuidedStepBar({
           </div>
         ) : (
           <>
-            <span className="text-[11px] sm:text-xs font-semibold text-yellow-200 shrink-0">
+            <span className="text-[11px] sm:text-xs md:text-[13px] font-semibold text-yellow-200 shrink-0 md:shrink md:leading-snug">
               {currentInstruction}
             </span>
             {pageNudge && (
-              <span className="text-[10px] sm:text-[11px] bg-amber-950/90 border border-amber-500/80 text-amber-200 px-2 py-0.2 font-mono rounded shrink-0">
+              <span className="text-[10px] sm:text-[11px] bg-amber-950/90 border border-amber-500/80 text-amber-200 px-2 py-0.5 font-mono rounded shrink-0 md:shrink">
                 {pageNudge}
               </span>
             )}
           </>
         )}
-      </div>
+      </ScrollableTray>
 
       {/* Row 3: Active Hint */}
       {!isFinished && activeHint && (
-        <div className="w-full overflow-x-auto whitespace-nowrap touch-pan-x pt-0.5 border-t border-gray-800/80 flex items-center [scrollbar-width:thin]">
-          <span className="text-[10px] sm:text-[11px] bg-yellow-950/80 border border-yellow-600 text-yellow-200 px-2 py-0.5 font-mono inline-flex items-center space-x-1.5 rounded shrink-0">
-            <Lightbulb className="w-3 h-3 text-yellow-300 shrink-0" />
-            <span>
-              <strong>Hint:</strong> {activeHint}
+        <div className="pt-1 border-t border-gray-800/80">
+          <ScrollableTray
+            contentKey={`${scenario.id}-hint-${currentStepIndex}`}
+            className="w-full overflow-x-auto whitespace-nowrap md:overflow-visible md:whitespace-normal touch-pan-x flex items-center scrollbar-none"
+          >
+            <span className="text-[10px] sm:text-[11px] md:text-xs bg-yellow-950/80 border border-yellow-600 text-yellow-200 px-2 py-0.5 font-mono inline-flex items-start md:items-center space-x-1.5 rounded shrink-0 md:shrink">
+              <Lightbulb className="w-3 h-3 text-yellow-300 shrink-0 mt-0.5 md:mt-0" />
+              <span className="md:leading-snug">
+                <strong>Hint:</strong> {activeHint}
+              </span>
             </span>
-          </span>
+          </ScrollableTray>
         </div>
       )}
     </div>

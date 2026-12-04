@@ -31,6 +31,7 @@ export interface ExamCustomerEvent {
   shows?: "LNC_CARD" | "LNQR_QR" | "PWD_ID" | "SENIOR_ID" | "RECEIPT" | "TIN_INFO";
   note?: string;
   triggerAfterAction?: string;
+  triggerAfterCount?: number;
 }
 
 export interface ExamMilestone {
@@ -79,14 +80,22 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-open-shift",
     title: "Morning Shift Opening & Cashier Sign-In",
     customerName: "Store Supervisor",
-    customerQuote: "Good morning! Please verify the terminal date and time, reload the POS, and log in with your POS UserName and Password to open the register.",
+    customerQuote: "Good morning! First, verify the terminal date and time on the Start of Day screen.",
     difficulty: 1,
     targetSeconds: 60,
     modulesCovered: ["mod-2"],
     events: [
       {
-        say: "Verify the terminal date and time on the Start of Day screen. If correct, press Yes, close the setup dialog (Ctrl+Alt+C), reload into User Login (F5), and sign in with your POS credentials (check the User icon in the top-right header if needed; Demo POS UserName: 241209 / Password: 9999).",
-        note: "Cashier credentials: Use your assigned POS UserName and Password (or 241209 / 9999 in Demo Mode).",
+        say: "Good morning! First, verify the terminal date and time on the Start of Day screen.",
+        note: "Use your assigned POS UserName and Password (or 241209 / 9999 in Demo Mode).",
+      },
+      {
+        triggerAfterAction: "VERIFY_DATE_YES",
+        say: "Date and time verified. Now close the Start of Day window and reload into User Login.",
+      },
+      {
+        triggerAfterAction: "RELOAD_POS_LOGIN",
+        say: "Sign in with your POS UserName and Password to open your register (check the User icon in the top-right header if you need your POS credentials).",
       },
     ],
     milestones: [
@@ -103,16 +112,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-simple-cash",
     title: "Quick Cash Sale: NBS Classic Spiral Notebook",
     customerName: "Maria Santos",
-    customerQuote: "Hi, just this NBS Classic spiral notebook, please. I'm paying with cash.",
+    customerQuote: "Hi! I'd like to buy this NBS Classic spiral notebook, please.",
     difficulty: 1,
     targetSeconds: 45,
     modulesCovered: ["mod-4", "mod-8"],
     events: [
       {
-        say: "Here's the notebook. How much is it?",
+        say: "Hi! I'd like to buy this NBS Classic spiral notebook, please.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "That's all for me - no loyalty card. Here's ₱500 cash.",
         tender: { kind: "CASH", amount: 500 },
       },
     ],
@@ -138,16 +151,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-qty-pens",
     title: "Multi-Pack Sale: 3x Pilot G-Tec Gel Pens",
     customerName: "Carlo Reyes",
-    customerQuote: "Hello! Our group needs 3 of these Pilot G-Tec pens. Here's a ₱500 bill.",
+    customerQuote: "Hello! Our group needs 3 pieces of this Pilot G-Tec gel pen.",
     difficulty: 1,
     targetSeconds: 50,
     modulesCovered: ["mod-4", "mod-8"],
     events: [
       {
-        say: "I have 3 pieces of the same Pilot G-Tec pen.",
+        say: "Hello! Our group needs 3 pieces of this Pilot G-Tec gel pen.",
         hands: [
           { sku: "NBS-PEN-002", barcode: "NBS-PEN-002", qty: 3, label: "Pilot G-Tech 0.3 Black Gel Pen", unitPrice: 85.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "Great, that's all! No loyalty card. Here's a ₱500 bill.",
         tender: { kind: "CASH", amount: 500 },
       },
     ],
@@ -174,16 +191,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-lookup-calc",
     title: "Missing Barcode Lookup: Casio Calculator",
     customerName: "Elena Cruz",
-    customerQuote: "Excuse me, the barcode sticker on this Casio calculator was scratched off. Can you still ring it up? I'll pay exact cash.",
+    customerQuote: "Excuse me, the barcode sticker on this Casio Scientific Calculator was scratched off. Can you look it up and ring it in?",
     difficulty: 2,
     targetSeconds: 65,
     modulesCovered: ["mod-3", "mod-8"],
     events: [
       {
-        say: "The barcode is missing on this Casio Scientific Calculator (₱420.00).",
+        say: "Excuse me, the barcode sticker on this Casio Scientific Calculator was scratched off. Can you look it up and ring it in?",
         hands: [
           { sku: "NBS-CAL-005", qty: 1, label: "Casio Scientific Calculator", unitPrice: 420.0, noBarcode: true },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "Thanks for finding it! No loyalty card - here's ₱500 cash.",
         tender: { kind: "CASH", amount: 500 },
       },
     ],
@@ -209,16 +230,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-loyalty-lnc",
     title: "Laking National Card (LNC) Loyalty Member",
     customerName: "Patricia Lim",
-    customerQuote: "Good day! I have my physical Laking National Card. Here is my card and a watercolor set.",
+    customerQuote: "Good day! I'd like to buy this Faber-Castell color pencil set.",
     difficulty: 2,
     targetSeconds: 60,
     modulesCovered: ["mod-3", "mod-8"],
     events: [
       {
-        say: "Please swipe or input my Laking National Card before charging.",
+        say: "Good day! I'd like to buy this Faber-Castell color pencil set.",
         hands: [
           { sku: "NBS-ART-004", barcode: "NBS-ART-004", qty: 1, label: "Faber-Castell Classic Color Pencils 12s", unitPrice: 180.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "I have my physical Laking National Card to earn points, and I'll pay with ₱500 cash.",
         shows: "LNC_CARD",
         tender: { kind: "CASH", amount: 500 },
       },
@@ -244,16 +269,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-loyalty-lnqr",
     title: "Digital LNQR App Member Checkout",
     customerName: "Miguel Tan",
-    customerQuote: "Hi! I have the NBS Mobile LNQR barcode on my phone. Scanning copy paper, please.",
+    customerQuote: "Hi! Please ring up this ream of A4 copy paper.",
     difficulty: 2,
     targetSeconds: 60,
     modulesCovered: ["mod-3", "mod-8"],
     events: [
       {
-        say: "Here's my phone with the LNQR barcode (20221003LN000004).",
+        say: "Hi! Please ring up this ream of A4 copy paper.",
         hands: [
           { sku: "NBS-PAP-003", barcode: "NBS-PAP-003", qty: 1, label: "A4 Copy Paper 80gsm", unitPrice: 240.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "Here's my NBS Mobile LNQR barcode (20221003LN000004) to earn points, and ₱500 cash.",
         shows: "LNQR_QR",
         tender: { kind: "CASH", amount: 500 },
       },
@@ -279,16 +308,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-sulit-coins",
     title: "LNQR Sulit Coins Redemption & Cash Balance",
     customerName: "Jan Angela",
-    customerQuote: "I have LNQR and want to redeem ₱29 in Sulit Coins towards this Casio calculator, then pay the remaining balance with a ₱500 bill.",
+    customerQuote: "Hi! Please ring up this Casio Scientific Calculator.",
     difficulty: 3,
     targetSeconds: 80,
     modulesCovered: ["mod-8"],
     events: [
       {
-        say: "I have LNQR! Deduct ₱29.00 Sulit Coins and I will pay the remaining ₱391.00 with a ₱500 bill.",
+        say: "Hi! Please ring up this Casio Scientific Calculator.",
         hands: [
           { sku: "NBS-CAL-005", barcode: "NBS-CAL-005", qty: 1, label: "Casio Scientific Calculator", unitPrice: 420.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "I have LNQR! I want to redeem ₱29.00 in Sulit Coins first, then pay the remaining ₱391.00 with a ₱500 bill.",
         shows: "LNQR_QR",
         tender: { kind: "CASH", amount: 500 },
       },
@@ -318,16 +351,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-pay-gcash",
     title: "E-Wallet Payment via GCash QR",
     customerName: "Ramon Valdez",
-    customerQuote: "I'll pay for this NBS spiral notebook using GCash. I just scanned the store counter QR.",
+    customerQuote: "Hi! Just this NBS spiral notebook, please.",
     difficulty: 2,
     targetSeconds: 60,
     modulesCovered: ["mod-8"],
     events: [
       {
-        say: "Here's my phone showing GCash payment confirmation for ₱35.00.",
+        say: "Hi! Just this NBS spiral notebook, please.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "I'll pay via GCash - here's my payment confirmation for ₱35.00 (Ref: GC88492019). No loyalty card.",
         tender: { kind: "GCASH", amount: 35.0, reference: "GC88492019" },
       },
     ],
@@ -351,16 +388,20 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-pay-credit-card",
     title: "Credit Card Payment with BDO Hypercom Slip",
     customerName: "Atty. Fernando Gomez",
-    customerQuote: "Charging this Parker Sonnet pen to my BDO Visa Credit Card, please. (Remember store SOP: 16 zeros on Swipe Card, press 'H' then 'X' for Card Holder, select 'BDO' for Credit/Sale or 'BDO EPS' for Debit, and verify today's date in Valid Until.)",
+    customerQuote: "Good day! I'd like to purchase this Parker Sonnet Rollerball Pen.",
     difficulty: 2,
     targetSeconds: 70,
     modulesCovered: ["mod-8"],
     events: [
       {
-        say: "Here is my BDO Visa credit card. (Store SOP: enter 16 zeros on Swipe Card, press 'H' then 'X' for Card Holder, select 'BDO' for Credit/Sale or 'BDO EPS' for Debit in Card Terminal/Hypercom, verify today's date in Valid Until, and copy the Auth Code & Sales Slip No.)",
+        say: "Good day! I'd like to purchase this Parker Sonnet Rollerball Pen.",
         hands: [
           { sku: "505", barcode: "505", qty: 1, label: "Parker Sonnet Rollerball Pen", unitPrice: 2990.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "I'll charge this to my BDO Visa Credit Card, please. No loyalty card.",
         tender: { kind: "CREDIT_CARD", amount: 2990.0, slipAuth: "AP8812", slipInvoice: "004921" },
       },
     ],
@@ -385,13 +426,13 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-item-void",
     title: "Mid-Sale Item Cancellation (Item Void - Customer Changed Mind)",
     customerName: "Jessica Lee",
-    customerQuote: "Wait! I changed my mind about the copy paper. Please call your Supervisor to void it from my bill - I'll just take the notebook.",
+    customerQuote: "Hi! I'd like to buy this spiral notebook and A4 copy paper, please.",
     difficulty: 2,
     targetSeconds: 75,
     modulesCovered: ["mod-4", "mod-8"],
     events: [
       {
-        say: "I have a notebook and copy paper.",
+        say: "Hi! I'd like to buy this spiral notebook and A4 copy paper, please.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
           { sku: "NBS-PAP-003", barcode: "NBS-PAP-003", qty: 1, label: "A4 Copy Paper 80gsm", unitPrice: 240.0 },
@@ -399,7 +440,12 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
       },
       {
         triggerAfterAction: "ADD_ITEM",
-        say: "Actually, I changed my mind - please call your Supervisor/Branch Manager to void the A4 Copy Paper (₱240) using F7 Item Void.",
+        triggerAfterCount: 2,
+        say: "Wait! Actually, I changed my mind about the A4 Copy Paper - please void it from my bill. I'll just take the notebook.",
+      },
+      {
+        triggerAfterAction: "SCAN_VOID_SKU",
+        say: "Thank you for removing the copy paper! No loyalty card - here's ₱100 cash for the notebook.",
         tender: { kind: "CASH", amount: 100 },
       },
     ],
@@ -427,13 +473,13 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-trx-void",
     title: "Customer Abandons Sale: Transaction Void (Supervisor Override)",
     customerName: "Dante Alcantara",
-    customerQuote: "Oh no! I forgot my wallet at the coffee shop! Please call your Supervisor to cancel the whole transaction (F8 Trx Void), I'm so sorry!",
+    customerQuote: "Hello! Please ring up this spiral notebook and scientific calculator.",
     difficulty: 2,
     targetSeconds: 50,
     modulesCovered: ["mod-4"],
     events: [
       {
-        say: "Ring up these two items first.",
+        say: "Hello! Please ring up this spiral notebook and scientific calculator.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
           { sku: "NBS-CAL-005", barcode: "NBS-CAL-005", qty: 1, label: "Casio Scientific Calculator", unitPrice: 420.0 },
@@ -441,7 +487,8 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
       },
       {
         triggerAfterAction: "ADD_ITEM",
-        say: "Never mind, please call your Supervisor/Branch Manager to cancel the whole transaction (F8 Trx Void)! I don't have money on me.",
+        triggerAfterCount: 2,
+        say: "Oh no! I left my wallet at the coffee shop! Please cancel the whole transaction - I'm so sorry!",
       },
     ],
     milestones: [
@@ -459,17 +506,25 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-discount-pwd",
     title: "Statutory 20% PWD Discount Application (Supervisor Override)",
     customerName: "Corazon Aquino",
-    customerQuote: "Good morning, dear. Here is my PWD booklet and ID for my 20% discount on this notebook (apply F6 Trx Disc on the 2nd Screen first with Supervisor Override; the discounted amount will show in Payment and Receipt). Paying ₱100 cash.",
+    customerQuote: "Good morning, dear. Here is my PWD booklet and ID (#PWD-2024-0091) - please apply my 20% PWD discount first before scanning my item.",
     difficulty: 2,
     targetSeconds: 70,
     modulesCovered: ["mod-5", "mod-8"],
     events: [
       {
-        say: "Here is my government-issued PWD ID (ID #PWD-2024-0091). Please call your Supervisor to apply my 20% PWD discount on the 2nd Screen (F5 Option -> F6 Trx Disc -> ZPWD) before scanning, then proceed to F4 Payment where the discounted ₱28.00 total will show.",
+        say: "Good morning, dear. Here is my PWD booklet and ID (#PWD-2024-0091) - please apply my 20% PWD discount first before scanning my item.",
+        shows: "PWD_ID",
+      },
+      {
+        triggerAfterAction: "APPLY_DISCOUNT",
+        say: "Thank you! Here is the NBS Classic spiral notebook I'm buying.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
         ],
-        shows: "PWD_ID",
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "No loyalty card - here's ₱100 cash for my discounted total.",
         tender: { kind: "CASH", amount: 100 },
       },
     ],
@@ -494,24 +549,24 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-suspend-recall",
     title: "Suspend Sale (Customer Forgot Item) & Recall (Supervisor Override)",
     customerName: "Eduardo Manalo",
-    customerQuote: "Wait, I forgot an eraser in aisle 3! Please hold my items (F9 Suspend) so you can serve the customer behind me.",
+    customerQuote: "Hi! Please ring up my spiral notebook first.",
     difficulty: 2,
     targetSeconds: 70,
     modulesCovered: ["mod-5"],
     events: [
       {
-        say: "Ring up my spiral notebook first.",
+        say: "Hi! Please ring up my spiral notebook first.",
         hands: [
           { sku: "NBS-BK-001", barcode: "NBS-BK-001", qty: 1, label: "NBS Classic Notebook Spiral 80L", unitPrice: 35.0 },
         ],
       },
       {
         triggerAfterAction: "ADD_ITEM",
-        say: "Please suspend this transaction (press F9 Suspend) so I can run back and grab an eraser!",
+        say: "Wait, I forgot an eraser in aisle 3! Please hold/suspend my transaction so you can serve the next customer.",
       },
       {
         triggerAfterAction: "CONFIRM_SUSPEND",
-        say: "I'm back with the eraser! Please call your Supervisor to recall my transaction (go to 2nd Screen -> F7 Recall, authorize Supervisor Override, select transaction and confirm).",
+        say: "I'm back with the eraser! Please recall my suspended transaction so we can continue.",
       },
     ],
     milestones: [
@@ -528,17 +583,25 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     id: "case-trx-comment-tin",
     title: "Corporate Purchase: Add Buyer TIN & Company Info from Customer Card",
     customerName: "Ms. Cynthia Villar (Purchaser)",
-    customerQuote: "Good day! Our office is purchasing copy paper. Please enter our company TIN and address from our Customer TIN / Billing Slip card into F3 Trx Comment (4th Screen).",
+    customerQuote: "Good day! Our office is purchasing this ream of A4 copy paper. Please ring it up first.",
     difficulty: 3,
     targetSeconds: 85,
     modulesCovered: ["mod-7", "mod-8"],
     events: [
       {
-        say: "Please bill to: Prime Holdings Inc., TIN: 123-456-789-000, 150 Pioneer St. Mandaluyong City (shown on the Customer TIN / Billing Slip card beside the POS when you open 4th Screen -> F3 Trx Comment).",
+        say: "Good day! Our office is purchasing this ream of A4 copy paper. Please ring it up first.",
         hands: [
           { sku: "NBS-PAP-003", barcode: "NBS-PAP-003", qty: 1, label: "A4 Copy Paper 80gsm", unitPrice: 240.0 },
         ],
+      },
+      {
+        triggerAfterAction: "ADD_ITEM",
+        say: "Please add our company billing details to the receipt: Prime Holdings Inc., TIN 123-456-789-000, 150 Pioneer St. Mandaluyong City.",
         shows: "TIN_INFO",
+      },
+      {
+        triggerAfterAction: "SAVE_TRX_COMMENT",
+        say: "Thank you! No loyalty card - here's ₱500 cash.",
         tender: { kind: "CASH", amount: 500 },
       },
     ],
@@ -560,22 +623,29 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
   // 15. Shift Closing (Fixed closing case)
   {
     id: "case-close-shift",
-    title: "End-of-Day Shift Close: SDV, Y & Z Readings + Logout",
+    title: "End-of-Day Shift Close: SDV, Y Reading & Z Reading",
     customerName: "Supervisor (Shift End)",
-    customerQuote: "Great work on your shift today! Time to perform terminal balancing: generate SDV, Y Reading, Z Reading, and log out.",
+    customerQuote: "Great work today! Let's close your shift. First, run the SDV Check.",
     difficulty: 2,
     targetSeconds: 75,
     modulesCovered: ["mod-9"],
     events: [
       {
-        say: "Run daily shift balance readings (SDV Check, Y Reading, Z Reading) on the 3rd Screen and sign off.",
+        say: "Great work today! Let's close your shift. First, run the SDV Check.",
+      },
+      {
+        triggerAfterAction: "SDV_CHECK",
+        say: "SDV Check complete. Next, generate the Y Reading.",
+      },
+      {
+        triggerAfterAction: "READING_Y",
+        say: "Y Reading done. Now print the Z Reading to clear the terminal for the day.",
       },
     ],
     milestones: [
-      { id: "m-sdv", action: "SDV_CHECK", label: "Run SDV Check (F10)", points: 15, critical: true },
-      { id: "m-reading-y", action: "READING_Y", label: "Generate Y Reading (F8)", points: 15, critical: true },
-      { id: "m-reading-z", action: "READING_Z", label: "Generate Z Reading (F9)", points: 15, critical: true },
-      { id: "m-logout", action: "TRIGGER_LOGOUT", label: "Cashier Logout (F8 on 2nd Screen)", points: 15, critical: true },
+      { id: "m-sdv", action: "SDV_CHECK", label: "Run SDV Check (F10)", points: 20, critical: true },
+      { id: "m-reading-y", action: "READING_Y", label: "Generate Y Reading (F8)", points: 20, critical: true },
+      { id: "m-reading-z", action: "READING_Z", label: "Print Z Reading (F9)", points: 20, critical: true },
     ],
     finalChecks: {},
   },

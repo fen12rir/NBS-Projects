@@ -133,6 +133,31 @@ function focusNextField() {
   if (next && next !== el) next.focus();
 }
 
+function pressFunctionKey(fKey: string) {
+  const target: EventTarget = getActiveEditable() || document.activeElement || window;
+  const evt = new KeyboardEvent("keydown", {
+    key: fKey,
+    code: fKey,
+    bubbles: true,
+    cancelable: true,
+  });
+  target.dispatchEvent(evt);
+}
+
+const FUNCTION_KEYS = [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "F9",
+  "F10",
+  "F11",
+  "F12",
+];
 const LETTER_ROWS = ["1234567890", "qwertyuiop", "asdfghjkl", "zxcvbnm"];
 const SYMBOL_ROWS = ["1234567890", "@#₱&*()-+/", ".,:;'\"!?_=", "%$<>[]"];
 
@@ -233,6 +258,10 @@ export const OnScreenKeyboard = forwardRef<OnScreenKeyboardHandle, OnScreenKeybo
           actionsRef.current.onHide();
           return;
         default: {
+          if (key.startsWith("__fn:")) {
+            pressFunctionKey(key.slice(5));
+            return;
+          }
           const upper = shiftRef.current !== "off";
           insertText(upper ? key.toUpperCase() : key);
           if (shiftRef.current === "on") setShift("off");
@@ -324,6 +353,23 @@ export const OnScreenKeyboard = forwardRef<OnScreenKeyboardHandle, OnScreenKeybo
           >
             Hide <ChevronDown className="w-3.5 h-3.5" />
           </button>
+        </div>
+
+        {/* Function Keys Row */}
+        <div className={`grid grid-cols-12 ${compact ? "gap-[2px]" : "gap-[3px]"}`}>
+          {FUNCTION_KEYS.map((fk) => (
+            <button
+              key={fk}
+              type="button"
+              data-osk-key={`__fn:${fk}`}
+              aria-label={fk}
+              className={`${
+                compact ? "h-[22px] text-[10px]" : "h-7 text-[11px]"
+              } rounded font-mono font-bold flex items-center justify-center select-none touch-none transition-colors bg-[#1f2937] text-amber-300 border border-slate-700 shadow-[0_1px_0_#111] data-[pressed=true]:bg-emerald-600 data-[pressed=true]:text-white`}
+            >
+              {fk}
+            </button>
+          ))}
         </div>
 
         {rows.slice(0, 3).map((row, i) => (

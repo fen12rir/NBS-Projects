@@ -4247,6 +4247,7 @@ function SimulatorContent() {
             remainingSeconds={remainingSeconds}
             hasSuspendedTrx={state.suspendedTransactions.length > 0}
             isKeyboardOpen={showOsk}
+            actionLog={examActionLog}
           />
         ) : (
           <GuidedStepBar
@@ -4429,6 +4430,7 @@ function SimulatorContent() {
                 remainingSeconds={remainingSeconds}
                 hasSuspendedTrx={state.suspendedTransactions.length > 0}
                 isKeyboardOpen={showOsk}
+                actionLog={examActionLog}
               />
             ) : (
               <GuidedStepBar
@@ -4879,6 +4881,18 @@ function SimulatorContent() {
                     const expected = activeScenario?.steps[currentStepIndex]?.expectedAction;
                     if (isExamMode || expected === "PRINT_READING_Y" || expected === "PRINT_READING_Z") {
                       validateScenarioStep(expected === "PRINT_READING_Y" || expected === "PRINT_READING_Z" ? expected : printAction);
+                    }
+                    // Shift Close Exam Completion After Z Reading
+                    if (
+                      readingsType === "Z" &&
+                      isExamMode &&
+                      examSession?.cases[examCaseIndex]?.id === "case-close-shift"
+                    ) {
+                      if (advanceCaseTimerRef.current) clearTimeout(advanceCaseTimerRef.current);
+                      advanceCaseTimerRef.current = setTimeout(() => {
+                        advanceCaseTimerRef.current = null;
+                        handleAdvanceExamCase();
+                      }, 1800);
                     }
                   }}
                   onShowAlert={(msg, title, type) => showPosAlert(msg, title, type)}

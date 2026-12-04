@@ -138,16 +138,13 @@ describe("Practical Hands-On Exam Engine", () => {
     expect(pwdRes.feedback).toEqual([]);
 
     const closeCase = PRACTICAL_CASE_POOL.find((c) => c.id === "case-close-shift")!;
-    // Trainee uses F11 (NAV_SECOND) to go back from 3rd screen to 2nd screen and logs out
+    // Shift Close Ends After Z Reading
     const closeLog = [
       { action: "NAV_SECOND", timestamp: 1000 },
       { action: "NAV_THIRD", timestamp: 2000 },
       { action: "SDV_CHECK", timestamp: 3000 },
       { action: "READING_Y", timestamp: 4000 },
       { action: "READING_Z", timestamp: 5000 },
-      { action: "NAV_SECOND", timestamp: 6000 },
-      { action: "TRIGGER_LOGOUT", timestamp: 7000 },
-      { action: "CONFIRM_LOGOUT_YES", timestamp: 8000 },
     ];
     const closeRes = gradeCase(closeCase, closeLog, { lineItemsCount: 0, totalSales: 0 }, undefined, 45);
     expect(closeRes.passed).toBe(true);
