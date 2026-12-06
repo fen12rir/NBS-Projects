@@ -1,7 +1,10 @@
 import mysql from "mysql2/promise";
 
 // Global Connection Pool Cache
-const globalForDb = globalThis as unknown as { pool: mysql.Pool | undefined };
+const globalForDb = globalThis as unknown as {
+  pool?: mysql.Pool;
+  posColumnsChecked?: boolean;
+};
 
 const sslOption =
   process.env.DB_SSL === "true" || process.env.DB_SSL === "1"
@@ -25,26 +28,29 @@ export const dbPool =
     idleTimeout: 60_000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
-    connectTimeout: 10_000,
+    connectTimeout: 8_000,
   });
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.pool = dbPool;
-}
+globalForDb.pool = dbPool;
 
 export async function query<T = any>(sql: string, params?: any[]): Promise<T> {
-  const [results] = await dbPool.execute(sql, params);
+  const [results] = await dbPool.execute({ sql, timeout: 10_000 }, params);
   return results as T;
 }
 
-let posColumnsChecked = false;
 export async function ensurePosCredentialColumns(): Promise<void> {
-  if (posColumnsChecked) return;
-  posColumnsChecked = true;
+  if (globalForDb.posColumnsChecked) return;
+  globalForDb.posColumnsChecked = true;
   try {
-    await dbPool.query(
-      "ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_username VARCHAR(32) NULL AFTER employee_id, ADD COLUMN IF NOT EXISTS pos_password VARCHAR(64) NULL AFTER pos_username"
-    );
+    const [cols] = await dbPool.query<any[]>({
+      sql: "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME IN ('pos_username', 'pos_password')",
+      timeout: 5_000,
+    });
+    if (Array.isArray(cols) && cols.length >= 2) return;
+    await dbPool.query({
+      sql: "ALTER TABLE users ADD COLUMN IF NOT EXISTS pos_username VARCHAR(32) NULL AFTER employee_id, ADD COLUMN IF NOT EXISTS pos_password VARCHAR(64) NULL AFTER pos_username",
+      timeout: 8_000,
+    });
   } catch {
     // Non-fatal fallback
   }
