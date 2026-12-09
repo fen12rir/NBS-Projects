@@ -162,19 +162,54 @@ export default function ModuleDetailPage() {
             {localizedModule.shortDesc}
           </p>
 
-          <div className="pt-2 flex items-center space-x-4 text-xs font-medium text-gray-500">
-            <span>{localizedModule.lessons.length} Lessons</span>
-            <span>•</span>
-            <span>
-              Status:{" "}
-              {isAllComplete ? (
-                <strong className="text-emerald-600">{lang === "tl" ? "Kumpleto Na" : "All Completed"}</strong>
-              ) : (
-                <strong className="text-amber-600">
-                  {completedInMod}/{localizedModule.lessons.length} {lang === "tl" ? "Tapos" : "Done"}
-                </strong>
-              )}
-            </span>
+          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center space-x-4 text-xs font-medium text-gray-500">
+              <span>{localizedModule.lessons.length} Lessons</span>
+              <span>•</span>
+              <span>
+                Status:{" "}
+                {isAllComplete && hasPassedAssessment ? (
+                  <strong className="text-emerald-600">{lang === "tl" ? "Pasado at Kumpleto" : "Completed & Passed"}</strong>
+                ) : isAllComplete ? (
+                  <strong className="text-amber-600">{lang === "tl" ? "Handa na sa Assessment" : "Lessons Done • Take Assessment"}</strong>
+                ) : (
+                  <strong className="text-amber-600">
+                    {completedInMod}/{localizedModule.lessons.length} {lang === "tl" ? "Tapos" : "Done"}
+                  </strong>
+                )}
+              </span>
+            </div>
+
+            {(() => {
+              const firstIncompleteLesson = currentModule.lessons.find(
+                (l) => !progress.completedLessons.includes(l.id)
+              );
+              if (firstIncompleteLesson) {
+                return (
+                  <Link href={`/modules/${currentModule.id}/lessons/${firstIncompleteLesson.id}`}>
+                    <Button size="sm" className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-4 py-2">
+                      <span>
+                        {completedInMod === 0
+                          ? lang === "tl" ? "Simulan ang Aralin 1" : "Start Lesson 1"
+                          : lang === "tl" ? "Magpatuloy sa Susunod na Aralin" : "Continue Next Lesson"}
+                      </span>
+                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
+                    </Button>
+                  </Link>
+                );
+              }
+              if (!hasPassedAssessment) {
+                return (
+                  <Link href={`/simulator?module=${currentModule.id}`}>
+                    <Button size="sm" className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-4 py-2">
+                      <Award className="w-3.5 h-3.5 mr-1.5" />
+                      <span>{lang === "tl" ? "Kumuha ng Module Assessment" : "Take Module Assessment"}</span>
+                    </Button>
+                  </Link>
+                );
+              }
+              return null;
+            })()}
           </div>
         </div>
 
@@ -189,6 +224,12 @@ export default function ModuleDetailPage() {
               const lesson = getLocalizedLesson(rawLesson, lang);
               const isCompleted = progress.completedLessons.includes(lesson.id);
               const lessonScenario = getScenarioForLesson(lesson.id);
+              const isPracticePassed = Boolean(
+                lessonScenario &&
+                  progress.scenarioAttempts.some(
+                    (a) => a.scenarioId === lessonScenario.id && a.passed
+                  )
+              );
               const simulatorUrl = lessonScenario
                 ? `/simulator?scenario=${lessonScenario.id}&lesson=${lesson.id}&module=${currentModule.id}`
                 : `/simulator?module=${currentModule.id}&lesson=${lesson.id}`;
@@ -207,8 +248,21 @@ export default function ModuleDetailPage() {
                       )}
                     </div>
                     <div>
-                      <div className="text-xs font-mono text-gray-400">
-                        Lesson {idx + 1} • {lesson.deckSlideRef}
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-400">
+                        <span>Lesson {idx + 1} • {lesson.deckSlideRef}</span>
+                        {lessonScenario && (
+                          <span
+                            className={`px-1.5 py-0.5 text-[10px] font-sans font-bold rounded ${
+                              isPracticePassed
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                : "bg-amber-50 text-amber-700 border border-amber-200"
+                            }`}
+                          >
+                            {isPracticePassed
+                              ? lang === "tl" ? "Practice Pasado" : "Practice Passed"
+                              : lang === "tl" ? "Practice Pending" : "Practice Pending"}
+                          </span>
+                        )}
                       </div>
                       <h3 className="text-base font-bold text-gray-900">
                         {lesson.title}

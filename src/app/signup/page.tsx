@@ -242,7 +242,22 @@ export default function SignupPage() {
                 <h2 className="text-lg font-bold text-gray-900 uppercase tracking-tight">
                   Account Pending Approval
                 </h2>
-                <div className="mt-2 text-sm text-gray-600 space-y-2">
+                {/* 3-Step Approval Stepper */}
+                <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] font-bold">
+                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-lg p-2">
+                    <div className="font-mono text-[10px] uppercase">Step 1 • Done</div>
+                    <div className="mt-0.5">Account Created</div>
+                  </div>
+                  <div className="bg-amber-50 border-2 border-amber-400 text-amber-800 rounded-lg p-2">
+                    <div className="font-mono text-[10px] uppercase">Step 2 • Now</div>
+                    <div className="mt-0.5">Admin Approval</div>
+                  </div>
+                  <div className="bg-gray-50 border border-gray-200 text-gray-500 rounded-lg p-2">
+                    <div className="font-mono text-[10px] uppercase">Step 3 • Next</div>
+                    <div className="mt-0.5">Sign In &amp; Train</div>
+                  </div>
+                </div>
+                <div className="mt-3 text-sm text-gray-600 space-y-2">
                   <p>
                     Your {inviteInfo ? inviteInfo.roleLabel : "trainee"} account registration has been submitted successfully for{" "}
                     <strong className="text-gray-900">{formData.fullName}</strong>.

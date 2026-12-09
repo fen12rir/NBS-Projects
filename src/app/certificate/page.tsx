@@ -13,7 +13,7 @@ import {
   getLocalProgress,
   UserProgress,
 } from "@/lib/progress/progress-store";
-import { ArrowLeft, Download, Award, AlertCircle } from "lucide-react";
+import { ArrowLeft, Download, Award, AlertCircle, CheckCircle2, Circle, Monitor } from "lucide-react";
 
 export default function CertificatePage() {
   const { user, isLoading } = useAuth();
@@ -48,24 +48,115 @@ export default function CertificatePage() {
   );
   const isCertified = allLessonsCompleted && practicalExamPassed;
 
-  if (!isCertified ) {
+  if (!isCertified) {
+    const completedLessonsCount = progress.completedLessons.length;
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col">
         <DashboardHeader />
-        <main className="flex-1 mx-auto max-w-3xl w-full p-8 text-center flex flex-col items-center justify-center">
-          <div className="w-16 h-16 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4 border border-amber-200">
-            <AlertCircle className="w-8 h-8" />
-          </div>
-          <h1 className="text-2xl font-bold text-gray-900">
-            Certificate Unavailable
-          </h1>
-          <p className="mt-2 text-sm text-gray-600 max-w-md mx-auto">
-            Complete all {totalLessons} training lessons and pass the practical assessment to unlock your official National Book Store Cashier Training Certificate.
-          </p>
-          <div className="mt-6">
-            <Link href="/dashboard">
-              <Button variant="primary">Return to Dashboard</Button>
-            </Link>
+        <main className="flex-1 mx-auto max-w-2xl w-full p-6 sm:p-8 flex flex-col items-center justify-center">
+          <div className="w-full bg-white border border-gray-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <div className="text-center">
+              <div className="w-14 h-14 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-3 border border-amber-200">
+                <AlertCircle className="w-7 h-7" />
+              </div>
+              <h1 className="text-2xl font-black text-gray-900">
+                Certificate Not Unlocked Yet
+              </h1>
+              <p className="mt-1.5 text-sm text-gray-600 max-w-md mx-auto">
+                Finish the two requirements below to unlock and download your Official National Book Store Cashier Certificate.
+              </p>
+            </div>
+
+            {/* Certification Requirements Checklist */}
+            <div className="space-y-3">
+              <div
+                className={`p-4 border rounded-lg flex items-center justify-between gap-3 ${
+                  allLessonsCompleted
+                    ? "bg-emerald-50 border-emerald-200"
+                    : "bg-gray-50 border-gray-200"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {allLessonsCompleted ? (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  ) : (
+                    <Circle className="w-5 h-5 text-gray-400 shrink-0" />
+                  )}
+                  <div>
+                    <div className="text-sm font-bold text-gray-900">
+                      1. Complete Modules 1 to 9
+                    </div>
+                    <div className="text-xs text-gray-600">
+                      {completedLessonsCount} of {totalLessons} lessons completed
+                    </div>
+                  </div>
+                </div>
+                <span
+                  className={`text-xs font-bold px-2 py-0.5 rounded ${
+                    allLessonsCompleted
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  {allLessonsCompleted ? "Done" : "In Progress"}
+                </span>
+              </div>
+
+              <div
+                className={`p-4 border rounded-lg flex items-center justify-between gap-3 ${
+                  practicalExamPassed
+                    ? "bg-emerald-50 border-emerald-200"
+                    : "bg-gray-50 border-gray-200"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  {practicalExamPassed ? (
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                  ) : (
+                    <Circle className="w-5 h-5 text-gray-400 shrink-0" />
+                  )}
+                  <div>
+                    <div className="text-sm font-bold text-gray-900">
+                      2. Pass the Final Practical Exam
+                    </div>
+                    <div className="text-xs text-gray-600">
+                      Requires ≥ 70% overall score and ≥ 5 of 7 customer cases passed
+                    </div>
+                  </div>
+                </div>
+                <span
+                  className={`text-xs font-bold px-2 py-0.5 rounded ${
+                    practicalExamPassed
+                      ? "bg-emerald-100 text-emerald-700"
+                      : "bg-amber-100 text-amber-800"
+                  }`}
+                >
+                  {practicalExamPassed ? "Passed" : "Pending"}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+              {allLessonsCompleted && !practicalExamPassed ? (
+                <Link href="/simulator?exam=practical" className="w-full sm:w-auto">
+                  <Button variant="primary" className="w-full sm:w-auto font-bold flex items-center justify-center gap-1.5">
+                    <Monitor className="w-4 h-4" />
+                    <span>Take Practical Exam</span>
+                  </Button>
+                </Link>
+              ) : (
+                <Link href="/dashboard" className="w-full sm:w-auto">
+                  <Button variant="primary" className="w-full sm:w-auto font-bold">
+                    Continue Training on Dashboard
+                  </Button>
+                </Link>
+              )}
+              <Link href="/dashboard" className="w-full sm:w-auto">
+                <Button variant="outline" className="w-full sm:w-auto font-bold">
+                  Back to Dashboard
+                </Button>
+              </Link>
+            </div>
           </div>
         </main>
       </div>

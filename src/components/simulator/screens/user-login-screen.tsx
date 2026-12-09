@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 interface UserLoginScreenProps {
   loginUsername: string;
@@ -8,6 +8,8 @@ interface UserLoginScreenProps {
   onSubmit: (e: React.FormEvent) => void;
   onCancel: () => void;
   autoFocus?: boolean;
+  assignedUsername?: string | null;
+  assignedPassword?: string | null;
 }
 
 export function UserLoginScreen({
@@ -18,7 +20,10 @@ export function UserLoginScreen({
   onSubmit,
   onCancel,
   autoFocus = true,
+  assignedUsername,
+  assignedPassword,
 }: UserLoginScreenProps) {
+  const [showCredentials, setShowCredentials] = useState(false);
   return (
     <div className="flex-1 h-full min-h-0 bg-white flex flex-col select-none relative">
       <div className="h-6 bg-[#FFF275] border-b border-gray-300" />
@@ -102,6 +107,28 @@ export function UserLoginScreen({
           <div>Press [F5] for Scandos</div>
           <div>Press [F10] to Activate E-Gift Card</div>
         </div>
+
+        {(assignedUsername || assignedPassword) && (
+          <div className="mt-3 flex flex-col items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setShowCredentials((prev) => !prev)}
+              className="px-3 py-1 text-[11px] font-bold font-sans bg-white border border-gray-400 text-gray-800 hover:bg-gray-100 rounded shadow-xs cursor-pointer"
+            >
+              {showCredentials ? "Hide My POS Credentials" : "Need POS Login? View My Credentials"}
+            </button>
+            {showCredentials && (
+              <div className="bg-white border border-emerald-500 px-3 py-1.5 rounded text-xs font-mono text-gray-900 shadow-sm flex items-center gap-4">
+                <span>
+                  <strong className="text-gray-600">UserName:</strong> {assignedUsername || "—"}
+                </span>
+                <span>
+                  <strong className="text-gray-600">Password:</strong> {assignedPassword || "—"}
+                </span>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="h-6 bg-[#228B22]" />

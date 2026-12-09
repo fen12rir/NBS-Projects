@@ -4587,6 +4587,8 @@ function SimulatorContent() {
                 setLoginUsername("");
                 setLoginPassword("");
               }}
+              assignedUsername={user?.posUsername}
+              assignedPassword={user?.posPassword}
               autoFocus={
                 !isTouchDevice &&
                 !isExamCompleted &&

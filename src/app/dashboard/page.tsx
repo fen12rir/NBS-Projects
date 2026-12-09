@@ -17,6 +17,7 @@ import {
   UserProgress,
   isModuleUnlocked,
   getBlockingModuleFor,
+  hasPassedModuleAssessment,
 } from "@/lib/progress/progress-store";
 import { getLocalizedModule, useModuleLanguage } from "@/lib/i18n/module-language";
 import { ModuleLanguageToggle } from "@/components/ui/module-language-toggle";
@@ -120,7 +121,19 @@ export default function DashboardPage() {
     certificationDetail = "Complete all training modules to unlock your certificate";
   }
 
+  const isStaff =
+    user?.role === "super_admin" ||
+    user?.role === "branch_admin" ||
+    user?.role === "hr";
+
+  const pendingAssessmentModule = TRAINING_MODULES.find((m) => {
+    const unlocked = isModuleUnlocked(m.id, progress, isStaff);
+    const lessonsDone = m.lessons.every((l) => progress.completedLessons.includes(l.id));
+    return unlocked && lessonsDone && !hasPassedModuleAssessment(m.id, progress);
+  });
+
   const nextIncompleteModule = TRAINING_MODULES.find((m) =>
+    isModuleUnlocked(m.id, progress, isStaff) &&
     m.lessons.some((l) => !progress.completedLessons.includes(l.id))
   );
   const nextIncompleteLesson = nextIncompleteModule?.lessons.find(
@@ -204,13 +217,28 @@ export default function DashboardPage() {
           <div className="w-full lg:w-96 bg-slate-50 border border-slate-200/90 rounded-xl p-3.5 sm:p-4 space-y-2.5 sm:space-y-3 shrink-0">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                {nextIncompleteModule ? "Continue Training" : isCertified ? "Training Complete" : "Next Step"}
+                {pendingAssessmentModule
+                  ? "Assessment Required"
+                  : nextIncompleteModule
+                  ? "Continue Training"
+                  : isCertified
+                  ? "Training Complete"
+                  : "Next Step"}
               </span>
               <span className={`text-xs font-semibold ${progressPercent === 100 ? "text-emerald-600" : "text-[#E4002B]"}`}>
                 {progressPercent}% Done
               </span>
             </div>
-            {nextIncompleteModule ? (
+            {pendingAssessmentModule ? (
+              <div>
+                <div className="text-sm font-bold text-slate-900 line-clamp-1">
+                  Module {pendingAssessmentModule.number} Practical Assessment
+                </div>
+                <div className="text-xs text-amber-700 font-medium line-clamp-1 mt-0.5">
+                  Lessons done - pass this test to unlock the next module.
+                </div>
+              </div>
+            ) : nextIncompleteModule ? (
               <div>
                 <div className="text-sm font-bold text-slate-900 line-clamp-1">
                   Module {nextIncompleteModule.number}: {nextIncompleteModule.title}
@@ -230,8 +258,22 @@ export default function DashboardPage() {
               </div>
             )}
             <div className="grid grid-cols-2 sm:flex items-center gap-2 pt-1">
-              {nextIncompleteModule ? (
-                <Link href={`/modules/${nextIncompleteModule.id}`} className="sm:flex-1">
+              {pendingAssessmentModule ? (
+                <Link href={`/simulator?module=${pendingAssessmentModule.id}`} className="sm:flex-1">
+                  <Button size="sm" className="w-full font-semibold flex items-center justify-center space-x-1.5 text-xs">
+                    <Award className="w-4 h-4 shrink-0" />
+                    <span>Take Module {pendingAssessmentModule.number} Test</span>
+                  </Button>
+                </Link>
+              ) : nextIncompleteModule ? (
+                <Link
+                  href={
+                    nextIncompleteLesson
+                      ? `/modules/${nextIncompleteModule.id}/lessons/${nextIncompleteLesson.id}`
+                      : `/modules/${nextIncompleteModule.id}`
+                  }
+                  className="sm:flex-1"
+                >
                   <Button size="sm" className="w-full font-semibold flex items-center justify-center space-x-1.5 text-xs">
                     <PlayCircle className="w-4 h-4 shrink-0" />
                     <span>Continue Lesson</span>
@@ -395,11 +437,8 @@ export default function DashboardPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
             {TRAINING_MODULES.map((rawMod) => {
-              const isStaff =
-                user?.role === "super_admin" ||
-                user?.role === "branch_admin" ||
-                user?.role === "hr";
               const isModUnlocked = isModuleUnlocked(rawMod.id, progress, isStaff);
+              const hasPassedModAssessment = hasPassedModuleAssessment(rawMod.id, progress);
               const blockingMod = !isModUnlocked ? getBlockingModuleFor(rawMod.id, progress) : null;
               const mod = getLocalizedModule(rawMod, lang);
               const modLessonIds = mod.lessons.map((l) => l.id);
@@ -407,6 +446,7 @@ export default function DashboardPage() {
                 progress.completedLessons.includes(id)
               ).length;
               const isModComplete = completedInMod === modLessonIds.length;
+              const needsModAssessment = isModUnlocked && isModComplete && !hasPassedModAssessment;
               const isModInProgress = completedInMod > 0 && !isModComplete;
               const modPct = Math.round((completedInMod / Math.max(1, mod.lessons.length)) * 100);
               const estMinutes = mod.lessons.length * 6;
@@ -426,6 +466,8 @@ export default function DashboardPage() {
                         variant={
                           !isModUnlocked
                             ? "secondary"
+                            : needsModAssessment
+                            ? "default"
                             : isModComplete
                             ? "success"
                             : isModInProgress
@@ -433,7 +475,16 @@ export default function DashboardPage() {
                             : "secondary"
                         }
                       >
-                        Module {mod.number} • {!isModUnlocked ? "Locked" : isModComplete ? "Done" : isModInProgress ? "In Progress" : "Not Started"}
+                        Module {mod.number} •{" "}
+                        {!isModUnlocked
+                          ? "Locked"
+                          : needsModAssessment
+                          ? "Take Assessment"
+                          : isModComplete
+                          ? "Passed"
+                          : isModInProgress
+                          ? "In Progress"
+                          : "Not Started"}
                       </Badge>
                       <span className="text-[11px] text-slate-400 font-medium flex items-center space-x-1">
                         <Clock className="w-3 h-3" />
@@ -468,22 +519,36 @@ export default function DashboardPage() {
                     </div>
 
                     {isModUnlocked ? (
-                      <Link href={`/modules/${mod.id}`} className="block">
-                        <Button
-                          variant={isModComplete ? "outline" : "primary"}
-                          size="sm"
-                          className="w-full font-semibold text-xs flex items-center justify-center space-x-1"
-                        >
-                          <span>
-                            {isModComplete
-                              ? "Review Module"
-                              : isModInProgress
-                              ? "Continue Module"
-                              : "Start Module"}
-                          </span>
-                          <ChevronRight className="w-3.5 h-3.5" />
-                        </Button>
-                      </Link>
+                      needsModAssessment ? (
+                        <Link href={`/simulator?module=${mod.id}`} className="block">
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            className="w-full font-semibold text-xs flex items-center justify-center space-x-1"
+                          >
+                            <Award className="w-3.5 h-3.5" />
+                            <span>Take Module Assessment</span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Button>
+                        </Link>
+                      ) : (
+                        <Link href={`/modules/${mod.id}`} className="block">
+                          <Button
+                            variant={isModComplete ? "outline" : "primary"}
+                            size="sm"
+                            className="w-full font-semibold text-xs flex items-center justify-center space-x-1"
+                          >
+                            <span>
+                              {isModComplete
+                                ? "Review Module"
+                                : isModInProgress
+                                ? "Continue Module"
+                                : "Start Module"}
+                            </span>
+                            <ChevronRight className="w-3.5 h-3.5" />
+                          </Button>
+                        </Link>
+                      )
                     ) : (
                       <Button
                         variant="outline"

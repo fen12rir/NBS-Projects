@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import { PracticalExamCase, ExamCustomerEvent } from "@/data/practical-exam";
 import { ScrollableTray } from "./scrollable-tray";
 import {
@@ -12,6 +12,8 @@ import {
   Info,
   Coins,
   MessageSquare,
+  ChevronDown,
+  X,
 } from "lucide-react";
 
 interface ActionLogEntry {
@@ -93,6 +95,11 @@ export function CustomerPanel({
   const activeQuote = activeEvent?.say || currentCase.customerQuote;
   const stageNumber = unlockedEvents.length;
   const totalStages = currentCase.events.length;
+  const [isDetailsOpen, setIsDetailsOpen] = useState(false);
+
+  useEffect(() => {
+    setIsDetailsOpen(false);
+  }, [currentCase.id]);
 
   const isRedeemingCoins =
     (currentCase.id === "case-sulit-coins" ||
@@ -260,8 +267,24 @@ export function CustomerPanel({
           </span>
         </ScrollableTray>
 
-        {/* Timer */}
-        <div className="flex items-center space-x-2 shrink-0">
+        {/* Timer & Mobile Details Toggle */}
+        <div className="flex items-center space-x-1.5 shrink-0">
+          {isTouchDevice && (
+            <button
+              type="button"
+              onClick={() => setIsDetailsOpen((prev) => !prev)}
+              className={`flex items-center gap-1 px-2 py-0.5 rounded font-sans text-[10px] font-extrabold border cursor-pointer ${
+                isDetailsOpen
+                  ? "bg-yellow-400 text-gray-950 border-yellow-500"
+                  : stageNumber > 1
+                  ? "bg-amber-500 text-gray-950 border-amber-300"
+                  : "bg-gray-800 text-yellow-300 border-gray-600"
+              }`}
+            >
+              <span>{isDetailsOpen ? "Hide" : "Details"}</span>
+              <ChevronDown className={`w-3 h-3 transition-transform ${isDetailsOpen ? "rotate-180" : ""}`} />
+            </button>
+          )}
           <div
             className={`flex items-center space-x-1 px-2 py-0.5 rounded font-mono text-[11px] sm:text-xs font-bold ${
               isTimeCritical
@@ -274,6 +297,78 @@ export function CustomerPanel({
           </div>
         </div>
       </div>
+
+      {/* Mobile Tap-to-Expand Customer Order Card Overlay */}
+      {isTouchDevice && isDetailsOpen && (
+        <div className="fixed inset-0 z-[120] bg-black/65 flex items-start justify-center p-3 pt-10" onClick={() => setIsDetailsOpen(false)}>
+          <div
+            className="w-full max-w-lg bg-[#1F2937] border-2 border-yellow-400 rounded-xl shadow-2xl overflow-hidden text-white"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="bg-[#111827] px-3.5 py-2.5 border-b border-gray-700 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-6 h-6 rounded-full bg-yellow-400 text-gray-900 flex items-center justify-center shrink-0">
+                  <User className="w-3.5 h-3.5" />
+                </div>
+                <span className="font-extrabold text-sm text-yellow-300 truncate">
+                  {currentCase.customerName}
+                </span>
+                <span className="text-[10px] bg-gray-700 text-gray-200 px-1.5 py-0.5 rounded font-mono shrink-0">
+                  #{caseIndex + 1}/{totalCases}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsDetailsOpen(false)}
+                className="p-1 rounded bg-gray-800 hover:bg-gray-700 text-gray-200"
+                aria-label="Close customer details"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-3.5 space-y-3 max-h-[65dvh] overflow-y-auto">
+              <div className="bg-gray-900 border border-gray-700 rounded-lg p-2.5 text-xs sm:text-sm text-gray-100 italic leading-relaxed">
+                &ldquo;{activeQuote}&rdquo;
+              </div>
+
+              {handedItems.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                    Items Handed Over
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">{handedItems}</div>
+                </div>
+              )}
+
+              {tenderItems.length > 0 && (
+                <div className="space-y-1.5">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-blue-300">
+                    Customer Details &amp; Payment
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">{tenderItems}</div>
+                </div>
+              )}
+
+              {handedItems.length === 0 && tenderItems.length === 0 && activeEvent?.note && (
+                <div className="bg-emerald-950/90 border border-emerald-600 rounded-lg p-2.5 text-xs text-emerald-100">
+                  <strong className="text-white">Task:</strong> {activeEvent.note}
+                </div>
+              )}
+            </div>
+
+            <div className="bg-[#111827] px-3.5 py-2 border-t border-gray-700 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setIsDetailsOpen(false)}
+                className="px-4 py-1.5 bg-yellow-400 hover:bg-yellow-300 text-gray-950 font-extrabold text-xs rounded cursor-pointer"
+              >
+                Got it / Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Row 2: Progressive Items & Tender Tray */}
       <div
