@@ -162,54 +162,21 @@ export default function ModuleDetailPage() {
             {localizedModule.shortDesc}
           </p>
 
-          <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center space-x-4 text-xs font-medium text-gray-500">
-              <span>{localizedModule.lessons.length} Lessons</span>
-              <span>•</span>
-              <span>
-                Status:{" "}
-                {isAllComplete && hasPassedAssessment ? (
-                  <strong className="text-emerald-600">{lang === "tl" ? "Pasado at Kumpleto" : "Completed & Passed"}</strong>
-                ) : isAllComplete ? (
-                  <strong className="text-amber-600">{lang === "tl" ? "Handa na sa Assessment" : "Lessons Done • Take Assessment"}</strong>
-                ) : (
-                  <strong className="text-amber-600">
-                    {completedInMod}/{localizedModule.lessons.length} {lang === "tl" ? "Tapos" : "Done"}
-                  </strong>
-                )}
-              </span>
-            </div>
-
-            {(() => {
-              const firstIncompleteLesson = currentModule.lessons.find(
-                (l) => !progress.completedLessons.includes(l.id)
-              );
-              if (firstIncompleteLesson) {
-                return (
-                  <Link href={`/modules/${currentModule.id}/lessons/${firstIncompleteLesson.id}`}>
-                    <Button size="sm" className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-4 py-2">
-                      <span>
-                        {completedInMod === 0
-                          ? lang === "tl" ? "Simulan ang Aralin 1" : "Start Lesson 1"
-                          : lang === "tl" ? "Magpatuloy sa Susunod na Aralin" : "Continue Next Lesson"}
-                      </span>
-                      <ChevronRight className="w-3.5 h-3.5 ml-1" />
-                    </Button>
-                  </Link>
-                );
-              }
-              if (!hasPassedAssessment) {
-                return (
-                  <Link href={`/simulator?module=${currentModule.id}`}>
-                    <Button size="sm" className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-4 py-2">
-                      <Award className="w-3.5 h-3.5 mr-1.5" />
-                      <span>{lang === "tl" ? "Kumuha ng Module Assessment" : "Take Module Assessment"}</span>
-                    </Button>
-                  </Link>
-                );
-              }
-              return null;
-            })()}
+          <div className="pt-2 flex items-center space-x-4 text-xs font-medium text-gray-500">
+            <span>{localizedModule.lessons.length} {localizedModule.lessons.length === 1 ? "Lesson" : "Lessons"}</span>
+            <span>•</span>
+            <span>
+              Status:{" "}
+              {isAllComplete && hasPassedAssessment ? (
+                <strong className="text-emerald-600">{lang === "tl" ? "Pasado at Kumpleto" : "Completed & Passed"}</strong>
+              ) : isAllComplete ? (
+                <strong className="text-amber-600">{lang === "tl" ? "Handa na sa Assessment" : "Lessons Done • Take Assessment"}</strong>
+              ) : (
+                <strong className="text-amber-600">
+                  {completedInMod}/{localizedModule.lessons.length} {lang === "tl" ? "Tapos" : "Done"}
+                </strong>
+              )}
+            </span>
           </div>
         </div>
 
@@ -220,139 +187,185 @@ export default function ModuleDetailPage() {
           </h2>
 
           <div className="space-y-3">
-            {localizedModule.lessons.map((rawLesson, idx) => {
-              const lesson = getLocalizedLesson(rawLesson, lang);
-              const isCompleted = progress.completedLessons.includes(lesson.id);
-              const lessonScenario = getScenarioForLesson(lesson.id);
-              const isPracticePassed = Boolean(
-                lessonScenario &&
-                  progress.scenarioAttempts.some(
-                    (a) => a.scenarioId === lessonScenario.id && a.passed
-                  )
-              );
-              const simulatorUrl = lessonScenario
-                ? `/simulator?scenario=${lessonScenario.id}&lesson=${lesson.id}&module=${currentModule.id}`
-                : `/simulator?module=${currentModule.id}&lesson=${lesson.id}`;
+            {(() => {
+              const firstIncompleteId = currentModule.lessons.find(
+                (l) => !progress.completedLessons.includes(l.id)
+              )?.id;
+              return localizedModule.lessons.map((rawLesson, idx) => {
+                const lesson = getLocalizedLesson(rawLesson, lang);
+                const isCompleted = progress.completedLessons.includes(lesson.id);
+                const isNextUp = lesson.id === firstIncompleteId;
+                const lessonScenario = getScenarioForLesson(lesson.id);
+                const isPracticePassed = Boolean(
+                  lessonScenario &&
+                    progress.scenarioAttempts.some(
+                      (a) => a.scenarioId === lessonScenario.id && a.passed
+                    )
+                );
 
-              return (
-                <Card
-                  key={lesson.id}
-                  className="p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 hover:border-[#E4002B] transition-colors"
-                >
-                  <div className="flex items-start space-x-4">
-                    <div className="mt-1">
-                      {isCompleted ? (
-                        <CheckCircle2 className="w-5 h-5 text-emerald-600" />
-                      ) : (
-                        <Circle className="w-5 h-5 text-gray-300" />
-                      )}
-                    </div>
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-400">
-                        <span>Lesson {idx + 1} • {lesson.deckSlideRef}</span>
-                        {lessonScenario && (
-                          <span
-                            className={`px-1.5 py-0.5 text-[10px] font-sans font-bold rounded ${
-                              isPracticePassed
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                                : "bg-amber-50 text-amber-700 border border-amber-200"
-                            }`}
-                          >
-                            {isPracticePassed
-                              ? lang === "tl" ? "Practice Pasado" : "Practice Passed"
-                              : lang === "tl" ? "Practice Pending" : "Practice Pending"}
-                          </span>
+                return (
+                  <Card
+                    key={lesson.id}
+                    className={`p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 transition-colors ${
+                      isNextUp
+                        ? "border-2 border-[#E4002B]/70 bg-white shadow-sm"
+                        : "hover:border-gray-300"
+                    }`}
+                  >
+                    <div className="flex items-start space-x-4">
+                      <div className="mt-1">
+                        {isCompleted ? (
+                          <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                        ) : (
+                          <Circle className={`w-5 h-5 ${isNextUp ? "text-[#E4002B]" : "text-gray-300"}`} />
                         )}
                       </div>
-                      <h3 className="text-base font-bold text-gray-900">
-                        {lesson.title}
-                      </h3>
-                      <p className="text-xs text-gray-600 mt-1 max-w-xl">
-                        {lesson.objective}
-                      </p>
-                      {(lesson.visualAsset || (lesson.visualAssets && lesson.visualAssets.length > 0)) && (
-                        <div className="mt-2.5 flex items-center space-x-2 text-xs text-[#E4002B] font-semibold">
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>
-                            Includes Official Visual Reference: {lesson.deckSlideRef}
-                            {lesson.visualAssets?.some((a) => a.src.endsWith(".mp4")) ? " • Video Walkthrough" : ""}
-                          </span>
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-gray-400">
+                          <span>Lesson {idx + 1} • {lesson.deckSlideRef}</span>
+                          {lessonScenario && (
+                            <span
+                              className={`px-1.5 py-0.5 text-[10px] font-sans font-bold rounded ${
+                                isPracticePassed
+                                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                                  : "bg-amber-50 text-amber-700 border border-amber-200"
+                              }`}
+                            >
+                              {isPracticePassed
+                                ? lang === "tl" ? "Practice Pasado" : "Practice Passed"
+                                : lang === "tl" ? "Practice Pending" : "Practice Pending"}
+                            </span>
+                          )}
                         </div>
-                      )}
+                        <h3 className="text-base font-bold text-gray-900">
+                          {lesson.title}
+                        </h3>
+                        <p className="text-xs text-gray-600 mt-1 max-w-xl">
+                          {lesson.objective}
+                        </p>
+                        {(lesson.visualAsset || (lesson.visualAssets && lesson.visualAssets.length > 0)) && (
+                          <div className="mt-2.5 flex items-center space-x-2 text-xs text-[#E4002B] font-semibold">
+                            <FileText className="w-3.5 h-3.5" />
+                            <span>
+                              Includes Official Visual Reference: {lesson.deckSlideRef}
+                              {lesson.visualAssets?.some((a) => a.src.endsWith(".mp4")) ? " • Video Walkthrough" : ""}
+                            </span>
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
-                    <Link href={`/modules/${currentModule.id}/lessons/${lesson.id}`}>
-                      <Button
-                        variant={isCompleted ? "outline" : "primary"}
-                        size="sm"
-                        className="w-full sm:w-auto font-bold text-xs flex items-center justify-center space-x-1"
-                      >
-                        <span>{isCompleted ? "Review Lesson" : "Start Lesson"}</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </Link>
-                    <Link href={simulatorUrl}>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="w-full sm:w-auto font-bold text-xs flex items-center justify-center space-x-1 border-gray-300 text-gray-600 hover:border-[#E4002B] hover:text-[#E4002B]"
-                      >
-                        <Monitor className="w-3.5 h-3.5" />
-                        <span>Practice</span>
-                      </Button>
-                    </Link>
-                  </div>
-                </Card>
-              );
-            })}
+                    <div className="flex items-center w-full sm:w-auto shrink-0">
+                      <Link href={`/modules/${currentModule.id}/lessons/${lesson.id}`} className="w-full sm:w-auto">
+                        <Button
+                          variant={isNextUp ? "primary" : "outline"}
+                          size="sm"
+                          className="w-full sm:w-auto font-bold text-xs flex items-center justify-center space-x-1 px-4"
+                        >
+                          <span>
+                            {isCompleted
+                              ? lang === "tl" ? "Balikan ang Aralin" : "Review Lesson"
+                              : isNextUp
+                              ? lang === "tl" ? "Simulan ang Aralin" : "Start Lesson"
+                              : lang === "tl" ? "Buksan ang Aralin" : "Open Lesson"}
+                          </span>
+                          <ChevronRight className="w-3.5 h-3.5" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </Card>
+                );
+              });
+            })()}
           </div>
         </div>
 
-        {/* Start Practical Assessment Action */}
-        <div className="border-2 border-[#0B192C]/15 bg-gradient-to-r from-[#0B192C] to-[#162944] text-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-start sm:items-center space-x-3.5">
-            <div className="w-11 h-11 rounded bg-[#E4002B] flex items-center justify-center flex-shrink-0 shadow-sm">
-              <Award className="w-6 h-6 text-white" />
-            </div>
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40">
-                  End-of-Module Test
-                </span>
-                {hasPassedAssessment ? (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                    Passed
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-red-500/25 text-red-200 border border-red-400/50">
-                    Required to Unlock Next Module
-                  </span>
-                )}
-                <h3 className="text-sm font-black text-white uppercase tracking-wide">
-                  Ready for the Module Practical Assessment?
-                </h3>
+        {/* End-of-Module Practical Assessment */}
+        {isAllComplete || isStaff ? (
+          <div className="border-2 border-[#0B192C] bg-[#0B192C] text-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm">
+            <div className="flex items-start sm:items-center space-x-3.5">
+              <div className={`w-11 h-11 rounded flex items-center justify-center flex-shrink-0 shadow-sm ${hasPassedAssessment ? "bg-emerald-600" : "bg-[#E4002B]"}`}>
+                <Award className="w-6 h-6 text-white" />
               </div>
-              <p className="text-xs text-gray-200 leading-relaxed max-w-2xl">
-                Put everything you learned across all lessons in this module to the test. You will handle a combined real-world cashier scenario with new items and sequence variations to verify your mastery.
-              </p>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-yellow-400/20 text-yellow-300 border border-yellow-400/40">
+                    End-of-Module Test
+                  </span>
+                  {hasPassedAssessment ? (
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                      Passed
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-red-500/25 text-red-200 border border-red-400/50">
+                      Required to Unlock Next Module
+                    </span>
+                  )}
+                  <h3 className="text-sm font-black text-white uppercase tracking-wide">
+                    {hasPassedAssessment
+                      ? "Module Practical Assessment Passed!"
+                      : "Ready for the Module Practical Assessment?"}
+                  </h3>
+                </div>
+                <p className="text-xs text-gray-200 leading-relaxed max-w-2xl">
+                  Put everything you learned across all lessons in this module to the test. You will handle a combined real-world cashier scenario to verify your mastery.
+                </p>
+              </div>
+            </div>
+            <div className="w-full sm:w-auto flex-shrink-0 flex flex-col items-center gap-1.5">
+              <Link href={`/simulator?module=${currentModule.id}`} className="w-full sm:w-auto">
+                <Button
+                  size="sm"
+                  variant={hasPassedAssessment ? "outline" : "primary"}
+                  className={
+                    hasPassedAssessment
+                      ? "w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border-white/30 font-bold text-xs whitespace-nowrap px-4 py-2.5"
+                      : "w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs whitespace-nowrap px-4 py-2.5 shadow-sm"
+                  }
+                >
+                  {hasPassedAssessment ? "Retake Assessment" : "Take Module Assessment"}
+                </Button>
+              </Link>
+              {moduleAssessment?.timeLimitSeconds && (
+                <span className="inline-flex items-center justify-center space-x-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-red-500/20 text-red-200 border border-red-400/40">
+                  <Clock className="w-3 h-3" />
+                  <span>Time Limit: {Math.floor(moduleAssessment.timeLimitSeconds / 60)} Mins</span>
+                </span>
+              )}
             </div>
           </div>
-          <div className="w-full sm:w-auto flex-shrink-0 flex flex-col items-center gap-1.5">
-            <Link href={`/simulator?module=${currentModule.id}`} className="w-full sm:w-auto">
-              <Button size="sm" className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs whitespace-nowrap px-4 py-2.5 shadow-sm">
-                Take Module Assessment
-              </Button>
-            </Link>
-            {moduleAssessment?.timeLimitSeconds && (
-              <span className="inline-flex items-center justify-center space-x-1 text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-red-500/20 text-red-200 border border-red-400/40">
-                <Clock className="w-3 h-3" />
-                <span>Time Limit: {Math.floor(moduleAssessment.timeLimitSeconds / 60)} Mins</span>
-              </span>
-            )}
+        ) : (
+          <div className="border border-gray-300 bg-gray-100 text-gray-700 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center space-x-3.5">
+              <div className="w-10 h-10 rounded bg-gray-200 text-gray-500 flex items-center justify-center flex-shrink-0">
+                <Lock className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 bg-gray-200 text-gray-600 border border-gray-300">
+                    Step 2 • End-of-Module Test
+                  </span>
+                  <h3 className="text-sm font-black text-gray-800 uppercase tracking-wide">
+                    Module Practical Assessment (Locked)
+                  </h3>
+                </div>
+                <p className="text-xs text-gray-600 leading-relaxed max-w-2xl">
+                  {lang === "tl"
+                    ? "Tapusin muna ang lahat ng aralin sa itaas upang mabuksan ang Module Practical Assessment."
+                    : "Complete all lessons above first to unlock the Module Practical Assessment."}
+                </p>
+              </div>
+            </div>
+            <Button
+              size="sm"
+              disabled
+              className="w-full sm:w-auto bg-gray-300 text-gray-600 font-bold text-xs whitespace-nowrap px-4 py-2.5 cursor-not-allowed"
+            >
+              <Lock className="w-3.5 h-3.5 mr-1.5" />
+              <span>{lang === "tl" ? "Tapusin Muna ang Aralin" : "Complete Lessons First"}</span>
+            </Button>
           </div>
-        </div>
+        )}
 
         {/* Module Navigation Footer */}
         <div className="bg-white border border-gray-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">

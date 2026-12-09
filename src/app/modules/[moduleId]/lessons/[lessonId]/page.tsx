@@ -130,16 +130,80 @@ function LessonDetailContent() {
     }
   };
 
+  const currentModuleIndex = TRAINING_MODULES.findIndex((m) => m.id === moduleId);
+  const currentModule = currentModuleIndex !== -1 ? TRAINING_MODULES[currentModuleIndex] : undefined;
+
+  const currentLessonIndex = currentModule
+    ? currentModule.lessons.findIndex((l) => l.id === lessonId)
+    : -1;
+  const currentLesson = currentLessonIndex !== -1 && currentModule
+    ? currentModule.lessons[currentLessonIndex]
+    : undefined;
+
+  const localizedModule = currentModule ? getLocalizedModule(currentModule, lang) : undefined;
+  const localizedLesson = currentLesson ? getLocalizedLesson(currentLesson, lang) : undefined;
+  const slides =
+    localizedLesson?.visualAssets && localizedLesson.visualAssets.length > 0
+      ? localizedLesson.visualAssets
+      : currentLesson?.visualAsset
+      ? [currentLesson.visualAsset]
+      : [];
+  const safeSlideIndex = Math.min(activeSlideIndex, Math.max(0, slides.length - 1));
+  const activeSlide = slides[safeSlideIndex] || null;
+
+  const imageSlideIndices = slides
+    .map((s, idx) => (s.src.endsWith(".mp4") ? -1 : idx))
+    .filter((idx) => idx !== -1);
+  const currentLightboxPos = zoomedImage
+    ? imageSlideIndices.findIndex((idx) => slides[idx]?.src === zoomedImage.src)
+    : -1;
+  const canLightboxPrev = currentLightboxPos > 0;
+  const canLightboxNext =
+    currentLightboxPos !== -1 && currentLightboxPos < imageSlideIndices.length - 1;
+
+  const navigateLightbox = (delta: -1 | 1) => {
+    if (currentLightboxPos === -1) return;
+    const nextPos = currentLightboxPos + delta;
+    if (nextPos < 0 || nextPos >= imageSlideIndices.length) return;
+    const targetIdx = imageSlideIndices[nextPos];
+    const targetSlide = slides[targetIdx];
+    if (!targetSlide) return;
+    setActiveSlideIndex(targetIdx);
+    openLightbox(targetSlide);
+  };
+
   useEffect(() => {
-    if (!zoomedImage) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        closeLightbox();
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if (zoomedImage) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          closeLightbox();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          navigateLightbox(-1);
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          navigateLightbox(1);
+        }
+        return;
+      }
+
+      if (slides.length > 1) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setActiveSlideIndex((i) => Math.max(0, i - 1));
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setActiveSlideIndex((i) => Math.min(slides.length - 1, i + 1));
+        }
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [zoomedImage]);
+  });
 
   useEffect(() => {
     setProgress(getLocalProgress());
@@ -154,16 +218,6 @@ function LessonDetailContent() {
   useEffect(() => {
     stop();
   }, [lang, lessonId, stop]);
-
-  const currentModuleIndex = TRAINING_MODULES.findIndex((m) => m.id === moduleId);
-  const currentModule = currentModuleIndex !== -1 ? TRAINING_MODULES[currentModuleIndex] : undefined;
-
-  const currentLessonIndex = currentModule
-    ? currentModule.lessons.findIndex((l) => l.id === lessonId)
-    : -1;
-  const currentLesson = currentLessonIndex !== -1 && currentModule
-    ? currentModule.lessons[currentLessonIndex]
-    : undefined;
 
   const isLastLessonInModule = currentModule
     ? currentLessonIndex === currentModule.lessons.length - 1
@@ -209,7 +263,7 @@ function LessonDetailContent() {
     }
   }, [hasCompletedPractice, isUnlocked, currentLesson, currentModule, progress.completedLessons]);
 
-  if (!currentModule || !currentLesson) {
+  if (!currentModule || !currentLesson || !localizedModule || !localizedLesson) {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col">
         <DashboardHeader />
@@ -276,17 +330,6 @@ function LessonDetailContent() {
     setProgress(updated);
     setJustCompleted(true);
   };
-
-  const localizedModule = getLocalizedModule(currentModule, lang);
-  const localizedLesson = getLocalizedLesson(currentLesson, lang);
-  const slides =
-    localizedLesson.visualAssets && localizedLesson.visualAssets.length > 0
-      ? localizedLesson.visualAssets
-      : currentLesson.visualAsset
-      ? [currentLesson.visualAsset]
-      : [];
-  const safeSlideIndex = Math.min(activeSlideIndex, Math.max(0, slides.length - 1));
-  const activeSlide = slides[safeSlideIndex] || null;
 
   const handleReadLesson = () => {
     if (!speechSupported) return;
@@ -826,6 +869,11 @@ function LessonDetailContent() {
           >
             <div className="flex items-center space-x-1.5 sm:space-x-2 text-xs font-mono font-bold text-gray-300 min-w-0 flex-1">
               <FileImage className="w-4 h-4 text-[#E4002B] shrink-0" />
+              {imageSlideIndices.length > 1 && currentLightboxPos !== -1 && (
+                <span className="bg-gray-800 border border-gray-700 text-yellow-300 px-1.5 py-0.5 rounded text-[11px] shrink-0">
+                  {currentLightboxPos + 1} / {imageSlideIndices.length}
+                </span>
+              )}
               <span className="truncate">{zoomedImage.alt || "Visual Reference"}</span>
             </div>
 
@@ -989,6 +1037,37 @@ function LessonDetailContent() {
               }
             }}
           >
+            {imageSlideIndices.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigateLightbox(-1);
+                  }}
+                  disabled={!canLightboxPrev}
+                  aria-label="Previous slide"
+                  title="Previous slide (Left Arrow)"
+                  className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gray-900/90 hover:bg-[#E4002B] text-white border border-gray-600 flex items-center justify-center shadow-lg transition-colors cursor-pointer disabled:opacity-30 disabled:hover:bg-gray-900/90 disabled:cursor-not-allowed"
+                >
+                  <ChevronLeft className="w-6 h-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    navigateLightbox(1);
+                  }}
+                  disabled={!canLightboxNext}
+                  aria-label="Next slide"
+                  title="Next slide (Right Arrow)"
+                  className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gray-900/90 hover:bg-[#E4002B] text-white border border-gray-600 flex items-center justify-center shadow-lg transition-colors cursor-pointer disabled:opacity-30 disabled:hover:bg-gray-900/90 disabled:cursor-not-allowed"
+                >
+                  <ChevronRight className="w-6 h-6" />
+                </button>
+              </>
+            )}
+
             <img
               src={zoomedImage.src}
               alt={zoomedImage.alt}
