@@ -113,6 +113,10 @@ export default function TraineeDetailPage() {
 
   // Deactivate reason
   const [showDeactivateModal, setShowDeactivateModal] = useState(false);
+
+  // Attempt Detail Expansion
+  const [expandedAttemptId, setExpandedAttemptId] = useState<string | null>(null);
+  const [selectedExamAttemptId, setSelectedExamAttemptId] = useState<string | null>(null);
   const [deactivateReason, setDeactivateReason] = useState("");
 
   const fetchDossier = useCallback(async (silent = false) => {
@@ -619,6 +623,199 @@ export default function TraineeDetailPage() {
           </div>
         </div>
 
+        {/* Practical Exam Case-by-Case Diagnostic Breakdown */}
+        {(() => {
+          const examAttempts = attempts.filter(
+            (a) =>
+              (a.scenarioId === "exam-practical" ||
+                a.scenarioId === "scen-practical-assessment") &&
+              Array.isArray(a.caseResults) &&
+              a.caseResults.length > 0
+          );
+          if (examAttempts.length === 0) return null;
+
+          const activeExam =
+            examAttempts.find((a) => a.id === selectedExamAttemptId) ||
+            examAttempts[0];
+          const cases = Array.isArray(activeExam.caseResults)
+            ? activeExam.caseResults
+            : [];
+          const failedCases = cases.filter((c: any) => !c.passed);
+          const passedCases = cases.filter((c: any) => c.passed);
+
+          return (
+            <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs space-y-4">
+              <div className="pb-3 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                    <AlertTriangle
+                      className={`w-4 h-4 ${
+                        failedCases.length > 0 ? "text-[#E4002B]" : "text-emerald-600"
+                      }`}
+                    />
+                    <span>Practical Exam Failure &amp; Case Breakdown</span>
+                  </h2>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Inspect exact customer cases and missed POS steps for targeted coaching.
+                  </p>
+                </div>
+
+                {examAttempts.length > 1 && (
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {examAttempts.slice(0, 5).map((ex, idx) => {
+                      const isSelected = ex.id === activeExam.id;
+                      return (
+                        <button
+                          key={ex.id}
+                          type="button"
+                          onClick={() => setSelectedExamAttemptId(ex.id)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                            isSelected
+                              ? "bg-slate-900 text-white border-slate-900"
+                              : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                          }`}
+                        >
+                          {idx === 0 ? "Latest" : `Attempt #${examAttempts.length - idx}`} ({ex.score}%)
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Attempt Summary Strip */}
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs">
+                <div className="flex flex-wrap items-center gap-3">
+                  <span
+                    className={`px-2 py-0.5 font-mono font-bold uppercase text-[11px] rounded border ${
+                      activeExam.passed
+                        ? "bg-emerald-100 text-emerald-800 border-emerald-300"
+                        : "bg-red-100 text-red-800 border-red-300"
+                    }`}
+                  >
+                    {activeExam.passed ? "PASSED" : "FAILED"}
+                  </span>
+                  <span className="font-bold text-slate-900">
+                    Score: <span className="font-mono">{activeExam.score}%</span>
+                  </span>
+                  <span className="text-slate-600">
+                    Cases Passed:{" "}
+                    <strong className="font-mono text-slate-900">
+                      {passedCases.length} / {cases.length}
+                    </strong>
+                  </span>
+                  <span className="text-slate-600">
+                    Time:{" "}
+                    <strong className="font-mono text-slate-900">
+                      {Math.floor(activeExam.timeSpentSeconds / 60)}m{" "}
+                      {activeExam.timeSpentSeconds % 60}s
+                    </strong>
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-slate-500">
+                  {new Date(activeExam.timestamp).toLocaleString()}
+                </span>
+              </div>
+
+              {/* Coaching Summary Banner */}
+              {failedCases.length > 0 ? (
+                <div className="bg-red-50 border border-red-200 rounded-xl p-3.5 text-xs text-red-900">
+                  <div className="font-bold text-red-800 flex items-center gap-1.5 mb-1">
+                    <XCircle className="w-4 h-4 text-[#E4002B] shrink-0" />
+                    <span>
+                      Failed in {failedCases.length} of {cases.length} Customer{" "}
+                      {failedCases.length === 1 ? "Case" : "Cases"} (Needs Coaching):
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mt-1.5">
+                    {failedCases.map((fc: any) => (
+                      <span
+                        key={fc.caseId || fc.caseNumber}
+                        className="bg-white border border-red-300 text-red-800 font-semibold px-2 py-0.5 rounded text-[11px]"
+                      >
+                        Case #{fc.caseNumber}: {fc.title} ({fc.score}%)
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-800 font-semibold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>Trainee passed all {cases.length} customer cases on this attempt.</span>
+                </div>
+              )}
+
+              {/* Per-Case Breakdown Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {cases.map((c: any) => (
+                  <div
+                    key={c.caseId || c.caseNumber}
+                    className={`rounded-xl border p-3.5 space-y-2 ${
+                      c.passed
+                        ? "bg-white border-emerald-200"
+                        : "bg-red-50/40 border-red-300"
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-start gap-2 min-w-0">
+                        {c.passed ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        ) : (
+                          <XCircle className="w-4 h-4 text-[#E4002B] shrink-0 mt-0.5" />
+                        )}
+                        <div className="min-w-0">
+                          <div className="text-[10px] font-mono font-bold text-slate-500 uppercase">
+                            Case #{c.caseNumber}
+                          </div>
+                          <div className="text-xs font-bold text-slate-900 leading-snug">
+                            {c.title}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <span className="text-xs font-mono font-bold text-slate-800">
+                          {c.score}%
+                        </span>
+                        <span
+                          className={`px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded ${
+                            c.passed
+                              ? "bg-emerald-100 text-emerald-800"
+                              : "bg-red-100 text-red-800"
+                          }`}
+                        >
+                          {c.passed ? "PASS" : "FAIL"}
+                        </span>
+                      </div>
+                    </div>
+
+                    {Array.isArray(c.feedback) && c.feedback.length > 0 && (
+                      <ul className="space-y-1 pl-6 text-[11px] list-disc text-slate-700">
+                        {c.feedback.map((line: string, fIdx: number) => (
+                          <li
+                            key={fIdx}
+                            className={
+                              !c.passed &&
+                              /miss|fail|wrong|error|incorrect|not /i.test(line)
+                                ? "text-red-800 font-semibold"
+                                : "text-slate-600"
+                            }
+                          >
+                            {line}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div className="pl-6 text-[10px] font-mono text-slate-400">
+                      Time spent: {c.timeSpentSeconds ?? 0}s
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* Assessment Attempts History */}
         <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
           <div className="pb-3 mb-4 border-b border-slate-100 flex items-center justify-between">
@@ -638,50 +835,153 @@ export default function TraineeDetailPage() {
                   <th className="py-2.5 px-3 text-center min-w-[100px]">Steps</th>
                   <th className="py-2.5 px-3 text-center min-w-[80px]">Mistakes</th>
                   <th className="py-2.5 px-3 text-center min-w-[110px]">Time Spent</th>
+                  <th className="py-2.5 px-3 text-center min-w-[95px]">Details</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-200">
                 {attempts.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="py-8 text-center text-gray-400">
+                    <td colSpan={8} className="py-8 text-center text-gray-400">
                       No assessment attempts recorded for this trainee yet.
                     </td>
                   </tr>
                 ) : (
-                  attempts.map((a) => (
-                    <tr key={a.id} className="hover:bg-gray-50">
-                      <td className="py-2.5 px-3">
-                        <div className="font-bold text-gray-900">{a.scenarioTitle}</div>
-                        <div className="text-[10px] text-gray-400 font-mono">ID: {a.scenarioId}</div>
-                      </td>
-                      <td className="py-2.5 px-3 font-mono text-gray-600 whitespace-nowrap">
-                        {new Date(a.timestamp).toLocaleString()}
-                      </td>
-                      <td className="py-2.5 px-3 text-center font-mono font-bold text-sm whitespace-nowrap">
-                        {a.score}%
-                      </td>
-                      <td className="py-2.5 px-3 text-center whitespace-nowrap">
-                        <span
-                          className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold uppercase leading-none whitespace-nowrap ${
-                            a.passed
-                              ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                              : "bg-red-100 text-red-800 border border-red-300"
-                          }`}
-                        >
-                          {a.passed ? "PASSED" : "FAILED"}
-                        </span>
-                      </td>
-                      <td className="py-2.5 px-3 text-center font-mono whitespace-nowrap font-bold text-gray-800">
-                        {a.stepsCompleted} / {a.totalSteps}
-                      </td>
-                      <td className="py-2.5 px-3 text-center font-mono text-amber-700 whitespace-nowrap">
-                        {a.mistakes?.length || 0}
-                      </td>
-                      <td className="py-2.5 px-3 text-center font-mono text-gray-600 whitespace-nowrap">
-                        {Math.floor(a.timeSpentSeconds / 60)}m {a.timeSpentSeconds % 60}s
-                      </td>
-                    </tr>
-                  ))
+                  attempts.map((a) => {
+                    const hasCases = Array.isArray(a.caseResults) && a.caseResults.length > 0;
+                    const hasMistakes = Array.isArray(a.mistakes) && a.mistakes.length > 0;
+                    const hasDetails = hasCases || hasMistakes;
+                    const isExpanded = expandedAttemptId === a.id;
+
+                    return (
+                      <React.Fragment key={a.id}>
+                        <tr className="hover:bg-gray-50">
+                          <td className="py-2.5 px-3">
+                            <div className="font-bold text-gray-900">{a.scenarioTitle}</div>
+                            <div className="text-[10px] text-gray-400 font-mono">ID: {a.scenarioId}</div>
+                          </td>
+                          <td className="py-2.5 px-3 font-mono text-gray-600 whitespace-nowrap">
+                            {new Date(a.timestamp).toLocaleString()}
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-mono font-bold text-sm whitespace-nowrap">
+                            {a.score}%
+                          </td>
+                          <td className="py-2.5 px-3 text-center whitespace-nowrap">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 text-[10px] font-mono font-bold uppercase leading-none whitespace-nowrap ${
+                                a.passed
+                                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                  : "bg-red-100 text-red-800 border border-red-300"
+                              }`}
+                            >
+                              {a.passed ? "PASSED" : "FAILED"}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-mono whitespace-nowrap font-bold text-gray-800">
+                            {a.stepsCompleted} / {a.totalSteps}
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-mono text-amber-700 whitespace-nowrap">
+                            {a.mistakes?.length || 0}
+                          </td>
+                          <td className="py-2.5 px-3 text-center font-mono text-gray-600 whitespace-nowrap">
+                            {Math.floor(a.timeSpentSeconds / 60)}m {a.timeSpentSeconds % 60}s
+                          </td>
+                          <td className="py-2.5 px-3 text-center whitespace-nowrap">
+                            {hasDetails ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedAttemptId(isExpanded ? null : a.id)
+                                }
+                                className="inline-flex items-center gap-1 px-2 py-1 text-[11px] font-bold rounded border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 cursor-pointer"
+                              >
+                                <span>{isExpanded ? "Hide" : "Inspect"}</span>
+                                {isExpanded ? (
+                                  <ChevronUp className="w-3 h-3" />
+                                ) : (
+                                  <ChevronDown className="w-3 h-3" />
+                                )}
+                              </button>
+                            ) : (
+                              <span className="text-[10px] text-gray-400">—</span>
+                            )}
+                          </td>
+                        </tr>
+
+                        {isExpanded && hasDetails && (
+                          <tr className="bg-slate-50/90">
+                            <td colSpan={8} className="p-4">
+                              {hasCases ? (
+                                <div className="space-y-2">
+                                  <div className="text-[11px] font-bold uppercase text-slate-600">
+                                    Per-Case Practical Exam Breakdown
+                                  </div>
+                                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                    {a.caseResults!.map((c: any) => (
+                                      <div
+                                        key={c.caseId || c.caseNumber}
+                                        className={`p-2.5 rounded-lg border text-xs ${
+                                          c.passed
+                                            ? "bg-white border-emerald-200"
+                                            : "bg-red-50 border-red-300"
+                                        }`}
+                                      >
+                                        <div className="flex items-center justify-between gap-2 font-bold">
+                                          <span className="text-slate-900">
+                                            Case #{c.caseNumber}: {c.title}
+                                          </span>
+                                          <span
+                                            className={
+                                              c.passed ? "text-emerald-700" : "text-red-700"
+                                            }
+                                          >
+                                            {c.score}% ({c.passed ? "PASS" : "FAIL"})
+                                          </span>
+                                        </div>
+                                        {Array.isArray(c.feedback) && c.feedback.length > 0 && (
+                                          <ul className="mt-1 pl-4 list-disc text-[11px] text-slate-600 space-y-0.5">
+                                            {c.feedback.map((f: string, idx: number) => (
+                                              <li key={idx}>{f}</li>
+                                            ))}
+                                          </ul>
+                                        )}
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              ) : (
+                                <div className="space-y-2">
+                                  <div className="text-[11px] font-bold uppercase text-amber-800">
+                                    Recorded Mistakes ({a.mistakes.length})
+                                  </div>
+                                  <div className="space-y-1.5">
+                                    {a.mistakes.map((m: any, mIdx: number) => (
+                                      <div
+                                        key={mIdx}
+                                        className="bg-white border border-amber-200 rounded-lg p-2.5 text-[11px] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                                      >
+                                        <div>
+                                          <span className="font-mono font-bold text-amber-800 mr-2">
+                                            Step {m.step}:
+                                          </span>
+                                          <span className="text-slate-800 font-medium">
+                                            {m.feedback || "Incorrect action"}
+                                          </span>
+                                        </div>
+                                        <div className="text-[10px] font-mono text-slate-500 shrink-0">
+                                          Tried: <strong>{m.actionAttempted}</strong> • Expected:{" "}
+                                          <strong className="text-emerald-700">{m.expected}</strong>
+                                        </div>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })
                 )}
               </tbody>
             </table>
