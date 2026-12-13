@@ -275,7 +275,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "  • Press 1 - if the customer has NO loyalty card or QR code.",
           "  • Press 2 - if the customer has a physical Laking National Card (LNC).",
           "  • Press 3 - if the customer has LNQR or LNQR Plus (mobile app QR code).",
-          "For LNQR (option 3): The LNQR input screen opens. Scan the customer QR code OR manually type the LNQR code. Press TAB to move focus to [Ok], then press ENTER.",
+          "For LNQR (option 3): The LNQR input screen opens. Scan the customer QR code OR manually type the LNQR code (Note: for non-Honeywell scanners, cashiers must manually enter the Customer LNQR Code). Press TAB to move focus to [Ok], then press ENTER.",
           "The Cash Payment Details screen appears. Enter the tendered cash amount and press ENTER to process the payment.",
           "The 'Change' field turns red and blinks - hand the change to the customer. The screen shows 'Dont press any key.. Please wait...' while contacting the LNQR server.",
           "A popup confirms: 'LNQR has been updated!' showing the customer name, card number, previous balance, earned Sulit Coins, and new balance. Press ENTER or click OK.",
@@ -316,6 +316,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
             src: "/assets/modules/module-4-main-page-keys/videos/pos-quantity-video-f3.mp4",
             caption: "Video Walkthrough: Demonstrating setting item quantity multiplier via F3 and scanning items.",
             alt: "Video demonstration of setting item quantity in POS"
+          },
+          {
+            src: "/assets/modules/module-4-main-page-keys/images/pos-nonmdse-step1-f6.png",
+            caption: "Non-Merchandise Step 1: When a Sodexho GC or voucher exceeds the transaction total, return to the Main Screen and press F6 (Non Mdse).",
+            alt: "Main POS screen highlighting F6 Non Mdse function key"
+          },
+          {
+            src: "/assets/modules/module-4-main-page-keys/images/pos-nonmdse-step2-f6.png",
+            caption: "Non-Merchandise Step 2: Select the required variance (e.g. SODEXHO VARIANCE, RETURN/EXCHANGE VARIANCE, or COUPON VARIANCE), enter the price/variance amount, and press Ok.",
+            alt: "Non-Merchandise dialog showing Select Charge dropdown and Enter Price field"
           }
         ],
         instructions: [
@@ -573,6 +583,26 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 70-71",
         visualAssets: [
           {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-postvoid-step1-f2.png",
+            caption: "Post Void Step 1: Press F5 twice to go to the 3rd Page, then press F2 (Post Void) on the bottom row.",
+            alt: "3rd Screen with F2 Post Void highlighted"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-postvoid-step2-f2.png",
+            caption: "Post Void Step 2: Manager Override prompt appears. Call your Supervisor/Branch Manager to enter credentials and select Yes.",
+            alt: "Manager Override prompt for F2 Post Void"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-postvoid-step3-f2.png",
+            caption: "Post Void Step 3: On the POST VOID screen, select the completed Official Receipt (OR) from the list and press Alt + Enter.",
+            alt: "Post Void select transaction screen with highlighted OR row"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-postvoid-step4-f2.png",
+            caption: "Post Void Step 4: Select a Reason (e.g. Wrong price, Wrong product, Changed Mind), verify the receipt preview on the right, and confirm Yes.",
+            alt: "Post Void reason selection and receipt confirmation screen"
+          },
+          {
             src: "/assets/modules/module-6-third-page-functions/images/pos-sdv-step1-f10.png",
             caption: "SDV Step 1: On the 3rd Screen, press F10 (SDV) at the bottom of the function key column.",
             alt: "3rd Screen with F10 SDV button highlighted"
@@ -584,7 +614,8 @@ export const TRAINING_MODULES: TrainingModule[] = [
           }
         ],
         instructions: [
-          "When to Use Post Void (F2 on 3rd Page bottom row) - Real Store Example: Unlike Trx Void (which cancels an unpaid transaction), use F2 (Post Void) only when a transaction was ALREADY paid and the Official Receipt was already printed earlier in the same shift - for example, the customer immediately realized the wrong payment tender was used or needs the completed receipt cancelled and re-rung. Navigate to the 3rd Page (F5 twice - notice F2 on the bottom row changes to Post Void), call your Store Supervisor or Branch Manager to inspect the printed receipt and enter their Manager Override credentials, then confirm the OR number.",
+          "When to Use Post Void (F2 on 3rd Page bottom row) - Real Store Example: Unlike Trx Void (which cancels an unpaid transaction), use F2 (Post Void) only when a transaction was ALREADY paid and the Official Receipt was already printed earlier in the same shift - for example, the wrong payment tender was used or the completed receipt must be cancelled and re-rung.",
+          "Post Void Steps (F2): Press F5 twice to reach the 3rd Page and press F2 (Post Void) -> call your Store Supervisor or Branch Manager for Manager Override -> select the completed OR from the POST VOID transaction list and press Alt + Enter -> select a Reason, verify the receipt preview on the right, and confirm Yes.",
           "On the 3rd Page, press F10 (SDV) to verify Sales Data before printing your end-of-shift readings.",
           "Check whether the Header, Detail, and PayDetail counts are listed as 'Tally'.",
           "If any row indicates 'Not Tally', take note of the discrepancy and immediately contact your Supervisor and the Service Desk."
@@ -893,9 +924,9 @@ export const TRAINING_MODULES: TrainingModule[] = [
           }
         ],
         instructions: [
-          "For Gift Certificates: On the Payment Screen, press F5 (Gift Cert.), select the GC Type (e.g. NBS Gift Certificate), enter the GC Number and Amount, and press Enter or click [Ok].",
-          "For Promotional Coupons: Press F6 (Coupon), select 'Without Series' or 'With Series' in the Coupon Type dropdown, choose the promo campaign (e.g. NBS), verify the denomination, and press Enter or click [Ok].",
-          "For Store Credit Memo: Press F8 (Credit Memo), verify the Credit Memo number (e.g. CM-2026-0041) and amount from a previous return, and press Enter or click [Ok]."
+          "For Gift Certificates: On the Payment Screen, press F5 (Gift Cert.), choose Without Series, With Series, or Specialty Store GC, then scan the GC barcode or enter the GC number and required details, and press Enter or click [Ok].",
+          "For Promotional Coupons: Press F6 (Coupon), select 'Without Series' or 'With Series' in the Coupon Type dropdown, choose the promo campaign (e.g. NBS), fill out the required details, and press Enter or click [Ok].",
+          "For Store Credit Memo: Press F8 (Credit Memo), select between Refund Credit Memo and GC Credit Memo, fill out the code and credit memo amount, and press Enter or click [Ok]."
         ],
         keyCallouts: ["F5: Gift Cert.", "F6: Promo Coupon (With/Without Series)", "F8: Credit Memo"]
       }

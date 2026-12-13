@@ -157,7 +157,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "  • Pindutin ang 1 - kung WALANG loyalty card o QR code ang customer.",
       "  • Pindutin ang 2 - kung may pisikal na Laking National Card (LNC) ang customer.",
       "  • Pindutin ang 3 - kung may LNQR o LNQR Plus (mobile app QR code) ang customer.",
-      "Para sa LNQR (option 3): Magbubukas ang LNQR input screen. I-scan ang QR code ng customer O i-type nang mano-mano ang LNQR code. Pindutin ang TAB papuntang [Ok], at pindutin ang ENTER.",
+      "Para sa LNQR (option 3): Magbubukas ang LNQR input screen. I-scan ang QR code ng customer O i-type nang mano-mano ang LNQR code (Paalala: para sa non-Honeywell scanners, mano-manong i-type ang Customer LNQR Code). Pindutin ang TAB papuntang [Ok], at pindutin ang ENTER.",
       "Lalabas ang Cash Payment Details screen. Ilagay ang halagang ibinayad ng customer at pindutin ang ENTER para iproseso.",
       "Magiging pula at kukurap ang 'Change' field - ibigay ang sukli sa customer. Lalabas ang 'Dont press any key.. Please wait...' habang kumokonekta sa LNQR server.",
       "May lalabas na popup: 'LNQR has been updated!' na nagpapakita ng pangalan ng customer, card number, dating balance, na-earn na Sulit Coins, at bagong balance. Pindutin ang ENTER o i-click ang OK.",
@@ -201,6 +201,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Hakbang 1: Pindutin ang F3 (Quantity) para buksan ang quantity prompt, ilagay ang dami (hal. 5), at pindutin ang ENTER.",
       "Hakbang 2: I-scan o i-type ang item barcode. Kusang mare-record ang item na may tamang quantity.",
       "Video Walkthrough: Pagpapakita ng paggamit ng F3 quantity multiplier at pag-scan ng mga item.",
+      "Non-Merchandise Hakbang 1: Kapag mas malaki ang Sodexho GC o voucher kaysa sa kabuuang benta, bumalik sa Main Screen at pindutin ang F6 (Non Mdse).",
+      "Non-Merchandise Hakbang 2: Piliin ang tamang variance (hal. SODEXHO VARIANCE, RETURN/EXCHANGE VARIANCE, o COUPON VARIANCE), ilagay ang halaga sa Enter Price, at pindutin ang Ok.",
     ],
   },
   "les-4-2": {
@@ -313,7 +315,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     title: "Post Void (F2) at Sales Data Verification (SDV)",
     objective: "Siguraduhing tugma ang sales header, item detail, at payment tallies sa POS database.",
     instructions: [
-      "Kailan Ginagamit ang Post Void (F2 sa ibabang hilera ng 3rd Page) - Aktwal na Halimbawa: Hindi tulad ng Trx Void (na ginagamit bago magbayad), ginagamit lamang ang F2 (Post Void) kapag NABAYARAN NA at NAI-PRINT NA ang Official Receipt sa parehong shift - halimbawa, kailangang kanselahin ang natapos na resibo dahil maling tender method ang nagamit at kailangang ulitin ang transaksyon. Pumunta sa 3rd Page (pindutin nang dalawang beses ang F5 - pansinin na ang F2 sa ibaba ay nagiging Post Void), tawagin ang iyong Store Supervisor o Branch Manager upang suriin ang nai-print na resibo at ilagay ang kanilang Manager Override credentials, at kumpirmahin ang OR number.",
+      "Kailan Ginagamit ang Post Void (F2 sa ibabang hilera ng 3rd Page) - Aktwal na Halimbawa: Hindi tulad ng Trx Void (na ginagamit bago magbayad), ginagamit lamang ang F2 (Post Void) kapag NABAYARAN NA at NAI-PRINT NA ang Official Receipt sa parehong shift - halimbawa, maling tender method ang nagamit at kailangang kanselahin at ulitin ang transaksyon.",
+      "Mga Hakbang sa Post Void (F2): Pindutin ang F5 nang dalawang beses para sa 3rd Page at pindutin ang F2 (Post Void) -> tawagin ang Supervisor/Branch Manager para sa Manager Override -> piliin ang natapos na OR sa listahan at pindutin ang Alt + Enter -> piliin ang Reason, suriin ang resibo sa kanan, at pindutin ang Yes.",
       "Sa 3rd Page, pindutin ang F10 (SDV) para i-verify ang Sales Data bago mag-print ng readings.",
       "Suriin kung nakalagay na 'Tally' ang mga bilang sa Header, Detail, at PayDetail.",
       "Kung may nakalagay na 'Not Tally', itala ang pagkakaiba at makipag-ugnayan agad sa iyong Supervisor at sa Service Desk.",
@@ -323,6 +326,10 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "F10 (3rd): SDV Check",
     ],
     visualCaptions: [
+      "Post Void Hakbang 1: Pindutin ang F5 nang dalawang beses para sa 3rd Page, at pindutin ang F2 (Post Void) sa ibabang hilera.",
+      "Post Void Hakbang 2: Lalabas ang Manager Override. Tawagin ang Supervisor/Branch Manager upang mag-authorize at piliin ang Yes.",
+      "Post Void Hakbang 3: Sa POST VOID screen, piliin ang natapos na Official Receipt (OR) sa listahan at pindutin ang Alt + Enter.",
+      "Post Void Hakbang 4: Piliin ang Reason, suriin ang resibo sa kanan, at pindutin ang Yes para kumpirmahin.",
       "SDV Hakbang 1: Sa 3rd Screen, pindutin ang F10 (SDV) sa pinakailalim ng function key column.",
       "SDV Hakbang 2: Suriin ang SDV audit table at tiyaking 'Tally' ang Header, Detail, at PayDetail.",
     ],

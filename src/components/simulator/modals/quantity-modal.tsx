@@ -5,12 +5,14 @@ import { useLockBodyScroll } from "@/lib/use-lock-body-scroll";
 
 interface QuantityModalProps {
   initialQuantity?: number;
+  guidedExpectedQty?: string | null;
   onConfirm: (quantity: number) => void;
   onCancel: () => void;
 }
 
 export function QuantityModal({
   initialQuantity = 1,
+  guidedExpectedQty = null,
   onConfirm,
   onCancel,
 }: QuantityModalProps) {
@@ -79,18 +81,28 @@ export function QuantityModal({
                 <div className="text-xs font-sans text-gray-900">
                   Please enter quantity
                 </div>
+                {guidedExpectedQty && (
+                  <div className="bg-amber-100 border border-amber-500 text-amber-950 px-2 py-0.5 rounded text-[11px] font-bold font-sans">
+                    Type: <span className="font-mono bg-white px-1 rounded border border-amber-400 text-slate-900">{guidedExpectedQty}</span> then press Enter
+                  </div>
+                )}
                 <input
                   type="text"
                   inputMode="none"
                   data-osk-numeric="true"
                   autoComplete="off"
                   value={qtyInput}
+                  placeholder={guidedExpectedQty ? `Type: ${guidedExpectedQty}` : ""}
                   onChange={(e) => {
                     const v = e.target.value;
                     if (/^\d*$/.test(v)) setQtyInput(v);
                   }}
                   autoFocus
-                  className="w-full bg-white border border-[#404040] px-2 py-0.5 text-xs font-mono font-bold text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                  className={`w-full bg-white border px-2 py-0.5 text-xs font-mono font-bold text-gray-900 focus:outline-none focus:ring-1 focus:ring-blue-600 ${
+                    guidedExpectedQty && !qtyInput.trim()
+                      ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                      : "border-[#404040]"
+                  }`}
                 />
               </div>
             </div>

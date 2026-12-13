@@ -1841,6 +1841,7 @@ function SimulatorContent() {
       setSelectedTenderMethod("CASH");
       setSelectedBankCardType("-SELECT-");
       setBankCardStep("SELECT_TYPE");
+      validateScenarioStep("SODEXHO_VARIANCE_REQUIRED", changeDifference);
       return;
     } else if (tenderVal < currentTotal - 0.009) {
       const remainingBalance = Number(Math.max(0, currentTotal - tenderVal).toFixed(2));
@@ -3104,6 +3105,233 @@ function SimulatorContent() {
     return `You are on the ${currentLabel}. Use F5 (Page Down) or F12 (Main) to navigate to the ${targetLabel}.`;
   })();
 
+  // 3-tier guided visual spotlight (Practice: ON, Module Assessment: hint/2+ mistakes, Final Exam: OFF)
+  const isLessonPractice = Boolean(activeScenario?.lessonRef);
+  const currentStepMistakes = mistakes.filter((m) => m.step === currentStepIndex + 1).length;
+  const activeGuidedStep =
+    activeScenario && !isExamCompleted && !isExamMode
+      ? activeScenario.steps[currentStepIndex] || null
+      : null;
+  const showGuidedIndicator = Boolean(
+    activeGuidedStep && (isLessonPractice || Boolean(activeHint) || currentStepMistakes >= 2)
+  );
+
+  const guidedTargetButtonActionId = (() => {
+    if (!showGuidedIndicator || !activeGuidedStep) return null;
+    const exp = activeGuidedStep.expectedAction;
+
+    // Cross-page navigation highlight when on MAIN/SECOND/THIRD/FOURTH
+    if (
+      state.currentPage === "MAIN" ||
+      state.currentPage === "SECOND" ||
+      state.currentPage === "THIRD" ||
+      state.currentPage === "FOURTH"
+    ) {
+      const targetScreen = SCREEN_OF_ACTION[exp];
+      if (targetScreen && state.currentPage !== targetScreen) {
+        if (state.currentPage === "MAIN") {
+          return targetScreen === "FOURTH" ? "PAGE_UP" : "NAV_SECOND";
+        }
+        if (state.currentPage === "SECOND") {
+          return targetScreen === "MAIN" ? "PAGE_UP" : "NAV_THIRD";
+        }
+        if (state.currentPage === "THIRD") {
+          return targetScreen === "FOURTH" ? "NAV_FOURTH" : "PAGE_UP";
+        }
+        if (state.currentPage === "FOURTH") {
+          return targetScreen === "MAIN" ? "PAGE_DOWN" : "PAGE_UP";
+        }
+      }
+    }
+
+    const ACTION_TO_BUTTON_ID: Record<string, string> = {
+      SET_QTY_MODE: "SET_QTY",
+      SET_QTY: "SET_QTY",
+      GO_PAYMENT: "GO_PAYMENT",
+      NAV_SECOND: "NAV_SECOND",
+      NAV_THIRD: "NAV_THIRD",
+      NAV_FOURTH: "NAV_FOURTH",
+      NON_MDSE: "NON_MDSE",
+      ITEM_VOID: "ITEM_VOID",
+      TRX_VOID: "TRX_VOID",
+      SUSPEND: "SUSPEND",
+      LOOKUP: "LOOKUP",
+      CSA_TOGGLE: "CSA_TOGGLE",
+      PRICE_CHANGE: "PRICE_CHANGE",
+      TRX_DISC: "TRX_DISC",
+      DISCOUNT: "TRX_DISC",
+      RECALL: "RECALL",
+      TRIGGER_LOGOUT: "LOGOUT",
+      LOGOUT: "LOGOUT",
+      NO_SALE: "NO_SALE",
+      ON_OFF_DISCOUNT: "ON_OFF_DISCOUNT",
+      TOGGLE_DISC: "ON_OFF_DISCOUNT",
+      REPRINT: "REPRINT",
+      TRX_JOURNAL: "TRX_JOURNAL",
+      SALES_JOURNAL: "SALES_JOURNAL",
+      READING_Y: "READING_Y",
+      READING_Z: "READING_Z",
+      SDV_CHECK: "SDV_CHECK",
+      SDV: "SDV_CHECK",
+      POST_VOID: "POST_VOID",
+      TRX_COMMENT: "TRX_COMMENT",
+      NON_SALES: "NON_SALES",
+      ZERO_RATED: "ZERO_RATED",
+      RETURN_EXCHANGE: "RETURN_EXCHANGE",
+      RETURN: "RETURN_EXCHANGE",
+      REFUND: "REFUND",
+      CHECK_BONUS_BUY: "BONUS_BUY",
+      BONUS_BUY: "BONUS_BUY",
+      BEST_BUY: "BONUS_BUY",
+      PAGE_UP: "PAGE_UP",
+      PAGE_DOWN: "PAGE_DOWN",
+      PAY_CASH: "CASH",
+      PAY_CARD: "BANK_CARD",
+      PAY_GC: "GIFT_CERT",
+      PAY_COUPON: "COUPON",
+      PAY_CREDIT_MEMO: "CREDIT_MEMO",
+    };
+
+    return ACTION_TO_BUTTON_ID[exp] || null;
+  })();
+
+  const guidedBarcodeCue = (() => {
+    if (!showGuidedIndicator || !activeGuidedStep) return null;
+    if (activeGuidedStep.expectedAction === "ADD_ITEM") {
+      return activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "SKU";
+    }
+    if (activeGuidedStep.expectedAction === "SCAN_REFUND_SKU") {
+      return activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "Refund SKU";
+    }
+    return null;
+  })();
+
+  const guidedQtyCue =
+    showGuidedIndicator && activeGuidedStep?.expectedAction === "CONFIRM_QTY"
+      ? activeGuidedStep.expectedData !== undefined
+        ? String(activeGuidedStep.expectedData)
+        : "Quantity"
+      : null;
+
+  const guidedCashTenderCue =
+    showGuidedIndicator &&
+    (activeGuidedStep?.expectedAction === "CONFIRM_TENDER" ||
+      activeGuidedStep?.expectedAction === "SUBMIT_CASH_TENDER")
+      ? activeGuidedStep.expectedData !== undefined
+        ? String(activeGuidedStep.expectedData)
+        : getRemainingBalanceDue().toFixed(2)
+      : null;
+
+  const guidedLnqrCue =
+    showGuidedIndicator && activeGuidedStep?.expectedAction === "SUBMIT_LNQR"
+      ? activeGuidedStep.expectedData
+        ? String(activeGuidedStep.expectedData)
+        : "20221003LN000004"
+      : null;
+
+  const guidedLncCue =
+    showGuidedIndicator && activeGuidedStep?.expectedAction === "SUBMIT_LNC"
+      ? activeGuidedStep.expectedData
+        ? String(activeGuidedStep.expectedData)
+        : "1008-2024-9901"
+      : null;
+
+  const guidedSulitCoinsCue =
+    showGuidedIndicator && activeGuidedStep?.expectedAction === "REDEEM_SULIT_COINS"
+      ? activeGuidedStep.expectedData !== undefined
+        ? String(activeGuidedStep.expectedData)
+        : getRemainingBalanceDue().toFixed(2)
+      : null;
+
+  const guidedCardSwipeCue =
+    showGuidedIndicator && activeGuidedStep?.expectedAction === "SWIPE_CARD"
+      ? (getRemainingBalanceDue() || 0).toFixed(2)
+      : null;
+
+  // Dynamic step-by-step micro-prompt for multi-field screens
+  const liveGuidedInstruction = (() => {
+    if (!activeGuidedStep || isExamMode || isExamCompleted) return null;
+    const stepNum = currentStepIndex + 1;
+    const exp = activeGuidedStep.expectedAction;
+
+    if (exp === "SWIPE_CARD" && selectedTenderMethod === "BANK_CARD") {
+      if (bankCardStep === "DETAILS") {
+        const amtLabel = (getRemainingBalanceDue() || 0).toFixed(2);
+        if (!bankCardHolder.trim()) {
+          return `Step ${stepNum} (1/4): Press 'H' then 'X' for Card Holder.`;
+        }
+        if (!bankCardAmountInput.trim()) {
+          return `Step ${stepNum} (2/4): Enter Credit Amount (${amtLabel}).`;
+        }
+        if (!bankCardAuthCode.trim()) {
+          return `Step ${stepNum} (3/4): Enter Authorization Code (${currentCardAuth || "AP8812"}).`;
+        }
+        if (!bankCardSlipNo.trim()) {
+          return `Step ${stepNum} (4/4): Enter Sales Slip No. (${currentCardInvoice || "004921"}), then press Ok.`;
+        }
+        return `Step ${stepNum}: Press Ok (or ENTER) to complete card payment.`;
+      }
+      if (bankCardStep === "EWALLET_DETAILS") {
+        const amtLabel = (getRemainingBalanceDue() || 0).toFixed(2);
+        if (!bankCardAmountInput.trim()) {
+          return `Step ${stepNum} (1/2): Enter the Amount (${amtLabel}).`;
+        }
+        if (!bankCardRefNo.trim()) {
+          return `Step ${stepNum} (2/2): Enter the Reference / Voucher Code, then press Ok.`;
+        }
+        return `Step ${stepNum}: Press Ok (or ENTER) to complete payment.`;
+      }
+    }
+
+    if (exp === "REDEEM_SULIT_COINS" && bankCardStep === "EWALLET_DETAILS") {
+      const amtLabel =
+        activeGuidedStep.expectedData !== undefined
+          ? String(activeGuidedStep.expectedData)
+          : (getRemainingBalanceDue() || 0).toFixed(2);
+      if (!bankCardAmountInput.trim()) {
+        return `Step ${stepNum} (1/3): Enter Sulit Coins Amount (${amtLabel}).`;
+      }
+      if (!customerQrInput.trim()) {
+        return `Step ${stepNum} (2/3): Enter Customer QR (20221003LN000004).`;
+      }
+      return `Step ${stepNum} (3/3): Press Ok (or ENTER) to redeem Sulit Coins.`;
+    }
+
+    if (exp === "SUBMIT_LNQR" && isLnqrScanScreenOpen) {
+      const qr = activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "20221003LN000004";
+      if (!customerQrInput.trim()) {
+        return `Step ${stepNum} (1/2): Enter Customer QR (${qr}).`;
+      }
+      return `Step ${stepNum} (2/2): Press TAB to [Ok], then press ENTER.`;
+    }
+
+    if (exp === "SUBMIT_LNC" && isLncCardScreenOpen) {
+      const card = activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "1008-2024-9901";
+      if (!customerLncInput.trim()) {
+        return `Step ${stepNum} (1/2): Enter Laking National Card No. (${card}).`;
+      }
+      return `Step ${stepNum} (2/2): Press TAB to [Ok], then press ENTER.`;
+    }
+
+    if (
+      (exp === "CONFIRM_TENDER" || exp === "SUBMIT_CASH_TENDER") &&
+      (state.currentPage === "PAYMENT" || isLnqrCashPaymentOpen) &&
+      selectedTenderMethod === "CASH" &&
+      !isLnqrTenderProcessed
+    ) {
+      const amt =
+        activeGuidedStep.expectedData !== undefined
+          ? String(activeGuidedStep.expectedData)
+          : (getRemainingBalanceDue() || 0).toFixed(2);
+      if (!lnqrCashTenderInput.trim()) {
+        return `Step ${stepNum} (1/2): Enter Cash Amount (${amt}).`;
+      }
+      return `Step ${stepNum} (2/2): Press ENTER to process Cash payment.`;
+    }
+
+    return null;
+  })();
+
   const isActionAllowedInScenario = (actionId: string, dataVal?: string | number): boolean => {
     if (isStepMatch(actionId, dataVal)) return true;
     if (!activeScenario || isExamCompleted) return true;
@@ -4276,6 +4504,7 @@ function SimulatorContent() {
             remainingSeconds={remainingSeconds}
             pageNudge={activePageNudge}
             isTouchDevice={isTouchDevice}
+            instructionOverride={liveGuidedInstruction}
           />
         )
       )}
@@ -4461,6 +4690,7 @@ function SimulatorContent() {
                 remainingSeconds={remainingSeconds}
                 pageNudge={activePageNudge}
                 isTouchDevice={isTouchDevice}
+                instructionOverride={liveGuidedInstruction}
               />
             )}
           </div>
@@ -4878,6 +5108,42 @@ function SimulatorContent() {
                   }}
                   onCancel={() => setIsReprintOpen(false)}
                 />
+              ) : isPostVoidOpen ? (
+                <PostVoidModal
+                  currentOrNumber={state.transactionNumber}
+                  clerkName={state.cashierName}
+                  terminalId={state.terminalId}
+                  branchCode={state.branchCode}
+                  completedTransactions={
+                    state.lineItems.length > 0
+                      ? [
+                          {
+                            trxNumber: state.transactionNumber,
+                            dateStr: new Date().toISOString().slice(0, 10),
+                            timeStr: new Date().toLocaleTimeString("en-GB", { hour12: false }),
+                            regNo: state.terminalId,
+                            clerkName: state.cashierName,
+                            totalAmount: totals.totalAmount,
+                            tenderAmount: state.tenderAmount || totals.totalAmount,
+                            changeAmount: state.changeDue || 0,
+                            tenderMethod: state.selectedPaymentMethod || "Cash",
+                            items: state.lineItems.filter((i) => !i.isVoided),
+                          },
+                        ]
+                      : []
+                  }
+                  onAuthorizeOverride={() => validateScenarioStep("CONFIRM_OVERRIDE")}
+                  onConfirm={(data) => {
+                    dispatch({ type: "POST_VOID_TRANSACTION", orNumber: data.orNumber, reason: data.reason });
+                    setIsPostVoidOpen(false);
+                    dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
+                    validateScenarioStep("CONFIRM_POST_VOID", data.orNumber);
+                  }}
+                  onCancel={() => {
+                    setIsPostVoidOpen(false);
+                    dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
+                  }}
+                />
               ) : isSdvOpen ? (
                 <SdvModal
                   onClose={() => {
@@ -5004,6 +5270,11 @@ function SimulatorContent() {
 
                   {/* Center QR Input Area */}
                   <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-4 bg-white min-h-0 overflow-y-auto">
+                    {guidedLnqrCue && (
+                      <div className="bg-amber-100 border-2 border-amber-500 text-amber-950 px-3 py-1 rounded text-xs font-bold font-sans shadow-sm">
+                        Type in the box below: <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-400 text-slate-900">{guidedLnqrCue}</span>
+                      </div>
+                    )}
                     <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm font-sans font-bold text-gray-800">
                       <span>Scan Customer QR</span>
                       <span className="hidden sm:inline font-bold">:</span>
@@ -5011,8 +5282,12 @@ function SimulatorContent() {
                         type="text"
                         value={customerQrInput}
                         onChange={(e) => setCustomerQrInput(e.target.value)}
-                        placeholder="20221003LN000004"
-                        className="w-72 bg-white border-2 border-gray-500 px-3 py-1 font-mono font-bold text-sm text-gray-900 shadow-inner text-center focus:outline-none focus:ring-2 focus:ring-green-600"
+                        placeholder={guidedLnqrCue ? `Type: ${guidedLnqrCue}` : "20221003LN000004"}
+                        className={`w-72 bg-white border-2 px-3 py-1 font-mono font-bold text-sm text-gray-900 shadow-inner text-center focus:outline-none focus:ring-2 focus:ring-green-600 ${
+                          guidedLnqrCue && !customerQrInput.trim()
+                            ? "border-amber-500 ring-4 ring-amber-400 animate-pulse"
+                            : "border-gray-500"
+                        }`}
                         autoFocus
                       />
                     </div>
@@ -5066,6 +5341,11 @@ function SimulatorContent() {
 
                   {/* Center Card Input Area */}
                   <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-4 bg-white min-h-0 overflow-y-auto">
+                    {guidedLncCue && (
+                      <div className="bg-amber-100 border-2 border-amber-500 text-amber-950 px-3 py-1 rounded text-xs font-bold font-sans shadow-sm">
+                        Type in the box below: <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-400 text-slate-900">{guidedLncCue}</span>
+                      </div>
+                    )}
                     <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm font-sans font-bold text-gray-800">
                       <span>Enter / Swipe Card No.</span>
                       <span className="hidden sm:inline font-bold">:</span>
@@ -5073,8 +5353,12 @@ function SimulatorContent() {
                         type="text"
                         value={customerLncInput}
                         onChange={(e) => setCustomerLncInput(e.target.value)}
-                        placeholder="1008-2024-9901"
-                        className="w-72 bg-white border-2 border-gray-500 px-3 py-1 font-mono font-bold text-sm text-gray-900 shadow-inner text-center focus:outline-none focus:ring-2 focus:ring-green-600"
+                        placeholder={guidedLncCue ? `Type: ${guidedLncCue}` : "1008-2024-9901"}
+                        className={`w-72 bg-white border-2 px-3 py-1 font-mono font-bold text-sm text-gray-900 shadow-inner text-center focus:outline-none focus:ring-2 focus:ring-green-600 ${
+                          guidedLncCue && !customerLncInput.trim()
+                            ? "border-amber-500 ring-4 ring-amber-400 animate-pulse"
+                            : "border-gray-500"
+                        }`}
                         autoFocus
                       />
                     </div>
@@ -5750,6 +6034,11 @@ function SimulatorContent() {
                                   <label className="text-xs font-bold text-gray-900 text-center font-sans">
                                     Enter Amount:
                                   </label>
+                                  {guidedCashTenderCue && (
+                                    <div className="bg-amber-100 border-2 border-amber-500 text-amber-950 px-2.5 py-0.5 rounded text-[11px] font-bold text-center shadow-sm">
+                                      Type: <span className="font-mono bg-white px-1 rounded border border-amber-400 text-slate-900">{guidedCashTenderCue}</span> then press Enter
+                                    </div>
+                                  )}
                                   <input
                                     ref={cashTenderInputRef}
                                     type="text"
@@ -5761,8 +6050,16 @@ function SimulatorContent() {
                                       const v = e.target.value;
                                       if (/^\d*\.?\d*$/.test(v)) setLnqrCashTenderInput(v);
                                     }}
-                                    placeholder={getRemainingBalanceDue().toFixed(2)}
-                                    className="w-56 bg-white border-2 border-gray-600 px-3 py-1 text-center font-mono font-bold text-xl text-gray-900 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-600"
+                                    placeholder={
+                                      guidedCashTenderCue
+                                        ? `Type: ${guidedCashTenderCue}`
+                                        : getRemainingBalanceDue().toFixed(2)
+                                    }
+                                    className={`w-56 bg-white border-2 px-3 py-1 text-center font-mono font-bold text-xl text-gray-900 shadow-inner focus:outline-none focus:ring-2 focus:ring-blue-600 ${
+                                      guidedCashTenderCue && !lnqrCashTenderInput.trim()
+                                        ? "border-amber-500 ring-4 ring-amber-400 animate-pulse"
+                                        : "border-gray-600"
+                                    }`}
                                     autoFocus={!isTouchDevice}
                                   />
                                   <button
@@ -5949,6 +6246,14 @@ function SimulatorContent() {
                                   }}
                                   className="w-full max-w-sm space-y-3 px-6 font-sans select-none"
                                 >
+                                  {guidedSulitCoinsCue && (
+                                    <div className="bg-amber-100 border-2 border-amber-500 text-amber-950 px-2.5 py-1 rounded text-[11px] font-bold text-center shadow-sm">
+                                      Type Amount: <span className="font-mono bg-white px-1 rounded border border-amber-400 text-slate-900">{guidedSulitCoinsCue}</span>
+                                      {selectedBankCardType === "LNQR Sulit Coins" && (
+                                        <> &bull; QR: <span className="font-mono bg-white px-1 rounded border border-amber-400 text-slate-900">20221003LN000004</span></>
+                                      )}
+                                    </div>
+                                  )}
                                   <div className="flex items-center justify-between">
                                     <label className="font-bold text-gray-900 text-sm w-36">
                                       {selectedBankCardType.toUpperCase() === "NBS GIFTCARD"
@@ -5957,9 +6262,23 @@ function SimulatorContent() {
                                     </label>
                                     <input
                                       type="text"
-                                      value={bankCardAmountInput || (totals.totalAmount ? totals.totalAmount.toFixed(2) : "2990.00")}
-                                      onChange={(e) => setBankCardAmountInput(e.target.value)}
-                                      className="w-48 bg-white border-2 border-gray-500 px-2 py-1 font-mono text-sm font-bold text-gray-900 shadow-inner focus:outline-none focus:ring-1 focus:ring-blue-600"
+                                      value={bankCardAmountInput}
+                                      placeholder={
+                                        guidedSulitCoinsCue
+                                          ? `Type: ${guidedSulitCoinsCue}`
+                                          : totals.totalAmount
+                                          ? totals.totalAmount.toFixed(2)
+                                          : "0.00"
+                                      }
+                                      onChange={(e) => {
+                                        const v = e.target.value;
+                                        if (/^\d*\.?\d*$/.test(v)) setBankCardAmountInput(v);
+                                      }}
+                                      className={`w-48 bg-white border-2 px-2 py-1 font-mono text-sm font-bold text-gray-900 shadow-inner focus:outline-none focus:ring-1 focus:ring-blue-600 ${
+                                        guidedSulitCoinsCue && !bankCardAmountInput.trim()
+                                          ? "border-amber-500 ring-4 ring-amber-400 animate-pulse"
+                                          : "border-gray-500"
+                                      }`}
                                     />
                                   </div>
                                   <div className="flex items-center justify-between">
@@ -6032,7 +6351,7 @@ function SimulatorContent() {
                                     setBankCardHolder("");
                                     setCardHolderHPressed(false);
                                     setBankCardValidUntil(getTodayIsoDate());
-                                    setBankCardAmountInput((getRemainingBalanceDue() || totals.totalAmount || 0).toFixed(2));
+                                    setBankCardAmountInput("");
                                     validateScenarioStep("SWIPE_CARD", swipeVal);
                                     setBankCardStep("DETAILS");
                                   }}
@@ -6168,15 +6487,21 @@ function SimulatorContent() {
                                     <span className="col-span-2 font-bold text-gray-800">Credit Amount</span>
                                     <input
                                       type="text"
-                                      value={
-                                        bankCardAmountInput ||
-                                        (getRemainingBalanceDue() || totals.totalAmount || 0).toFixed(2)
+                                      value={bankCardAmountInput}
+                                      placeholder={
+                                        guidedCardSwipeCue
+                                          ? `Type: ${guidedCardSwipeCue}`
+                                          : (getRemainingBalanceDue() || totals.totalAmount || 0).toFixed(2)
                                       }
                                       onChange={(e) => {
                                         const v = e.target.value;
                                         if (/^\d*\.?\d*$/.test(v)) setBankCardAmountInput(v);
                                       }}
-                                      className="col-span-3 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold text-blue-900"
+                                      className={`col-span-3 bg-white border px-2 py-0.5 font-mono text-xs font-bold text-blue-900 ${
+                                        guidedCardSwipeCue && !bankCardAmountInput.trim()
+                                          ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                                          : "border-gray-500"
+                                      }`}
                                     />
                                   </div>
                                   <div className="grid grid-cols-5 items-center gap-1">
@@ -6185,7 +6510,11 @@ function SimulatorContent() {
                                       type="text"
                                       value={bankCardAuthCode}
                                       maxLength={6}
-                                      placeholder={currentCardAuth || "AP8812"}
+                                      placeholder={
+                                        guidedCardSwipeCue
+                                          ? `Type: ${currentCardAuth || "AP8812"}`
+                                          : currentCardAuth || "AP8812"
+                                      }
                                       onChange={(e) =>
                                         setBankCardAuthCode(
                                           e.target.value
@@ -6194,7 +6523,11 @@ function SimulatorContent() {
                                             .slice(0, 6)
                                         )
                                       }
-                                      className="col-span-3 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                      className={`col-span-3 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                        guidedCardSwipeCue && !bankCardAuthCode.trim()
+                                          ? "border-amber-500 ring-2 ring-amber-400"
+                                          : "border-gray-500"
+                                      }`}
                                     />
                                   </div>
                                   <div className="grid grid-cols-5 items-center gap-1">
@@ -6204,13 +6537,21 @@ function SimulatorContent() {
                                       value={bankCardSlipNo}
                                       inputMode="numeric"
                                       maxLength={6}
-                                      placeholder={currentCardInvoice || "004921"}
+                                      placeholder={
+                                        guidedCardSwipeCue
+                                          ? `Type: ${currentCardInvoice || "004921"}`
+                                          : currentCardInvoice || "004921"
+                                      }
                                       onChange={(e) =>
                                         setBankCardSlipNo(
                                           e.target.value.replace(/\D/g, "").slice(0, 6)
                                         )
                                       }
-                                      className="col-span-3 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                      className={`col-span-3 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                        guidedCardSwipeCue && !bankCardSlipNo.trim()
+                                          ? "border-amber-500 ring-2 ring-amber-400"
+                                          : "border-gray-500"
+                                      }`}
                                     />
                                   </div>
                                   <div className="flex justify-end pt-1">
@@ -6586,6 +6927,11 @@ function SimulatorContent() {
                           shortcutClass = "text-[#1D4ED8]";
                         }
 
+                        const isGuidedPaymentKey =
+                          showGuidedIndicator &&
+                          !isDisabled &&
+                          guidedTargetButtonActionId === item.id;
+
                         return (
                           <button
                             key={item.id}
@@ -6594,10 +6940,18 @@ function SimulatorContent() {
                             disabled={isDisabled}
                             onClick={item.onClick}
                             className={
-                              "w-full flex-1 p-1 flex flex-col items-center justify-center border font-sans select-none shadow-sm transition-all " +
-                              btnClass
+                              "w-full flex-1 p-1 flex flex-col items-center justify-center border font-sans select-none shadow-sm transition-all relative " +
+                              btnClass +
+                              (isGuidedPaymentKey
+                                ? " ring-4 ring-inset ring-amber-400 animate-pulse z-10"
+                                : "")
                             }
                           >
+                            {isGuidedPaymentKey && (
+                              <span className="bg-amber-400 text-slate-950 text-[8px] font-black uppercase px-1 rounded leading-tight mb-0.5">
+                                Press
+                              </span>
+                            )}
                             <span className="text-[11px] font-bold leading-tight uppercase">
                               {item.label}
                             </span>
@@ -6705,6 +7059,11 @@ function SimulatorContent() {
                           Press Alt+Enter or Click Below
                         </div>
                       )}
+                      {guidedBarcodeCue && !isVoidSkuMode && (
+                        <div className="mt-0.5 inline-block bg-slate-900 text-amber-300 px-2 py-0.5 rounded text-[10px] font-bold tracking-normal shadow-sm">
+                          Type: <span className="font-mono text-white">{guidedBarcodeCue}</span> then press Enter
+                        </div>
+                      )}
                     </div>
                     <form onSubmit={handleBarcodeSubmit} autoComplete="off">
                       <input
@@ -6721,11 +7080,17 @@ function SimulatorContent() {
                         placeholder={
                           isVoidSkuMode
                             ? "Select line item or scan barcode, then Alt+Enter"
+                            : guidedBarcodeCue
+                            ? `Type: ${guidedBarcodeCue}`
                             : isRefundSkuMode
                             ? ""
                             : ""
                         }
-                        className="w-full bg-white border border-gray-500 px-2 py-1 text-sm font-mono font-bold text-gray-900 text-center focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-inner"
+                        className={`w-full bg-white border px-2 py-1 text-sm font-mono font-bold text-gray-900 text-center focus:outline-none focus:ring-2 focus:ring-blue-600 shadow-inner ${
+                          guidedBarcodeCue && !isVoidSkuMode && !barcodeInput.trim()
+                            ? "border-amber-500 ring-4 ring-amber-400 animate-pulse"
+                            : "border-gray-500"
+                        }`}
                       />
                     </form>
                     {isVoidSkuMode && (
@@ -6757,6 +7122,13 @@ function SimulatorContent() {
                     {horizKeys.map((kDef, idx) => {
                       const isLast = idx === horizKeys.length - 1;
                       const borderClass = isLast ? "" : "border-r border-gray-400 ";
+                      const isGuidedHorizKey =
+                        showGuidedIndicator &&
+                        !kDef.disabled &&
+                        guidedTargetButtonActionId === kDef.actionId;
+                      const guidedRingClass = isGuidedHorizKey
+                        ? " ring-4 ring-inset ring-amber-400 animate-pulse relative z-10"
+                        : "";
 
                       if (kDef.arrow === "up") {
                         return (
@@ -6765,7 +7137,7 @@ function SimulatorContent() {
                             tabIndex={-1}
                             type="button"
                             onClick={() => handleAction(kDef.actionId)}
-                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer`}
+                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                           >
                             <div className="w-0 h-0 border-x-[7px] border-x-transparent border-b-[10px] border-b-[#16A34A] mb-0.5"></div>
                             <span className="text-[10px] font-bold text-gray-900">{kDef.key}</span>
@@ -6780,7 +7152,7 @@ function SimulatorContent() {
                             tabIndex={-1}
                             type="button"
                             onClick={() => handleAction(kDef.actionId)}
-                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer`}
+                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                           >
                             <div className="w-0 h-0 border-x-[7px] border-x-transparent border-t-[10px] border-t-[#16A34A] mb-0.5"></div>
                             <span className="text-[10px] font-bold text-gray-900">{kDef.key}</span>
@@ -6800,7 +7172,7 @@ function SimulatorContent() {
                               kDef.disabled
                                 ? "opacity-90 cursor-not-allowed"
                                 : "hover:bg-[#C10024] active:bg-[#9B001D] cursor-pointer"
-                            }`}
+                            }${guidedRingClass}`}
                           >
                             <span className="text-[11px] font-bold leading-tight">{kDef.label}</span>
                             <span className="text-[10px] font-extrabold text-[#000080]">{kDef.key}</span>
@@ -6815,7 +7187,7 @@ function SimulatorContent() {
                             tabIndex={-1}
                             type="button"
                             onClick={() => handleAction(kDef.actionId)}
-                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer`}
+                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                           >
                             <span className="text-[10px] font-bold text-gray-900 leading-tight">CSA</span>
                             <span className="text-[9px] font-bold text-gray-900 leading-none">ON/OFF</span>
@@ -6831,9 +7203,9 @@ function SimulatorContent() {
                           type="button"
                           disabled={kDef.disabled}
                           onClick={() => handleAction(kDef.actionId)}
-                          className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer`}
+                          className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                         >
-                          <span className="text-[11px] font-bold text-gray-900 leading-tight">{kDef.label}</span>
+                          <span className="text-[11px] font-bold leading-tight text-gray-900">{kDef.label}</span>
                           <span className="text-[10px] font-extrabold text-[#1D4ED8]">{kDef.key}</span>
                         </button>
                       );
@@ -6897,6 +7269,9 @@ function SimulatorContent() {
                         item.description.toUpperCase().includes("NON-MDSE");
                       const itemType = isVoidLine ? "-V" : isVatExempt ? "VE" : isNonMdse ? "NV" : state.isZeroRated ? "VZ" : "V";
                       const isLatestItem = reverseIdx === 0;
+                      const isHighlighted = selectedVoidItemId
+                        ? selectedVoidItemId === item.id
+                        : isLatestItem;
 
                       return (
                         <div
@@ -6907,12 +7282,10 @@ function SimulatorContent() {
                             }
                           }}
                           className={`grid grid-cols-12 py-1 px-1 items-center text-[11px] font-mono font-bold ${
-                            selectedVoidItemId === item.id
-                              ? "ring-2 ring-inset ring-blue-600 bg-blue-50 text-red-600"
-                              : isLatestItem
-                                ? "bg-[#9ACD32] text-red-600"
-                                : "text-red-600"
-                          } ${isVoidSkuMode ? "cursor-pointer hover:opacity-80" : ""}`}
+                            isHighlighted
+                              ? "bg-[#9ACD32] text-red-600"
+                              : "text-red-600"
+                          } ${isVoidSkuMode ? "cursor-pointer hover:bg-[#9ACD32]/40" : ""}`}
                         >
                           <span className="col-span-1 text-left">{originalIdx + 1}</span>
                           <span className="col-span-3 text-left truncate">{item.sku}</span>
@@ -6944,6 +7317,10 @@ function SimulatorContent() {
                   : kDef.variant === "red";
                 const isVoidSkuHighlight = isVoidSkuMode && kDef.key === "F7";
                 const isDisabled = kDef.disabled || isActionDisabled;
+                const isGuidedRightKey =
+                  showGuidedIndicator &&
+                  !kDef.disabled &&
+                  guidedTargetButtonActionId === kDef.actionId;
                 return (
                   <button
                     key={kDef.key}
@@ -6954,7 +7331,7 @@ function SimulatorContent() {
                       handleAction(kDef.actionId);
                     }}
                     className={
-                      "w-full flex-1 min-h-0 p-1 flex flex-col items-center justify-center border font-sans select-none shadow-sm transition-all " +
+                      "w-full flex-1 min-h-0 p-1 flex flex-col items-center justify-center border font-sans select-none shadow-sm transition-all relative " +
                       (kDef.disabled
                         ? "bg-gray-400 border-gray-500 text-gray-600 cursor-not-allowed opacity-50"
                         : isVoidSkuHighlight
@@ -6964,9 +7341,17 @@ function SimulatorContent() {
                           (isActionDisabled
                             ? "cursor-not-allowed opacity-90"
                             : "hover:bg-[#C10024] active:bg-[#9B001D]")
-                        : "bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] text-gray-900 border-gray-400")
+                        : "bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] text-gray-900 border-gray-400") +
+                      (isGuidedRightKey
+                        ? " ring-4 ring-inset ring-amber-400 animate-pulse z-10"
+                        : "")
                     }
                   >
+                    {isGuidedRightKey && (
+                      <span className="bg-amber-400 text-slate-950 text-[8px] font-black uppercase px-1 rounded leading-tight mb-0.5">
+                        Press
+                      </span>
+                    )}
                     <span className="text-[11px] font-bold leading-tight uppercase">
                       {isVoidSkuHighlight ? "Void SKU" : kDef.label}
                     </span>
@@ -7197,6 +7582,7 @@ function SimulatorContent() {
       {(isQuantityModalOpen || state.isQuantityInputActive) && (
         <QuantityModal
           initialQuantity={1}
+          guidedExpectedQty={guidedQtyCue}
           onConfirm={handleConfirmQuantity}
           onCancel={() => {
             setIsQuantityModalOpen(false);
@@ -7227,20 +7613,6 @@ function SimulatorContent() {
         />
       )}
 
-
-      {/* F2 POST VOID MODAL */}
-      {isPostVoidOpen && (
-        <PostVoidModal
-          currentOrNumber={state.transactionNumber}
-          onAuthorizeOverride={() => validateScenarioStep("CONFIRM_OVERRIDE")}
-          onConfirm={(data) => {
-            dispatch({ type: "POST_VOID_TRANSACTION", orNumber: data.orNumber, reason: data.reason });
-            setIsPostVoidOpen(false);
-            validateScenarioStep("CONFIRM_POST_VOID", data.orNumber);
-          }}
-          onCancel={() => setIsPostVoidOpen(false)}
-        />
-      )}
 
       {/* F3 PRICE CHANGE MODAL */}
       {isPriceChangeOpen && (

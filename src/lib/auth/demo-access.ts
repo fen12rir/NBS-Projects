@@ -13,6 +13,10 @@ export function setInMemoryDemoAccessEnabled(enabled: boolean): void {
 }
 
 export async function isDemoAccessEnabled(): Promise<boolean> {
+  if (process.env.NODE_ENV !== "production" && process.env.LOCAL_DEMO_MODE === "true") {
+    return true;
+  }
+
   const now = Date.now();
   if (
     globalForSettings.demoAccessEnabled !== undefined &&

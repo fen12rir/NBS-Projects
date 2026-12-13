@@ -36,7 +36,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Scan or enter 'NBS-BK-001' (Spiral Notebook) into the yellow Barcode field and press ENTER to observe how the Line Item table, green LED display, Total Qty, and Total Sales update.",
+        instruction: "Step 1: Enter 'NBS-BK-001' (Spiral Notebook) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-BK-001",
         hint: "Type NBS-BK-001 in the yellow Scan or Enter UPC box and press Enter.",
@@ -72,7 +72,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Test reverse wrap-around navigation: from the Main Screen, press F11 (PAGE UP) to jump directly to the 4th Screen.",
+        instruction: "Step 6: Press F11 (PAGE UP) to jump straight from the Main Screen to the 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up arrow button under the barcode box.",
         errorFeedback: "Press F11 (PAGE UP) on the Main Screen to jump directly to the 4th Screen."
@@ -89,7 +89,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Scan or enter 'NBS-CAL-005' (Casio Scientific Calculator) into the Barcode field and press ENTER to observe the Line Item table and green LED display update.",
+        instruction: "Step 1: Enter 'NBS-CAL-005' (Sci Calculator) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow Scan or Enter UPC box and press Enter.",
@@ -125,7 +125,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Test reverse wrap-around navigation: from the Main Screen, press F11 (PAGE UP) to jump directly to the 4th Screen.",
+        instruction: "Step 6: Press F11 (PAGE UP) to jump straight from the Main Screen to the 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up arrow button under the barcode box.",
         errorFeedback: "Press F11 (PAGE UP) on the Main Screen to jump directly to the 4th Screen."
@@ -139,7 +139,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Scan a second item 'NBS-PEN-002' (Pilot G-Tech Pen) into the Barcode field and press ENTER to observe multi-line item numbering and running Total Sales update.",
+        instruction: "Step 8: Enter 'NBS-PEN-002' (Pilot G-Tech Pen) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PEN-002",
         hint: "Type NBS-PEN-002 in the yellow Scan or Enter UPC box and press Enter.",
@@ -162,7 +162,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: You're at the terminal before the store opens. Verify the date and time on the Start of Day screen. Press TAB to select [Yes] and press ENTER (or click [Yes]).",
+        instruction: "Step 1: Verify the Date & Time, then press TAB to [Yes] and press ENTER.",
         expectedAction: "VERIFY_DATE_YES",
         hint: "Press TAB to highlight the 'Yes' button and press ENTER, or click the [Yes] button.",
         errorFeedback: "Verify the date and time by clicking [Yes] or pressing TAB then Enter."
@@ -176,7 +176,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: The browser now displays 'POS Reloader'. Press F5 (or click 'Reload Page (F5)') to reload and open the USER LOGIN screen.",
+        instruction: "Step 3: On POS Reloader, press F5 (or click Reload Page) to open User Login.",
         expectedAction: "RELOAD_POS_LOGIN",
         hint: "Press F5 on your keyboard or click 'Reload Page (F5)' to load the login page.",
         errorFeedback: "Press F5 or click to reload and open the login page."
@@ -194,14 +194,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: In the USER LOGIN window, enter your assigned POS UserName and Password sent to your email, then click [Ok] or press ENTER to sign in.",
+        instruction: "Step 1: Enter your assigned POS UserName and Password, then press ENTER to sign in.",
         expectedAction: "LOGIN_SUBMIT",
         hint: "Enter your assigned POS UserName and Password, then click [Ok] or press ENTER in the USER LOGIN dialog.",
         errorFeedback: "Enter your cashier POS credentials and click [Ok] to log in."
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: You are now logged into the sales register. Navigate to the 2nd screen where cashier logout is located. Press F5 (OPTION).",
+        instruction: "Step 2: Press F5 (OPTION) to go to the 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Press F5 on your keyboard or click F5 OPTION on the right column.",
         errorFeedback: "Press F5 to advance to the 2nd Screen."
@@ -215,7 +215,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: The LOGOUT screen appears ('Are you sure you want to LOGOUT?'). Press TAB to [Yes] and press ENTER (or click [Yes]) to safely return to the User Login screen.",
+        instruction: "Step 4: On the LOGOUT prompt, press TAB to [Yes] and press ENTER to sign out.",
         expectedAction: "CONFIRM_LOGOUT_YES",
         hint: "Click [Yes] or press TAB then ENTER to confirm logout and return to the User Login screen.",
         errorFeedback: "Confirm logout by selecting [Yes] on the Logout screen."
@@ -233,14 +233,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Check the POS Date & Time shown on the screen - it does NOT match today's actual date and time! Select [No] (press ENTER on [No] or click [No]) to report the discrepancy to the Service Desk.",
+        instruction: "Step 1: The Date & Time is wrong! Select [No] and press ENTER to report it.",
         expectedAction: "VERIFY_DATE_NO",
         hint: "Click [No] or press Enter while [No] is highlighted because the displayed POS Date & Time is incorrect.",
         errorFeedback: "The POS Date & Time is incorrect - select [No] to trigger the Service Desk alert."
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: The 'Kindly contact the Service Desk' warning appears. After IT resolves the clock, press ESC or ENTER (or click 'Back to Verification (Esc)') to return to the Date & Time check.",
+        instruction: "Step 2: Press ESC or ENTER to return to the Date & Time verification screen.",
         expectedAction: "BACK_TO_SOD_VERIFY",
         hint: "Press ESC or ENTER, or click 'Back to Verification (Esc)'.",
         errorFeedback: "Return to the Start of Day verification screen using ESC, ENTER, or the Back button."
@@ -317,7 +317,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: Lookup opens in F2 (SKU / Barcode) mode by default. Type 'NBS-BK-001' in the 'Look for:' search box and press ENTER to verify its SRP (₱45.00) and PROMO price (₱35.00).",
+        instruction: "Step 2: Type 'NBS-BK-001' in the 'Look for:' box and press ENTER to check its price.",
         expectedAction: "LOOKUP_QUERY",
         expectedData: "NBS-BK-001",
         hint: "Type NBS-BK-001 in the 'Look for:' field and press Enter.",
@@ -333,7 +333,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Type 'harvard' (or 'notebook') in the 'Look for:' search box and press ENTER to search matching items by description.",
+        instruction: "Step 4: Type 'harvard' (or 'notebook') in 'Look for:' and press ENTER to search.",
         expectedAction: "LOOKUP_QUERY",
         hint: "Type harvard in the 'Look for:' field and press Enter.",
         errorFeedback: "Type a keyword (e.g. 'harvard' or 'notebook') in 'Look for:' and press Enter."
@@ -366,7 +366,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Scan or enter 'NBS-CAL-005' (Casio Scientific Calculator, ₱420.00) into the Barcode field and press ENTER.",
+        instruction: "Step 1: Enter 'NBS-CAL-005' (Sci Calculator) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow barcode field and press Enter.",
@@ -374,35 +374,35 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: The customer is ready to pay and wants a paper bag. Press F4 (Payment) on the right function keypad to open the BONUS BUY LIST.",
+        instruction: "Step 2: Press F4 (PAYMENT) to open the Bonus Buy List.",
         expectedAction: "GO_PAYMENT",
         hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
         errorFeedback: "Press F4 (Payment) to open the Bonus Buy List."
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: On the BONUS BUY LIST, the customer requests a Bleached Paper Bag. Click the checkbox in the QUANTITY column next to a paper bag promo item to enable the [OK] button.",
+        instruction: "Step 3: Check the QUANTITY checkbox next to a Bleached Paper Bag promo item.",
         expectedAction: "CHECK_BONUS_BUY",
         hint: "Click the checkbox next to the quantity '1' in the QUANTITY column of the Bonus Buy List.",
         errorFeedback: "Check the checkbox in the QUANTITY column to select a Bonus Buy paper bag."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: With the paper bag checked, press Alt+Enter (or click [OK] Alt-Enter) and confirm [Yes] in the prompt to add the paper bag to the sale and return to the Main Screen.",
+        instruction: "Step 4: Press Alt+Enter ([OK]) and confirm [Yes] to add the paper bag.",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Click [OK] Alt-Enter at the bottom (or press Alt+Enter) and confirm [Yes].",
         errorFeedback: "Click [OK] (Alt+Enter) and confirm [Yes] to apply the selected Bonus Buy paper bag."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Back on the Main Screen (with the paper bag added), press F4 (Payment) again to continue to the 'Choose Option' loyalty prompt.",
+        instruction: "Step 5: Press F4 (PAYMENT) again to open the 'Choose Option' loyalty prompt.",
         expectedAction: "GO_PAYMENT",
         hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
         errorFeedback: "Press F4 (Payment) again to open the 'Choose Option' prompt."
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: The 'Choose Option' loyalty prompt appears. The customer has LNQR - press 3 on your keyboard (or click '3. LNQR / LNQR PLUS').",
+        instruction: "Step 6: The customer has LNQR. Press 3 (LNQR / LNQR PLUS).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 3,
         hint: "Press key 3 on your keyboard or click '3. LNQR / LNQR PLUS'.",
@@ -410,7 +410,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: The LNQR input screen appears. Scan or verify the customer QR code '20221003LN000004', press TAB to highlight [Ok], then press ENTER (or click [Ok]).",
+        instruction: "Step 7: Enter QR code '20221003LN000004', then press TAB to [Ok] and press ENTER.",
         expectedAction: "SUBMIT_LNQR",
         hint: "Press TAB to highlight [Ok] and press ENTER, or click the [Ok] button.",
         errorFeedback: "Submit the customer QR code by clicking [Ok] or pressing Enter."
@@ -424,7 +424,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: The system displays the red blinking 'Change' and connects to the LNQR Server. When the 'LNQR has been updated!' confirmation appears, press ENTER (or click [OK]) to finish.",
+        instruction: "Step 9: When 'LNQR has been updated!' appears, press ENTER (or click [OK]).",
         expectedAction: "CONFIRM_LNQR_UPDATED",
         hint: "Click [OK] or press ENTER in the confirmation popup to finish the transaction.",
         errorFeedback: "Confirm the LNQR updated dialog by pressing Enter or clicking [OK]."
@@ -465,7 +465,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Add the selected Casio Scientific Calculator ('NBS-CAL-005') directly from Lookup to the register by pressing Alt+Enter (or clicking 'CONTINUE <Alt-Enter>' / double-clicking the row).",
+        instruction: "Step 4: Press Alt+Enter (or click CONTINUE) to add 'NBS-CAL-005' to the sale.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Click CONTINUE <Alt-Enter> on the bottom bar, press Alt+Enter, or double-click the calculator row.",
@@ -473,7 +473,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Back on the Main Screen, scan the customer's second item: enter 'NBS-PAP-003' (Hard Copy A4 Bond Paper) into the Barcode field and press ENTER.",
+        instruction: "Step 5: Enter 'NBS-PAP-003' (A4 Copy Paper) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode field and press Enter.",
@@ -488,7 +488,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: The BONUS BUY LIST appears first. The customer brings their own eco-bag, so press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen without adding a paper bag.",
+        instruction: "Step 7: Customer has an eco-bag. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes].",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes]."
@@ -502,7 +502,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: The customer presents a physical Laking National Card (LNC). In the 'Choose Option' dialog, press 2 (or click '2. Laking National Card').",
+        instruction: "Step 9: Customer has a Laking National Card. Press 2 (Laking National Card).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 2,
         hint: "Press key 2 on your keyboard or click '2. Laking National Card'.",
@@ -510,14 +510,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: On the Laking National Card screen, verify the card number '1008-2024-9901' and press ENTER (or click [Ok]).",
+        instruction: "Step 10: Enter card number '1008-2024-9901', then press TAB to [Ok] and ENTER.",
         expectedAction: "SUBMIT_LNC",
         hint: "Press ENTER or click [Ok] to attach the Laking National Card.",
         errorFeedback: "Submit the Laking National Card number by clicking [Ok] or pressing Enter."
       },
       {
         stepNumber: 11,
-        instruction: "Step 11: On the Cash Payment Details screen, enter '1000' and press ENTER (or click Process Payment / Ok) to complete the assessment.",
+        instruction: "Step 11: Enter '1000' for Cash tender and press ENTER to complete the sale.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 1000,
         hint: "Type 1000 and press Enter or click Process Payment / Ok.",
@@ -563,17 +563,68 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: The customer did not fully consume their coupon and needs a new coupon issued for the unused balance. Press F6 (NON MDSE) on the Main Screen.",
-        expectedAction: "NON_MDSE",
-        hint: "Click F6 Non Mdse on the right function column or press F6.",
-        errorFeedback: "Press F6 (NON MDSE) on the Main Screen."
+        instruction: "Step 4: Customer pays with a ₱200 Sodexho GC. Press F4 (PAYMENT) first.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
+        errorFeedback: "Press F4 (PAYMENT) to proceed to payment first."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the Non-Merchandise screen, select the coupon variance/change item, verify the amount, and click [Ok] (or press ENTER) to generate the new coupon and return to the Main Screen.",
+        instruction: "Step 5: On the BONUS BUY LIST, no paper bag is needed. Press Alt+B (or click [CANCEL]) and confirm [Yes].",
+        expectedAction: "CONFIRM_BEST_BUY",
+        hint: "Press Alt+B or click [CANCEL], then confirm [Yes].",
+        errorFeedback: "Close the Bonus Buy List with Alt+B -> Yes."
+      },
+      {
+        stepNumber: 6,
+        instruction: "Step 6: Press F4 (PAYMENT) again to open the 'Choose Option' loyalty dialog.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment.",
+        errorFeedback: "Press F4 (PAYMENT) again to open the loyalty dialog."
+      },
+      {
+        stepNumber: 7,
+        instruction: "Step 7: The customer has no loyalty card. Press 1 (None) to proceed to the Payment Screen.",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 on your keyboard or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to open the Payment Screen."
+      },
+      {
+        stepNumber: 8,
+        instruction: "Step 8: On the Payment Screen, press F3 (BANK CARD) to access Sodexho payment.",
+        expectedAction: "PAY_CARD",
+        hint: "Press F3 on your keyboard or click F3 Bank Card.",
+        errorFeedback: "Press F3 (BANK CARD) on the Payment Screen."
+      },
+      {
+        stepNumber: 9,
+        instruction: "Step 9: Select 'SODEXHO' from the Card Type dropdown and press ENTER (or click [Ok]).",
+        expectedAction: "SELECT_CARD_TYPE",
+        expectedData: "SODEXHO",
+        hint: "Choose SODEXHO in the dropdown and press ENTER (or click [Ok]).",
+        errorFeedback: "Select SODEXHO as the card/voucher type and confirm."
+      },
+      {
+        stepNumber: 10,
+        instruction: "Step 10: Pick 'Without Series', enter No. '1', pick Denom '200', and press [Ok].",
+        expectedAction: "SODEXHO_VARIANCE_REQUIRED",
+        hint: "Select Without Series -> Ok, enter Sodexho Number 1, choose Denomination 200, and press Ok.",
+        errorFeedback: "Enter a ₱200 Sodexho denomination (higher than ₱175.00) and confirm to trigger the Variance prompt."
+      },
+      {
+        stepNumber: 11,
+        instruction: "Step 11: Sodexho exceeds total by ₱25.00. Press F6 (NON MDSE) on Main Screen.",
+        expectedAction: "NON_MDSE",
+        hint: "Press F6 on your keyboard or click F6 Non Mdse on the right column.",
+        errorFeedback: "Press F6 (NON MDSE) on the Main Screen."
+      },
+      {
+        stepNumber: 12,
+        instruction: "Step 12: Select 'SODEXHO VARIANCE', enter '25.00', and press ENTER.",
         expectedAction: "CONFIRM_NON_MDSE",
-        hint: "Select the coupon variance item and click [Ok] or press Enter.",
-        errorFeedback: "Confirm the Non-Merchandise coupon variance by clicking [Ok] or pressing Enter."
+        hint: "Select SODEXHO VARIANCE, enter 25.00, and press Enter (or click [Ok]).",
+        errorFeedback: "Select SODEXHO VARIANCE, enter 25.00, and confirm with Enter / [Ok]."
       }
     ]
   },
@@ -596,14 +647,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: The customer changed their mind about the pen ( remember: we only use Item Void if we punched a wrong item, punched too many, or the customer changed his/her mind). Press F7 (ITEM VOID) on the right function column.",
+        instruction: "Step 2: Customer changed their mind about the pen. Press F7 (ITEM VOID).",
         expectedAction: "ITEM_VOID",
         hint: "Click F7 Item Void on the right keypad or press F7.",
         errorFeedback: "Press F7 (ITEM VOID) to initiate line cancellation."
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: The Manager Override screen appears. In the actual store, call your Store Supervisor or Branch Manager to authorize the void. Click [Yes] (or press ENTER) to confirm the override.",
+        instruction: "Step 3: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen.",
         errorFeedback: "Click [Yes] (or press ENTER) to approve the Item Void."
@@ -618,7 +669,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Select the Pilot G-Tech Pen line item and confirm the void with Alt+Enter (or click 'Confirm Void Item <Alt+Enter>').",
+        instruction: "Step 5: Select the Pilot G-Tech Pen and press Alt+Enter to confirm the void.",
         expectedAction: "SCAN_VOID_SKU",
         expectedData: "NBS-PEN-002",
         hint: "Click the NBS-PEN-002 line item, then click Confirm Void Item <Alt+Enter> or press Alt+Enter.",
@@ -634,14 +685,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: The customer realizes they forgot their wallet and decides to cancel the entire sale. Press F8 (TRX VOID) on the right function column.",
+        instruction: "Step 7: Customer wants to cancel the whole sale. Press F8 (TRX VOID).",
         expectedAction: "TRX_VOID",
         hint: "Click F8 Trx Void on the right keypad or press F8.",
         errorFeedback: "Press F8 (TRX VOID) to cancel the entire transaction."
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Call your Store Supervisor or Branch Manager to authorize the Transaction Void on the Manager Override screen. Click [Yes] (or press ENTER).",
+        instruction: "Step 8: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen.",
         errorFeedback: "Click [Yes] (or press ENTER) to approve the Transaction Void."
@@ -665,9 +716,9 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   },
   {
     id: "scen-cash-sale-basic",
-    title: "Module 4 Assessment: Quantity Multiplier, Non-Merchandise & Cash Checkout",
-    reminder: "Reminder: Press F3 (Quantity) BEFORE scanning the item barcode so the multiplier applies automatically.",
-    description: "End-of-module practical assessment: apply the F3 quantity multiplier, scan gel pens, issue a new coupon for unused coupon balance via F6 Non-Merchandise, proceed through Bonus Buy and loyalty selection, and complete a full cash checkout.",
+    title: "Module 4 Assessment: Quantity Multiplier, Sodexho & Non-Merchandise Variance",
+    reminder: "Reminder: Press F3 (Quantity) BEFORE scanning the item barcode, then proceed to Payment -> F3 Bank Card -> Sodexho before recording F6 Non-Merchandise Variance.",
+    description: "End-of-module practical assessment: apply the F3 quantity multiplier, scan 3 gel pens, proceed through Bonus Buy and Payment to tender a ₱500 Sodexho GC, and record the ₱245.00 Sodexho Variance via F6 Non-Merchandise.",
     moduleRef: "mod-4",
     passingScore: 70,
     timeLimitSeconds: 4 * 60,
@@ -689,7 +740,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: Now enter the Pilot G-Tech Pen SKU: 'NBS-PEN-002' and press ENTER to record 3 pens.",
+        instruction: "Step 3: Now enter the Pilot G-Tech Pen SKU: 'NBS-PEN-002' and press ENTER to record 3 pens (₱255.00).",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PEN-002",
         hint: "Type 'NBS-PEN-002' and press Enter to record 3 pieces.",
@@ -697,54 +748,68 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: The customer did not fully consume their coupon and needs a new coupon for the remaining change. Press F6 (NON MDSE) on the Main Screen.",
-        expectedAction: "NON_MDSE",
-        hint: "Press F6 on your keyboard or click F6 Non Mdse on the right column.",
-        errorFeedback: "Press F6 (NON MDSE) on the Main Screen."
+        instruction: "Step 4: Customer pays with a ₱500 Sodexho GC. Press F4 (PAYMENT) first.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click 'F4 PAYMENT' on screen.",
+        errorFeedback: "Press F4 (PAYMENT) to open the payment flow first."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the Non-Merchandise screen, select the coupon variance/change item and click [Ok] (or press ENTER) to issue the new coupon and return to the Main Screen.",
-        expectedAction: "CONFIRM_NON_MDSE",
-        hint: "Select the coupon variance item and click [Ok] or press Enter.",
-        errorFeedback: "Confirm the Non-Merchandise coupon variance by clicking [Ok] or pressing Enter."
-      },
-      {
-        stepNumber: 6,
-        instruction: "Step 6: Customer is ready to pay. Press F4 (PAYMENT) to open the Payment options.",
-        expectedAction: "GO_PAYMENT",
-        hint: "Press F4 on your keyboard or click 'F4 PAYMENT' on screen.",
-        errorFeedback: "Press F4 (PAYMENT) to open the payment menu."
-      },
-      {
-        stepNumber: 7,
-        instruction: "Step 7: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
+        instruction: "Step 5: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes].",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes]."
       },
       {
-        stepNumber: 8,
-        instruction: "Step 8: Back on the Main Screen, press F4 (Payment) again to continue to the 'Choose Option' loyalty prompt.",
+        stepNumber: 6,
+        instruction: "Step 6: Back on the Main Screen, press F4 (Payment) again to continue to the 'Choose Option' loyalty prompt.",
         expectedAction: "GO_PAYMENT",
         hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
         errorFeedback: "Press F4 (Payment) again to open the 'Choose Option' prompt."
       },
       {
-        stepNumber: 9,
-        instruction: "Step 9: The customer has no loyalty card. In the 'Choose Option' prompt, press 1 on your keyboard (or click '1. None') to open the Payment Screen.",
+        stepNumber: 7,
+        instruction: "Step 7: The customer has no loyalty card. Press 1 (None) to open the Payment Screen.",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press key 1 on your keyboard or click '1. None'.",
         errorFeedback: "Select option 1 (None) to proceed to the Payment Screen."
       },
       {
+        stepNumber: 8,
+        instruction: "Step 8: On the Payment Screen, press F3 (BANK CARD) to select Sodexho payment.",
+        expectedAction: "PAY_CARD",
+        hint: "Press F3 on your keyboard or click F3 Bank Card.",
+        errorFeedback: "Press F3 (BANK CARD) on the Payment Screen."
+      },
+      {
+        stepNumber: 9,
+        instruction: "Step 9: Select 'SODEXHO' from the Card Type dropdown and press ENTER (or click [Ok]).",
+        expectedAction: "SELECT_CARD_TYPE",
+        expectedData: "SODEXHO",
+        hint: "Choose SODEXHO in the dropdown and press ENTER (or click [Ok]).",
+        errorFeedback: "Select SODEXHO as the card/voucher type and confirm."
+      },
+      {
         stepNumber: 10,
-        instruction: "Step 10: Customer hands you a 500 bill. Enter '500' and press ENTER (or click Process Payment / Ok) to confirm tender.",
-        expectedAction: "CONFIRM_TENDER",
-        expectedData: 500,
-        hint: "Type 500 and press Enter to complete the transaction.",
-        errorFeedback: "Enter 500 as the cash amount handed by the customer."
+        instruction: "Step 10: Pick 'Without Series', enter No. '1', pick Denom '500', and press [Ok].",
+        expectedAction: "SODEXHO_VARIANCE_REQUIRED",
+        hint: "Select Without Series -> Ok, enter Sodexho Number 1, choose Denomination 500, and press Ok.",
+        errorFeedback: "Enter a ₱500 Sodexho denomination (higher than ₱255.00) and confirm to trigger the Variance prompt."
+      },
+      {
+        stepNumber: 11,
+        instruction: "Step 11: Sodexho exceeds total by ₱245.00. Press F6 (NON MDSE) on Main Screen.",
+        expectedAction: "NON_MDSE",
+        hint: "Press F6 on your keyboard or click F6 Non Mdse on the right column.",
+        errorFeedback: "Press F6 (NON MDSE) on the Main Screen."
+      },
+      {
+        stepNumber: 12,
+        instruction: "Step 12: Select 'SODEXHO VARIANCE', enter '245.00', and press ENTER.",
+        expectedAction: "CONFIRM_NON_MDSE",
+        hint: "Select SODEXHO VARIANCE, enter 245.00, and press Enter (or click [Ok]).",
+        errorFeedback: "Select SODEXHO VARIANCE, enter 245.00, and confirm with Enter / [Ok]."
       }
     ]
   },
@@ -763,7 +828,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: A Senior Citizen / PWD customer presents their ID before you ring up their item. First, navigate from the Main Screen to the 2nd Screen by pressing F5 (OPTION) to apply the discount before scanning.",
+        instruction: "Step 1: Senior/PWD customer presents ID. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right column or press F5.",
         errorFeedback: "Press F5 (OPTION) to open the 2nd Screen."
@@ -777,14 +842,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: On the Transaction Discount screen, verify the customer's ID and call your Store Supervisor or Branch Manager for Manager Override. Select a discount category (e.g. PWD / Senior Citizen / LNQR Family Discount) and click [SELECT <Alt-Enter>] (or press Alt+Enter / ENTER) to apply the discount and return to the Main Screen.",
+        instruction: "Step 3: Choose a discount category (e.g. PWD / Senior) and press Alt+Enter.",
         expectedAction: "APPLY_DISCOUNT",
         hint: "Select a discount row (e.g. ZPWD or ZSEN 20%) and click [SELECT <Alt-Enter>] or press Alt+Enter / Enter.",
         errorFeedback: "Select a discount category and click [SELECT <Alt-Enter>] to apply it."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Back on the Main Screen with the discount active, scan or enter 'NBS-PAP-003' (A4 Copy Paper, ₱240.00) into the Barcode field and press ENTER. (Notice that on the Main Screen, SubTotal and Total Sales still show the gross ₱240.00 - the discount deduction will display once you proceed to Payment and on the Receipt.)",
+        instruction: "Step 4: Enter 'NBS-PAP-003' (A4 Copy Paper) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode input and press Enter.",
@@ -792,7 +857,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Next, to practice an authorized unit price override on the scanned item, press F5 (OPTION) to open the 2nd Screen.",
+        instruction: "Step 5: Next, practice a Price Change. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right column or press F5.",
         errorFeedback: "Press F5 (OPTION) to open the 2nd Screen."
@@ -806,14 +871,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Call your Store Supervisor or Branch Manager to authorize the price override. Enter the Supervisor PIN ('9999' or '1234') and click 'Authorize (Enter)'.",
+        instruction: "Step 7: Enter Supervisor PIN ('9999' or '1234') and press ENTER to authorize.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Type 9999 in the Supervisor PIN box and press Enter.",
         errorFeedback: "Enter the Supervisor PIN (9999) and authorize the Price Change."
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Verify or enter the adjusted unit price and click 'Apply Price Change (Enter)' (which returns you to the Main Screen).",
+        instruction: "Step 8: Enter the adjusted unit price and press ENTER to apply Price Change.",
         expectedAction: "CONFIRM_PRICE_CHANGE",
         hint: "Click 'Apply Price Change (Enter)' or press Enter to confirm.",
         errorFeedback: "Confirm the adjusted unit price in the Price Change dialog."
@@ -839,7 +904,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 2,
-        instruction: "Step 2: The customer forgot their wallet at another counter. Suspend the transaction by pressing F9 (SUSPEND) on the Main Screen.",
+        instruction: "Step 2: Customer needs to pause. Press F9 (SUSPEND) to hold the transaction.",
         expectedAction: "SUSPEND",
         hint: "Click F9 Suspend on the right keypad or press F9.",
         errorFeedback: "Press F9 (SUSPEND) on the Main Screen."
@@ -867,7 +932,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Authorize the No Sale drawer open by clicking [Yes] (or pressing ENTER) on the Manager Override screen (returning to the Main Screen).",
+        instruction: "Step 6: Press ENTER on [Yes] in Manager Override to open the cash drawer.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to authorize No Sale.",
         errorFeedback: "Click [Yes] (or press ENTER) on the Manager Override screen to authorize No Sale."
@@ -888,14 +953,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: Call your Store Supervisor or Branch Manager to authorize access to the Recall screen by clicking [Yes] (or pressing ENTER) on the Manager Override screen.",
+        instruction: "Step 9: Press ENTER on [Yes] in Manager Override to open Recall.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to open the Recall buffer.",
         errorFeedback: "Click [Yes] (or press ENTER) on the Manager Override screen to continue to Recall."
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: In the Recall Transaction Buffer window, select the suspended transaction and click [Recall (Enter)] (or press ENTER) to restore it to the Main Screen.",
+        instruction: "Step 10: Select the suspended transaction and press ENTER to recall it.",
         expectedAction: "CONFIRM_RECALL",
         hint: "Click [Recall (Enter)] or press ENTER to restore the suspended transaction.",
         errorFeedback: "Click [Recall (Enter)] or press ENTER to recall the suspended transaction."
@@ -913,7 +978,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: A Senior Citizen customer presents their ID before you scan their calculator. First, navigate from the Main Screen to the 2nd Screen by pressing F5 (OPTION) to apply the discount before scanning.",
+        instruction: "Step 1: Senior Citizen presents ID. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right keypad or press F5.",
         errorFeedback: "Press F5 (OPTION) to navigate to the 2nd Screen."
@@ -927,14 +992,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: On the Transaction Discount screen, select Senior Citizen Discount (ZSEN, 20%) and click [SELECT <Alt-Enter>] (or press Alt+Enter / ENTER) to return to the Main Screen.",
+        instruction: "Step 3: Select Senior Citizen Discount (ZSEN, 20%) and press Alt+Enter.",
         expectedAction: "APPLY_DISCOUNT",
         hint: "Select Senior Citizen Discount (ZSEN, 20%) and click [SELECT <Alt-Enter>] or press Alt+Enter / Enter.",
         errorFeedback: "Select a discount and click [SELECT <Alt-Enter>] to apply it."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Back on the Main Screen with the discount applied, scan 'NBS-CAL-005' (Casio Scientific Calculator, ₱420.00) into the Barcode field and press ENTER. (Note: The Main Screen keeps showing the gross ₱420.00; the discount only shows on the Payment Screen and Receipt.)",
+        instruction: "Step 4: Enter 'NBS-CAL-005' (Sci Calculator) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 into the barcode field and press Enter.",
@@ -942,7 +1007,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Put the transaction on hold while the customer grabs another item: press F9 (SUSPEND). (Suspending or voiding a transaction also resets any active discount on the register so it does not carry over to the next customer.)",
+        instruction: "Step 5: Customer grabs another item. Press F9 (SUSPEND) to hold the sale.",
         expectedAction: "SUSPEND",
         hint: "Click F9 Suspend on the Main Screen.",
         errorFeedback: "Press F9 (SUSPEND) to hold the transaction."
@@ -977,7 +1042,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: In the Recall Transaction Buffer window, select the suspended transaction and click [Recall (Enter)] (or press ENTER) to restore it to the Main Screen.",
+        instruction: "Step 10: Select the suspended transaction and press ENTER to recall it.",
         expectedAction: "CONFIRM_RECALL",
         hint: "Click [Recall (Enter)] or press ENTER to restore the transaction.",
         errorFeedback: "Click [Recall (Enter)] or press ENTER to recall the transaction."
@@ -1090,7 +1155,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: In the REGISTER CLEARING prompt ('Are you sure you want to clear all totals?'), press ENTER on [Yes] (or click [Yes]).",
+        instruction: "Step 10: On REGISTER CLEARING, press ENTER on [Yes] to clear terminal totals.",
         expectedAction: "CONFIRM_Z_CLEARING",
         hint: "Click [Yes] or press Enter in the Register Clearing prompt.",
         errorFeedback: "Confirm [Yes] in the Register Clearing dialog."
@@ -1129,35 +1194,35 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: On the 3rd Screen, a receipt that was already paid and printed earlier in the shift needs to be cancelled and re-rung. Initiate a same-day receipt cancellation by pressing F2 (POST VOID).",
+        instruction: "Step 3: Cancel a paid same-day receipt. Press F2 (POST VOID) on 3rd Screen.",
         expectedAction: "POST_VOID",
         hint: "Click F2 Post Void at the top of the 3rd Screen function column.",
         errorFeedback: "Press F2 (POST VOID) on the 3rd Screen."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Call your Store Supervisor or Branch Manager to inspect the printed receipt and enter the supervisor PIN ('9999' or '1234'), then click [Authorize (Enter)] to approve the Post Void.",
+        instruction: "Step 4: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
-        hint: "Enter the supervisor PIN (9999 or 1234) and click [Authorize (Enter)].",
-        errorFeedback: "Enter and authorize with the supervisor PIN (9999 or 1234)."
+        hint: "Press ENTER or select [Yes] in the Manager Override screen.",
+        errorFeedback: "Authorize the Manager Override screen to open POST VOID."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the Post Void screen, verify the OR number and reason, then click [Yes, Void Transaction (Alt+Enter)] (or press ENTER).",
+        instruction: "Step 5: Select the OR, press Alt+Enter, pick a Reason, and confirm [Yes].",
         expectedAction: "CONFIRM_POST_VOID",
-        hint: "Click [Yes, Void Transaction (Alt+Enter)] or press ENTER in the Post Void dialog.",
-        errorFeedback: "Click [Yes, Void Transaction (Alt+Enter)] to confirm the Post Void."
+        hint: "Press Alt+Enter on the highlighted OR, select a Reason, and press Yes.",
+        errorFeedback: "Select the OR (Alt+Enter), pick a Reason, and confirm Yes to complete Post Void."
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Now run Sales Data Verification on the 3rd Screen by pressing F10 (SDV) to verify that Header, Detail, and PayDetail counts tally.",
+        instruction: "Step 6: Press F10 (SDV) on 3rd Screen to check Sales Data Verification.",
         expectedAction: "SDV_CHECK",
         hint: "Click F10 SDV at the bottom of the 3rd Screen function keypad.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen to verify database tallies."
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Confirm that Saleshdr, Salesdtl, and Paydtl tally with no missing OR, then click 'CANCEL <Alt-B>' (or press ESC) to close SDV.",
+        instruction: "Step 7: Confirm all 3 tables tally, then press ESC (or click CANCEL).",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> on the green bottom bar or press ESC.",
         errorFeedback: "Click CANCEL <Alt-B> or press ESC to close the SDV screen."
@@ -1203,7 +1268,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Before closing the terminal, a completed receipt must be post-voided. Press F2 (POST VOID) on the 3rd Screen.",
+        instruction: "Step 5: Post-void a completed receipt first. Press F2 (POST VOID) on 3rd Screen.",
         expectedAction: "POST_VOID",
         hint: "Click F2 Post Void at the top of the 3rd Screen function column.",
         errorFeedback: "Press F2 (POST VOID) on the 3rd Screen."
@@ -1217,21 +1282,21 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: On the Post Void screen, verify the OR number and reason, then click [Yes, Void Transaction (Alt+Enter)] (or press ENTER).",
+        instruction: "Step 7: Select the OR, press Alt+Enter, choose a reason, and confirm [Yes].",
         expectedAction: "CONFIRM_POST_VOID",
         hint: "Click [Yes, Void Transaction (Alt+Enter)] or press ENTER in the Post Void dialog.",
         errorFeedback: "Click [Yes, Void Transaction (Alt+Enter)] to confirm the Post Void."
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Run a Sales Data Verification check first to confirm all tables tally before printing readings. Press F10 (SDV).",
+        instruction: "Step 8: Press F10 (SDV) to verify all sales tables tally before readings.",
         expectedAction: "SDV_CHECK",
         hint: "Click F10 SDV on the 3rd Screen function keypad.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen."
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: After verifying that Sales Header, Detail, and Pay Detail tally, click 'CANCEL <Alt-B>' (or press ESC) to return to the 3rd Screen.",
+        instruction: "Step 9: Confirm all tables tally, then press ESC to return to 3rd Screen.",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> on the green bottom bar or press ESC.",
         errorFeedback: "Close SDV using CANCEL <Alt-B> or ESC."
@@ -1315,14 +1380,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the Transaction Comment screen, copy the customer's Company Name ('PRIME HOLDINGS INC.'), TIN ('123-456-789-000'), and Address ('150 PIONEER ST. MANDALUYONG CITY') from the Customer TIN / Billing Slip card shown beside the POS (or click [Use Details] / [Auto-fill from Customer Card]), then click [Ok] (or press ENTER) to return to the Main Screen.",
+        instruction: "Step 5: Enter Company Name, TIN, and Address (or click Auto-Fill), then press [Ok].",
         expectedAction: "SAVE_TRX_COMMENT",
         hint: "Copy the details from the Customer TIN / Billing Slip card on the right (or click Use Details), then click [Ok] or press ENTER.",
         errorFeedback: "Click [Ok] (or press ENTER) to save the transaction comment."
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Back on the Main Screen, use the reverse page shortcut by pressing F11 (PAGE UP) to jump directly to the 4th Screen.",
+        instruction: "Step 6: Press F11 (PAGE UP) to jump directly to the 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up button under the barcode box.",
         errorFeedback: "Press F11 (PAGE UP) to jump directly to the 4th Screen."
@@ -1336,7 +1401,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: On the NON SALES screen, verify 'LNQR EGC' is selected, enter '500' in Enter Price, press TAB to [Ok] and press ENTER, then in the 'Unnamed' pop-up ('The amount to be loaded is P500. Are you sure you want to proceed?') press TAB to [Ok] and press ENTER (or click [Ok]).",
+        instruction: "Step 8: On NON SALES, enter '500' for LNQR EGC, press [Ok], then confirm [Ok].",
         expectedAction: "CONFIRM_NON_SALES",
         hint: "Enter 500 in Enter Price, click [Ok], and click [Ok] in the confirmation pop-up.",
         errorFeedback: "Confirm the P500 LNQR EGC load in the NON SALES screen and confirmation pop-up."
@@ -1375,21 +1440,21 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: First, let's practice an Item Return (F8). On the 4th Screen, initiate a customer item return by pressing F8 (RETURN).",
+        instruction: "Step 4: Practice an Item Return. Press F8 (RETURN) on the 4th Screen.",
         expectedAction: "RETURN_EXCHANGE",
         hint: "Click F8 Return on the 4th Screen keypad.",
         errorFeedback: "Press F8 (RETURN) on the 4th Screen."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: In SELECT STORE, choose 'Own Store' and click [Continue] (or press Alt+Enter), call your Store Supervisor / Branch Manager and click [Yes] (or press ENTER) on MANAGER OVERRIDE, then verify the reason and ORNO on ITEM RETURN and click [Ok] (or press Alt+Enter / ENTER).",
+        instruction: "Step 5: Pick 'Own Store' -> Override [Yes] -> verify ORNO and press [Ok].",
         expectedAction: "CONFIRM_RETURN",
         hint: "Select 'Own Store' -> [Continue], click [Yes] on Manager Override, then click [Ok] on the ITEM RETURN dialog.",
         errorFeedback: "Complete Store Selection, Manager Override [Yes], and click [Ok] on ITEM RETURN."
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Back on the Main Screen (notice the red 'Enter Refund UPC' label), scan or enter the returned item SKU 'NBS-BK-001' and press ENTER to post the negative return line.",
+        instruction: "Step 6: Enter returned item 'NBS-BK-001' in the Barcode box and press ENTER.",
         expectedAction: "SCAN_REFUND_SKU",
         expectedData: "NBS-BK-001",
         hint: "Type NBS-BK-001 in the yellow 'Enter Refund UPC' box and press Enter.",
@@ -1397,7 +1462,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Next, let's practice a Cash Refund (F10). From the Main Screen, press F11 (PAGE UP) to jump directly back to the 4th Screen.",
+        instruction: "Step 7: Next, practice a Cash Refund. Press F11 (PAGE UP) to open 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up arrow button under the barcode box.",
         errorFeedback: "Press F11 (PAGE UP) to jump directly to the 4th Screen."
@@ -1411,49 +1476,49 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: Call your Store Supervisor or Branch Manager to authorize the refund by clicking [Yes] (or pressing ENTER) on the Manager Override screen.",
+        instruction: "Step 9: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen for Refund.",
         errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen to authorize the refund."
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: On the ITEM REFUND screen, verify the original ORNO and click [Ok] (or press Alt+Enter / ENTER) to continue to the refund confirmation screen.",
+        instruction: "Step 10: Verify the original ORNO on ITEM REFUND and press ENTER ([Ok]).",
         expectedAction: "REFUND_ORNO",
         hint: "Verify the ORNO in the Refund form and click [Ok] or press Alt+Enter.",
         errorFeedback: "Verify the ORNO and click [Ok] to continue to the refund confirmation screen."
       },
       {
         stepNumber: 11,
-        instruction: "Step 11: On the CONFIRM REFUND screen, verify the Refund Reason and ORNO, then click [Yes] (or press ENTER) to complete the refund and return to the Main Screen.",
+        instruction: "Step 11: Verify Refund Reason and ORNO, then press ENTER on [Yes] to confirm.",
         expectedAction: "CONFIRM_REFUND",
         hint: "Click [Yes] or press ENTER on the Confirm Refund dialog.",
         errorFeedback: "Click [Yes] (or press ENTER) to confirm the refund."
       },
       {
         stepNumber: 12,
-        instruction: "Step 12: Finally, let's practice a Zero-Rated Sale (F7) - used in the store when a foreigner on vacation here in the Philippines is entitled to Zero VAT. Back on the Main Screen, press F11 (PAGE UP) to jump directly back to the 4th Screen.",
+        instruction: "Step 12: Next, practice Zero-Rated Sale. Press F11 (PAGE UP) to open 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up arrow button.",
         errorFeedback: "Press F11 (PAGE UP) to return to the 4th Screen."
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: On the 4th Screen, press F7 (ZERO RATED) to apply Zero VAT (0% VAT) for the foreign tourist / tax-exempt customer.",
+        instruction: "Step 13: Press F7 (ZERO RATED) on 4th Screen for 0% VAT exemption.",
         expectedAction: "ZERO_RATED",
         hint: "Click F7 Zero Rated on the 4th Screen keypad.",
         errorFeedback: "Press F7 (ZERO RATED) on the 4th Screen."
       },
       {
         stepNumber: 14,
-        instruction: "Step 14: Call your Store Supervisor or Branch Manager and click [Yes] (or press ENTER) on the Manager Override screen to authorize Zero Rated (which applies VAT exemption and returns to the Main Screen).",
+        instruction: "Step 14: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to apply Zero Rated.",
         errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen to authorize Zero Rated."
       },
       {
         stepNumber: 15,
-        instruction: "Step 15: Back on the Main Screen (notice the blue 'ZERO' badge in Total Sales), scan or enter 'NBS-CAL-005' (Casio Scientific Calculator) and press ENTER to record the Zero-Rated item (Type 'VZ').",
+        instruction: "Step 15: Enter 'NBS-CAL-005' (Sci Calculator) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow barcode input and press Enter.",
@@ -1471,7 +1536,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Go to the 4th page of the POS. First, press F5 (OPTION) on the Main Screen to advance to the 2nd Screen (or press F11 Page Up to jump directly).",
+        instruction: "Step 1: Go to the 4th Screen. Press F5 (OPTION) to move to 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right column or press F5.",
         errorFeedback: "Press F5 (OPTION) to advance toward the 4th Screen."
@@ -1499,7 +1564,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the NON SALES screen, select 'LNQR EGC' under Select Charge, enter '500' in Enter Price, press TAB to [Ok] and press ENTER, then in the pop-up ('The amount to be loaded is P500. Are you sure you want to proceed?') press TAB to [Ok] and press ENTER (or click [Ok]).",
+        instruction: "Step 5: On NON SALES, select 'LNQR EGC', enter '500', press [Ok], then confirm [Ok].",
         expectedAction: "CONFIRM_NON_SALES",
         expectedData: 500,
         hint: "Ensure 'LNQR EGC' and '500' are entered, click [Ok], then click [Ok] in the confirmation pop-up.",
@@ -1507,14 +1572,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Back on the Main Screen (with '1 | S400000001352 | LNQR EGC | 500.00 | VE' posted), press F4 (PAYMENT) to proceed to payment.",
+        instruction: "Step 6: LNQR EGC (500.00) is posted. Press F4 (PAYMENT) to proceed.",
         expectedAction: "GO_PAYMENT",
         hint: "Click F4 Payment on the right column or press F4.",
         errorFeedback: "Press F4 (PAYMENT) to proceed to payment."
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: On the Cash Payment Details screen (Acknowledgement Receipt), verify or enter '500' in Enter Amount and press ENTER (or click [Ok]) to complete the eGC Reloading transaction.",
+        instruction: "Step 7: Enter '500' for Cash tender and press ENTER to complete eGC Reload.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 500,
         hint: "Verify 500 in Enter Amount and press Enter or click [Ok].",
@@ -1561,7 +1626,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: On the Transaction Comment screen, enter the corporate billing information from the Customer TIN / Billing Slip card beside the POS (or click [Use Details] / [Auto-fill from Customer Card]) and click [Ok] (or press ENTER) to return to the Main Screen.",
+        instruction: "Step 5: Enter corporate billing details (or click Auto-Fill), then press [Ok].",
         expectedAction: "SAVE_TRX_COMMENT",
         hint: "Click [Use Details] on the Customer TIN / Billing Slip card (or type the details), then click [Ok] or press ENTER.",
         errorFeedback: "Click [Ok] (or press ENTER) to save the transaction comment."
@@ -1575,14 +1640,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Apply VAT Zero-Rating (used when a foreigner on vacation in the Philippines or a tax-exempt buyer is entitled to Zero VAT) by pressing F7 (ZERO RATED) on the 4th Screen.",
+        instruction: "Step 7: Press F7 (ZERO RATED) on 4th Screen to apply 0% VAT exemption.",
         expectedAction: "ZERO_RATED",
         hint: "Click F7 Zero Rated on the 4th Screen.",
         errorFeedback: "Press F7 (ZERO RATED) on the 4th Screen."
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Click [Yes] (or press ENTER) on the Manager Override screen to authorize Zero Rated (which applies Zero Rated and returns to the Main Screen).",
+        instruction: "Step 8: Press ENTER on [Yes] in Manager Override to authorize Zero Rated.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to apply Zero Rated.",
         errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen to authorize Zero Rated."
@@ -1617,7 +1682,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: Review the refund confirmation screen and receipt, then confirm the refund (which completes the refund and returns to the Main Screen).",
+        instruction: "Step 13: Review the refund details and press ENTER on [Yes] to confirm.",
         expectedAction: "CONFIRM_REFUND",
         hint: "Review the displayed receipt and click Yes or press Enter to confirm the refund.",
         errorFeedback: "Review the refund receipt and confirm the refund."
@@ -1654,7 +1719,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
+        instruction: "Step 3: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes].",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes]."
@@ -1668,7 +1733,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: The customer has no loyalty card. Select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        instruction: "Step 5: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press 1 on your keyboard or click '1. None'.",
@@ -1676,7 +1741,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Notice F2 Cash is already selected by default! Enter cash tender amount '250' and press ENTER (or click Process Payment / Ok) to complete the transaction.",
+        instruction: "Step 6: F2 Cash is active. Enter '250' and press ENTER to complete the sale.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 250,
         hint: "Type 250 and press Enter.",
@@ -1695,7 +1760,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Customer 1 buys Color Pencils. Scan or enter barcode 'NBS-ART-004' (Faber-Castell Color Pencils, ₱180.00) and press ENTER.",
+        instruction: "Step 1: Customer 1 buys Color Pencils. Enter 'NBS-ART-004' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-ART-004",
         hint: "Type NBS-ART-004 into the barcode box and press Enter.",
@@ -1710,7 +1775,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
+        instruction: "Step 3: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes].",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes]."
@@ -1724,7 +1789,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: Customer 1 has no loyalty card. Select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        instruction: "Step 5: Customer 1 has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press 1 on your keyboard or click '1. None'.",
@@ -1747,14 +1812,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: On the 'Please Swipe Credit Card' screen, enter 16 zeros ('0000000000000000') per store procedure (or click [Fill 16 Zeros]) and press Enter (or click [Ok]).",
+        instruction: "Step 8: Enter 16 zeros ('0000000000000000') or click [Fill 16 Zeros], then ENTER.",
         expectedAction: "SWIPE_CARD",
         hint: "Enter 16 zeros (0000000000000000) in the Swipe Card field and press Enter or click [Ok].",
         errorFeedback: "Enter 16 zeros (0000000000000000) in the Swipe Card field to continue."
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: On Card Payment Details, press 'H' then 'X' for Card Holder (so 'X' appears), select the Card Terminal/Hypercom ('BDO' for Credit/Sale, 'BDO EPS' for Debit, or 'METROBANK'), verify Valid Until (today's transaction date), enter the Authorization Code and Sales Slip No. from the terminal slip, then press Ok to finalize Customer 1's PHP 180.00 payment.",
+        instruction: "Step 9: Fill Card Holder ('H'->'X'), Amount, Auth Code & Slip No., then press Ok.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 180,
         hint: "Press H then X for Card Holder, select BDO / BDO EPS / METROBANK, verify the terminal slip details, and press Ok (or Enter).",
@@ -1762,7 +1827,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: Customer 2 approaches to pay via GCash! Scan or enter 'NBS-CAL-005' (Casio Scientific Calculator, ₱420.00) and press ENTER.",
+        instruction: "Step 10: Customer 2 pays via GCash. Enter 'NBS-CAL-005' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow barcode box and press Enter.",
@@ -1814,7 +1879,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 17,
-        instruction: "Step 17: On the GCASH Payment Details screen, verify Amount ('420.00'), enter Reference No. 'GC88492019' from the GCash terminal on the right (or click [Use Ref] / [Auto-fill Reference]), then click [Ok] (or press Enter) to complete the e-wallet checkout.",
+        instruction: "Step 17: Enter Amount '420.00' and Ref No. 'GC88492019', then press [Ok].",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 420,
         hint: "Enter GCash Reference No. 'GC88492019' (or click Use Ref) and click [Ok] or press Enter.",
@@ -1832,7 +1897,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Customer 1 buys a calculator and wants to redeem Sulit Coins. Scan 'NBS-CAL-005' (Casio Scientific Calculator, ₱420.00) and press ENTER.",
+        instruction: "Step 1: Customer 1 redeems Sulit Coins. Enter 'NBS-CAL-005' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow barcode box and press Enter.",
@@ -1861,7 +1926,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: The customer has LNQR! Select option 3 (LNQR / LNQR PLUS) by pressing 3 on your keyboard (or clicking '3. LNQR / LNQR PLUS').",
+        instruction: "Step 5: Customer has LNQR. Press 3 (3. LNQR / LNQR PLUS).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 3,
         hint: "Press 3 on your keyboard or click '3. LNQR / LNQR PLUS'.",
@@ -1869,7 +1934,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: On the LNQR scan screen, scan or verify the customer QR code '20221003LN000004', then press ENTER (or click [Ok]).",
+        instruction: "Step 6: Enter Customer QR '20221003LN000004', then press TAB to [Ok] and ENTER.",
         expectedAction: "SUBMIT_LNQR",
         expectedData: "20221003LN000004",
         hint: "Verify customer QR code '20221003LN000004' and press Enter or click [Ok].",
@@ -1892,7 +1957,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: On the LNQR Sulit Coins Payment Details screen, verify or enter '29.00' in Enter Amount and the customer QR code ('20221003LN000004'), then click [Ok] (or press Enter) to deduct ₱29.00.",
+        instruction: "Step 9: Enter Amount '29.00' and QR '20221003LN000004', then press [Ok].",
         expectedAction: "REDEEM_SULIT_COINS",
         expectedData: 29,
         hint: "Verify Enter Amount is 29.00 and QR code is 20221003LN000004, then click [Ok].",
@@ -1900,21 +1965,21 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 10,
-        instruction: "Step 10: The POS switches to Cash Payment Details for the remaining ₱391.00 balance. Verify or enter '3000.00' (or '500') and press ENTER (or click [Ok]).",
+        instruction: "Step 10: For the ₱391.00 Cash balance, enter '3000.00' (or '500') and press ENTER.",
         expectedAction: "SUBMIT_CASH_TENDER",
         hint: "Press Enter or click [Ok] on the Cash Payment Details screen to tender the remaining balance.",
         errorFeedback: "Submit the cash tender for the remaining balance."
       },
       {
         stepNumber: 11,
-        instruction: "Step 11: When the 'LNQR has been updated!' confirmation dialog appears, press ENTER (or click [OK]) to finish Customer 1's transaction.",
+        instruction: "Step 11: When 'LNQR has been updated!' appears, press ENTER (or click [OK]).",
         expectedAction: "CONFIRM_LNQR_UPDATED",
         hint: "Click [OK] or press Enter in the 'LNQR has been updated!' popup.",
         errorFeedback: "Confirm the LNQR updated dialog by clicking [OK] or pressing Enter."
       },
       {
         stepNumber: 12,
-        instruction: "Step 12: Customer 2 approaches with an NBS Gift Card! Scan or enter 'NBS-PAP-003' (A4 Copy Paper, ₱240.00) and press ENTER.",
+        instruction: "Step 12: Customer 2 uses an NBS Gift Card. Enter 'NBS-PAP-003' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode box and press Enter.",
@@ -1966,7 +2031,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 19,
-        instruction: "Step 19: On the NBS GIFTCARD Payment Details screen, verify the Voucher Amount ('240.00'), enter Voucher Code '000044505' from the NBS Gift Card shown on the right, and click [Ok] (or press Enter) to complete Lesson 8-3.",
+        instruction: "Step 19: Enter Amount '240.00' and Voucher Code '000044505', then press [Ok].",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 240,
         hint: "Enter Voucher Code '000044505' from the NBS Gift Card (or click Use Code) and click [Ok] or press Enter.",
@@ -1984,7 +2049,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: Customer 1 presents a Sodexo / NBS Gift Certificate. Scan 'NBS-PAP-003' (A4 Copy Paper, ₱240.00) and press ENTER.",
+        instruction: "Step 1: Customer 1 uses a Gift Certificate. Enter 'NBS-PAP-003' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode box and press Enter.",
@@ -2028,7 +2093,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: In Gift Certificate Details, verify GC Number and Amount ('240.00'), then click [Process Payment (Enter)] or [Ok] (or press ENTER) to complete Customer 1's sale.",
+        instruction: "Step 7: Enter GC Number and Amount '240.00', then press ENTER to complete.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 240,
         hint: "Verify Amount '240.00' and click [Process Payment (Enter)] or [Ok] (or press Enter).",
@@ -2036,7 +2101,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: Customer 2 presents a Promo Coupon! Scan or enter 'NBS-PEN-002' (Pilot G-Tech Pen, ₱85.00) and press ENTER.",
+        instruction: "Step 8: Customer 2 uses a Promo Coupon. Enter 'NBS-PEN-002' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PEN-002",
         hint: "Type NBS-PEN-002 in the yellow barcode box and press Enter.",
@@ -2080,14 +2145,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 14,
-        instruction: "Step 14: Under Coupon Type ('Select Coupon Type'), choose 'Without Series' (or 'With Series') from the dropdown or click [Ok].",
+        instruction: "Step 14: Select 'Without Series' (or 'With Series') and press [Ok].",
         expectedAction: "SELECT_COUPON_MODE",
         hint: "Select 'Without Series' in the Select Coupon Type dropdown or click [Ok].",
         errorFeedback: "Select a Coupon Type ('Without Series' or 'With Series') or click [Ok]."
       },
       {
         stepNumber: 15,
-        instruction: "Step 15: In Coupon Details, verify Coupon Denomination / Avail Amount ('85.00') and click [Process Payment (Enter)] or [Ok] (or press ENTER) to complete Customer 2's coupon checkout.",
+        instruction: "Step 15: Enter Coupon Amount '85.00' and press ENTER to complete checkout.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 85,
         hint: "Click [Process Payment (Enter)] or [Ok] (or press Enter) to confirm the Coupon tender.",
@@ -2095,7 +2160,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 16,
-        instruction: "Step 16: Customer 3 presents a store Credit Memo from a prior return! Scan 'NBS-ART-004' (Faber-Castell Color Pencils, ₱180.00) and press ENTER.",
+        instruction: "Step 16: Customer 3 uses a Credit Memo. Enter 'NBS-ART-004' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-ART-004",
         hint: "Type NBS-ART-004 in the yellow barcode box and press Enter.",
@@ -2139,7 +2204,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 22,
-        instruction: "Step 22: In Credit Memo Details, verify Credit Memo ('CM-2026-0041') and Amount ('180.00'), then click [Process Payment (Enter)] or [Ok] (or press ENTER) to complete Lesson 8-4.",
+        instruction: "Step 22: Enter Credit Memo 'CM-2026-0041' and Amount '180.00', then press ENTER.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 180,
         hint: "Verify Amount '180.00' and click [Process Payment (Enter)] or [Ok] (or press Enter).",
@@ -2196,7 +2261,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen.",
+        instruction: "Step 6: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes].",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes]."
@@ -2210,7 +2275,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 8,
-        instruction: "Step 8: In the 'Choose Option' dialog, select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        instruction: "Step 8: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press 1 on your keyboard or click '1. None'.",
@@ -2233,14 +2298,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 11,
-        instruction: "Step 11: On 'Please Swipe Credit Card', enter 16 zeros ('0000000000000000') per store procedure (or click [Fill 16 Zeros]) and press Enter (or click [Ok]).",
+        instruction: "Step 11: Enter 16 zeros ('0000000000000000') or click [Fill 16 Zeros], then ENTER.",
         expectedAction: "SWIPE_CARD",
         hint: "Enter 16 zeros (0000000000000000) in the Swipe Card field and press Enter or click [Ok].",
         errorFeedback: "Enter 16 zeros (0000000000000000) in the Swipe Card field to continue."
       },
       {
         stepNumber: 12,
-        instruction: "Step 12: On Card Payment Details, press 'H' then 'X' for Card Holder, verify Card Terminal/Hypercom ('BDO' for Credit/Sale, 'BDO EPS' for Debit, or 'METROBANK') and Valid Until (transaction date), copy the terminal invoice and authorization code details, and press Ok to finalize Customer 1's PHP 1,080.00 payment.",
+        instruction: "Step 12: Fill Card Holder ('H'->'X'), Amount, Auth Code & Slip No., then press Ok.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 1080,
         hint: "Press H then X for Card Holder, review the terminal slip details, and press Ok.",
@@ -2248,7 +2313,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: Customer 2 approaches with a Gift Certificate! Scan or enter 'NBS-ART-004' (Faber-Castell Color Pencils, ₱180.00) and press ENTER.",
+        instruction: "Step 13: Customer 2 uses a Gift Certificate. Enter 'NBS-ART-004' and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-ART-004",
         hint: "Type NBS-ART-004 into the barcode box and press Enter.",
@@ -2292,7 +2357,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 19,
-        instruction: "Step 19: In Gift Certificate Details, verify GC Number and Amount ('180.00'), then click [Process Payment (Enter)] or [Ok] (or press ENTER) to complete the Module 8 Assessment!",
+        instruction: "Step 19: Enter GC Number and Amount '180.00', then press ENTER to finish!",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 180,
         hint: "Verify Amount '180.00' and click [Process Payment (Enter)] or [Ok] (or press Enter).",
@@ -2315,7 +2380,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
     steps: [
       {
         stepNumber: 1,
-        instruction: "Step 1: A Senior Citizen customer presents their ID before checkout. Press F5 (OPTION) to go to the 2nd Screen and apply the discount FIRST before scanning items.",
+        instruction: "Step 1: Senior Citizen presents ID. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right keypad or press F5.",
         errorFeedback: "Press F5 (OPTION) to navigate to the 2nd Screen."
@@ -2329,14 +2394,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: Select Senior Citizen Discount (ZSEN, 20%) and click [SELECT <Alt-Enter>] (or press Alt+Enter / ENTER) to return to the Main Screen.",
+        instruction: "Step 3: Select Senior Citizen Discount (ZSEN, 20%) and press Alt+Enter.",
         expectedAction: "APPLY_DISCOUNT",
         hint: "Select Senior Citizen Discount (ZSEN, 20%) and press Alt+Enter / Enter.",
         errorFeedback: "Select a discount and click [SELECT <Alt-Enter>] to apply it."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Back on the Main Screen with the discount active, scan or enter 'NBS-ART-004' (Faber-Castell Color Pencils) and press ENTER.",
+        instruction: "Step 4: Enter 'NBS-ART-004' (Color Pencils) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-ART-004",
         hint: "Type NBS-ART-004 into the barcode box and press Enter.",
@@ -2373,7 +2438,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: Notice the 20% Senior Citizen discount is now applied on the Payment Screen! Enter cash tender '200' and press ENTER (or click [Ok]) to complete the sale.",
+        instruction: "Step 9: Enter '200' for Cash tender and press ENTER to complete the sale.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 200,
         hint: "Type 200 in the Cash Amount field and press Enter.",
@@ -2402,7 +2467,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: Confirm that Saleshdr, Salesdtl, and Paydtl all show 'Tally', then press ESC (or click CANCEL <Alt-B>) to complete the Final Review!",
+        instruction: "Step 13: Confirm all 3 tables show 'Tally', then press ESC to finish!",
         expectedAction: "CLOSE_SDV",
         hint: "Press ESC or click CANCEL <Alt-B> to close SDV.",
         errorFeedback: "Close SDV with ESC or CANCEL <Alt-B>."
@@ -2502,7 +2567,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 12,
-        instruction: "Step 12: Select the Pilot G-Tech Pen line item and confirm the void with Alt+Enter (or click 'Confirm Void Item <Alt+Enter>').",
+        instruction: "Step 12: Select the Pilot G-Tech Pen and press Alt+Enter to confirm the void.",
         expectedAction: "SCAN_VOID_SKU",
         expectedData: "NBS-PEN-002",
         hint: "Click the NBS-PEN-002 line item, then click Confirm Void Item <Alt+Enter> or press Alt+Enter.",
@@ -2517,7 +2582,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 14,
-        instruction: "Step 14: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (or check a bag and press Alt+Enter [OK]).",
+        instruction: "Step 14: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes] (or check a bag checkbox first to use [OK] Alt+Enter).",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes] (or check a bag and press [OK])."
@@ -2531,7 +2596,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 16,
-        instruction: "Step 16: In the 'Choose Option' dialog, select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        instruction: "Step 16: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press 1 on your keyboard or click '1. None'.",
@@ -2539,7 +2604,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 17,
-        instruction: "Step 17: The customer hands you PHP 500.00. Enter '500' and press ENTER (or click Process Payment / Ok) to complete your certification!",
+        instruction: "Step 17: Customer hands ₱500.00. Enter '500' and press ENTER to finish!",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 500,
         hint: "Type 500 and press Enter.",
@@ -2559,7 +2624,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   steps: [
     {
         stepNumber: 1,
-        instruction: "Step 1: You're at the terminal before the store opens. Verify the date and time on the Start of Day screen. Press TAB to select [Yes] and press ENTER (or click [Yes]).",
+        instruction: "Step 1: Verify Date & Time, then press TAB to [Yes] and press ENTER.",
         expectedAction: "VERIFY_DATE_YES",
         hint: "Press TAB to highlight the 'Yes' button and press ENTER, or click the [Yes] button.",
         errorFeedback: "Verify the date and time by clicking [Yes] or pressing TAB then Enter."
@@ -2573,7 +2638,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: The browser now displays 'POS Reloader'. Press F5 (or click 'Reload Page (F5)') to reload and open the USER LOGIN screen.",
+        instruction: "Step 3: On POS Reloader, press F5 (or click Reload Page) to open User Login.",
         expectedAction: "RELOAD_POS_LOGIN",
         hint: "Press F5 on your keyboard or click 'Reload Page (F5)' to load the login page.",
         errorFeedback: "Press F5 or click to reload and open the login page."
@@ -2581,7 +2646,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
 
       {
         stepNumber: 4,
-        instruction: "Step 4: In the USER LOGIN window, enter your assigned POS UserName and Password, then click [Ok] or press ENTER to sign in.",
+        instruction: "Step 4: Enter your assigned POS UserName and Password, then press ENTER.",
         expectedAction: "LOGIN_SUBMIT",
         hint: "Click [Ok] or press ENTER in the USER LOGIN dialog to log in.",
         errorFeedback: "Enter your cashier credentials and click [Ok] to log in."
@@ -2648,7 +2713,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (or check a bag and press Alt+Enter [OK]).",
+        instruction: "Step 13: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes] (or check a bag checkbox first to use [OK] Alt+Enter).",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes] (or check a bag and press [OK])."
@@ -2662,7 +2727,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 15,
-        instruction: "Step 15: The customer has no loyalty card. In the 'Choose Option' prompt, press 1 on your keyboard (or click '1. None') to open the Payment Screen.",
+        instruction: "Step 15: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press key 1 on your keyboard or click '1. None'.",
@@ -2670,7 +2735,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 16,
-        instruction: "Step 16: Customer hands you a 500 bill. Enter '500' and press ENTER (or click Process Payment / Ok) to confirm tender.",
+        instruction: "Step 16: Customer hands ₱500.00. Enter '500' and press ENTER to confirm.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 500,
         hint: "Type 500 and press Enter to complete the transaction.",
@@ -2679,7 +2744,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
 
       {
         stepNumber: 17,
-        instruction: "Step 17: Another customer approaches and presents a PWD ID Card before you scan their item. First, navigate from the Main Screen to the 2nd Screen by pressing F5 (OPTION) to apply the discount before transacting.",
+        instruction: "Step 17: PWD customer presents ID. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right column or press F5.",
         errorFeedback: "Press F5 (OPTION) to open the 2nd Screen."
@@ -2693,14 +2758,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 19,
-        instruction: "Step 19: On the Transaction Discount screen, select PWD Discount (ZPWD, 20%) and click [SELECT <Alt-Enter>] (or press Alt+Enter / ENTER) to apply and return to the Main Screen.",
+        instruction: "Step 19: Select PWD Discount (ZPWD, 20%) and press Alt+Enter to apply.",
         expectedAction: "APPLY_DISCOUNT",
         hint: "Select PWD Discount (ZPWD, 20%), then click [SELECT <Alt-Enter>] or press Alt+Enter / Enter.",
         errorFeedback: "Select a discount category and click [SELECT <Alt-Enter>] to apply it."
       },
       {
         stepNumber: 20,
-        instruction: "Step 20: Back on the Main Screen with the PWD discount active, scan or enter 'NBS-PAP-003' (A4 Copy Paper, ₱240.00) into the Barcode field and press ENTER.",
+        instruction: "Step 20: Enter 'NBS-PAP-003' (A4 Copy Paper) in the Barcode box and press ENTER.",
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode input and press Enter.",
@@ -2708,14 +2773,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 21,
-        instruction: "Step 21: Notice that on the Main Screen, SubTotal and Total Sales still show the gross ₱240.00 (the 20% PWD discount will appear once we open Payment and on the Receipt). Press F4 (PAYMENT) to open the payment flow.",
+        instruction: "Step 21: Press F4 (PAYMENT) to see the 20% PWD discount and check out.",
         expectedAction: "GO_PAYMENT",
         hint: "Click F4 PAYMENT on the right column or press F4.",
         errorFeedback: "Press F4 to open the payment screen."
       },
       {
         stepNumber: 22,
-        instruction: "Step 22: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (or check a bag and press Alt+Enter [OK]).",
+        instruction: "Step 22: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes] (or check a bag checkbox first to use [OK] Alt+Enter).",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes] (or check a bag and press [OK])."
@@ -2729,7 +2794,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 24,
-        instruction: "Step 24: In the 'Choose Option' dialog, select option 1 (None) by pressing 1 on your keyboard (or clicking '1. None').",
+        instruction: "Step 24: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press 1 on your keyboard or click '1. None'.",
@@ -2752,14 +2817,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 27,
-        instruction: "Step 27: On 'Please Swipe Credit Card', enter 16 zeros ('0000000000000000') per store procedure (or click [Fill 16 Zeros]) and press Enter (or click [Ok]).",
+        instruction: "Step 27: Enter 16 zeros ('0000000000000000') or click [Fill 16 Zeros], then ENTER.",
         expectedAction: "SWIPE_CARD",
         hint: "Enter 16 zeros (0000000000000000) in the Swipe Card field and submit it.",
         errorFeedback: "Enter 16 zeros (0000000000000000) in the Swipe Card field to continue."
       },
       {
         stepNumber: 28,
-        instruction: "Step 28: Notice the Payment Screen and Electronic Journal now show the discounted amount due (₱192.00 after 20% PWD discount). On Card Payment Details, press 'H' then 'X' for Card Holder (so 'X' appears), select Card Terminal/Hypercom ('BDO' for Credit/Sale, 'BDO EPS' for Debit, or 'METROBANK'), verify Valid Until (today's transaction date), enter the Authorization Code and Sales Slip No. from the terminal receipt, and press Ok.",
+        instruction: "Step 28: Fill Card Holder ('H'->'X'), Amount, Auth Code & Slip No., then press Ok.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 192,
         hint: "Press H then X for Card Holder, select BDO / BDO EPS / METROBANK, enter the authorization code and sales slip number, then press Ok.",
@@ -2768,7 +2833,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
 
       {
         stepNumber: 29,
-        instruction: "Step 29: A customer hands you a paper with company details on it. Advance from Main to the 2nd Screen. Press F5 (OPTION).",
+        instruction: "Step 29: Customer gives company TIN slip. Press F5 (OPTION) to open 2nd Screen.",
         expectedAction: "NAV_SECOND",
         hint: "Press F5.",
         errorFeedback: "Press F5."
@@ -2796,7 +2861,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 33,
-        instruction: "Step 33: On the Transaction Comment screen, enter the corporate billing information from the Customer TIN / Billing Slip card shown beside the POS (or click [Use Details] / [Auto-fill from Customer Card]) and click [Ok] (or press ENTER) to return to the Main Screen.",
+        instruction: "Step 33: Enter corporate billing details (or click Auto-Fill), then press [Ok].",
         expectedAction: "SAVE_TRX_COMMENT",
         hint: "Click [Use Details] on the Customer TIN / Billing Slip card (or type the details), then click [Ok] or press ENTER.",
         errorFeedback: "Click [Ok] (or press ENTER) to save the transaction comment."
@@ -2810,21 +2875,21 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 35,
-        instruction: "Step 35: Apply VAT Zero-Rating (used when a foreigner on vacation in the Philippines or a tax-exempt buyer is entitled to Zero VAT) by pressing F7 (ZERO RATED) on the 4th Screen.",
+        instruction: "Step 35: Press F7 (ZERO RATED) on 4th Screen to apply 0% VAT exemption.",
         expectedAction: "ZERO_RATED",
         hint: "Click F7 Zero Rated on the 4th Screen.",
         errorFeedback: "Press F7 (ZERO RATED) on the 4th Screen."
       },
       {
         stepNumber: 36,
-        instruction: "Step 36: Click [Yes] (or press ENTER) on the Manager Override screen to authorize Zero Rated (which applies Zero Rated and returns to the Main Screen).",
+        instruction: "Step 36: Press ENTER on [Yes] in Manager Override to authorize Zero Rated.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to apply Zero Rated.",
         errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen to authorize Zero Rated."
       },
       {
         stepNumber: 37,
-        instruction: "Step 37: Back on the Main Screen, the customer wants to purchase 2 Casio Scientific Calculators. First, press F3 (QUANTITY).",
+        instruction: "Step 37: Customer wants 2 Calculators. Press F3 (QUANTITY) first.",
         expectedAction: "SET_QTY_MODE",
         hint: "Press F3 (QUANTITY) on the Main Screen.",
         errorFeedback: "Press F3 (QUANTITY) to set the multiplier first."
@@ -2897,7 +2962,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 46,
-        instruction: "Step 46: Select the Casio Scientific Calculator line item and confirm the void with Alt+Enter (or click 'Confirm Void Item <Alt+Enter>').",
+        instruction: "Step 46: Select the Sci Calculator line and press Alt+Enter to confirm void.",
         expectedAction: "SCAN_VOID_SKU",
         expectedData: "NBS-CAL-005",
         hint: "Click the NBS-CAL-005 line item, then click Confirm Void Item <Alt+Enter> or press Alt+Enter.",
@@ -2913,7 +2978,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 48,
-        instruction: "Step 48: The BONUS BUY LIST appears first. Since no paper bag is selected, press Alt+B (or click [CANCEL]) and confirm [Yes] to return to the Main Screen (or check a bag and press Alt+Enter [OK]).",
+        instruction: "Step 48: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
         expectedAction: "CONFIRM_BEST_BUY",
         hint: "Press Alt+B or click [CANCEL] then press ENTER on [Yes] (or check a bag checkbox first to use [OK] Alt+Enter).",
         errorFeedback: "Close the Bonus Buy List with [CANCEL] (Alt+B) and confirm [Yes] (or check a bag and press [OK])."
@@ -2927,7 +2992,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 50,
-        instruction: "Step 50: The customer has no loyalty card. In the 'Choose Option' prompt, press 1 on your keyboard (or click '1. None') to open the Payment Screen.",
+        instruction: "Step 50: Customer has no loyalty card. Press 1 (1. None).",
         expectedAction: "CHOOSE_LNQR_OPTION",
         expectedData: 1,
         hint: "Press key 1 on your keyboard or click '1. None'.",
@@ -2935,7 +3000,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 51,
-        instruction: "Step 51: Customer hands you a 1000 bill. Enter '1000' and press ENTER (or click Process Payment / Ok) to confirm tender.",
+        instruction: "Step 51: Customer hands ₱1,000.00. Enter '1000' and press ENTER to confirm.",
         expectedAction: "CONFIRM_TENDER",
         expectedData: 1000,
         hint: "Type 1000 and press Enter to complete the transaction.",
@@ -2959,14 +3024,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
      
       {
         stepNumber: 54,
-        instruction: "Step 54: Run a Sales Data Verification check first to confirm all tables tally before printing readings. Press F10 (SDV).",
+        instruction: "Step 54: Press F10 (SDV) on 3rd Screen to verify sales tables tally.",
         expectedAction: "SDV_CHECK",
         hint: "Click F10 SDV on the 3rd Screen function keypad.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen."
       },
       {
         stepNumber: 55,
-        instruction: "Step 55: Confirm that Saleshdr, Salesdtl, and Paydtl tally, then click 'CANCEL <Alt-B>' (or press ESC) to return to the 3rd Screen.",
+        instruction: "Step 55: Confirm all 3 tables tally, then press ESC to return to 3rd Screen.",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> or press ESC to close SDV.",
         errorFeedback: "Close SDV with CANCEL <Alt-B> or ESC."
@@ -3001,7 +3066,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 60,
-        instruction: "Step 60: Print the final Terminal Z-Reading report by pressing ENTER or clicking 'Print (Enter)'. Once printed, the terminal displays 'This terminal has been cleared. It can be used again on the next day.' and ends your shift.",
+        instruction: "Step 60: Press ENTER to print Terminal Z-Reading and close the register.",
         expectedAction: "PRINT_READING_Z",
         hint: "Click 'Print (Enter)' or press Enter to complete the Z-Reading and clear the terminal for the day.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Z-Reading."

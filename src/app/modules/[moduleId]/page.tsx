@@ -367,8 +367,8 @@ export default function ModuleDetailPage() {
           </div>
         )}
 
-        {/* Module Navigation Footer */}
-        <div className="bg-white border border-gray-200 p-4 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Sticky Module Navigation Footer */}
+        <div className="sticky bottom-3 z-20 bg-white border-2 border-gray-300 shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           {prevModule ? (
             <Link href={`/modules/${prevModule.id}`} className="w-full sm:w-auto">
               <Button
@@ -376,7 +376,7 @@ export default function ModuleDetailPage() {
                 className="w-full sm:w-auto font-bold text-xs flex items-center justify-center space-x-1 border-gray-300 text-gray-700 hover:text-[#E4002B]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Previous Module</span>
+                <span>{lang === "tl" ? "Nakaraang Module" : "Previous Module"}</span>
               </Button>
             </Link>
           ) : (
@@ -386,50 +386,108 @@ export default function ModuleDetailPage() {
                 className="w-full sm:w-auto font-bold text-xs flex items-center justify-center space-x-1 border-gray-300 text-gray-700 hover:text-[#E4002B]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Back to Dashboard</span>
+                <span>{lang === "tl" ? "Bumalik sa Dashboard" : "Back to Dashboard"}</span>
               </Button>
             </Link>
           )}
 
           <div className="w-full sm:w-auto flex flex-col sm:items-end gap-1">
-            {nextModule ? (
-              hasPassedAssessment || isStaff ? (
-                <Link href={`/modules/${nextModule.id}`} className="w-full sm:w-auto">
-                  <Button
-                    size="lg"
-                    className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
-                  >
-                    <span>Next Module</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
-                </Link>
-              ) : (
-                <>
-                  <Button
-                    size="lg"
-                    disabled
-                    title="Pass this Module Practical Assessment to unlock the next module"
-                    className="w-full sm:w-auto bg-gray-300 text-gray-600 font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 cursor-not-allowed"
-                  >
-                    <Lock className="w-4 h-4" />
-                    <span>Next Module (Locked)</span>
-                  </Button>
-                  <span className="text-[11px] font-medium text-amber-700 text-center sm:text-right">
-                    Pass the Module Practical Assessment above to unlock Module {nextModule.number}.
+            {(() => {
+              const firstIncompleteIdx = currentModule.lessons.findIndex(
+                (l) => !progress.completedLessons.includes(l.id)
+              );
+              const firstIncompleteLesson =
+                firstIncompleteIdx !== -1 ? currentModule.lessons[firstIncompleteIdx] : null;
+
+              if (hasPassedAssessment || isStaff) {
+                if (nextModule) {
+                  return (
+                    <Link href={`/modules/${nextModule.id}`} className="w-full sm:w-auto">
+                      <Button
+                        size="lg"
+                        className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
+                        <span>
+                          {lang === "tl"
+                            ? `Magpatuloy sa Module ${nextModule.number}`
+                            : `Continue to Module ${nextModule.number}`}
+                        </span>
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                    </Link>
+                  );
+                }
+                return (
+                  <Link href="/simulator?exam=practical" className="w-full sm:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>{lang === "tl" ? "Simulan ang Final Practical Exam" : "Start Final Practical Exam"}</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
+                );
+              }
+
+              if (firstIncompleteLesson) {
+                return (
+                  <div className="w-full sm:w-auto flex flex-col sm:items-end gap-1">
+                    <span className="text-[11px] font-semibold text-gray-600 text-center sm:text-right">
+                      {lang === "tl"
+                        ? `Susunod na Hakbang: Tapusin ang Aralin ${firstIncompleteIdx + 1}`
+                        : `Next Step: Complete Lesson ${firstIncompleteIdx + 1} first`}
+                    </span>
+                    <Link
+                      href={`/modules/${currentModule.id}/lessons/${firstIncompleteLesson.id}`}
+                      className="w-full sm:w-auto"
+                    >
+                      <Button
+                        size="lg"
+                        className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
+                      >
+                        <span>
+                          {lang === "tl"
+                            ? `Simulan ang Aralin ${firstIncompleteIdx + 1}`
+                            : `Go to Lesson ${firstIncompleteIdx + 1}`}
+                        </span>
+                        <ChevronRight className="w-4 h-4" />
+                      </Button>
+                    </Link>
+                  </div>
+                );
+              }
+
+              return (
+                <div className="w-full sm:w-auto flex flex-col sm:items-end gap-1">
+                  <span className="text-[11px] font-semibold text-amber-700 text-center sm:text-right">
+                    {lang === "tl"
+                      ? nextModule
+                        ? `Susunod na Hakbang: Ipasa ang Module ${currentModule.number} Assessment para mabuksan ang Module ${nextModule.number}`
+                        : `Susunod na Hakbang: Ipasa ang Module ${currentModule.number} Assessment`
+                      : nextModule
+                      ? `Next Step: Pass Module ${currentModule.number} Assessment to unlock Module ${nextModule.number}`
+                      : `Next Step: Pass Module ${currentModule.number} Assessment`}
                   </span>
-                </>
-              )
-            ) : (
-              <Link href="/dashboard" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  className="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
-                >
-                  <span>Complete Curriculum (Back to Dashboard)</span>
-                  <ChevronRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            )}
+                  <Link href={`/simulator?module=${currentModule.id}`} className="w-full sm:w-auto">
+                    <Button
+                      size="lg"
+                      className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>
+                        {lang === "tl"
+                          ? `Kumuha ng Module ${currentModule.number} Assessment`
+                          : `Take Module ${currentModule.number} Assessment`}
+                      </span>
+                      <ChevronRight className="w-4 h-4" />
+                    </Button>
+                  </Link>
+                </div>
+              );
+            })()}
           </div>
         </div>
       </div>

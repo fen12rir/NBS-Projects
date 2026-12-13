@@ -39,6 +39,7 @@ interface GuidedStepBarProps {
   remainingSeconds?: number | null;
   pageNudge?: string | null;
   isTouchDevice?: boolean;
+  instructionOverride?: string | null;
 }
 
 const SAMPLE_BARCODES = [
@@ -71,12 +72,13 @@ export function GuidedStepBar({
   remainingSeconds,
   pageNudge,
   isTouchDevice = false,
+  instructionOverride = null,
 }: GuidedStepBarProps) {
   const [isTtsEnabled, setIsTtsEnabled] = useState(true);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const settingsRef = useRef<HTMLDivElement>(null);
 
-  const rawInstruction = scenario?.steps[currentStepIndex]?.instruction;
+  const rawInstruction = instructionOverride || scenario?.steps[currentStepIndex]?.instruction;
   const currentInstruction = rawInstruction
     ? formatGuideForDevice(rawInstruction, isTouchDevice)
     : undefined;
@@ -88,7 +90,10 @@ export function GuidedStepBar({
     ? formatGuideForDevice(rawReminder, isTouchDevice)
     : null;
   const isStepFinished = scenario ? currentStepIndex >= scenario.steps.length : false;
-  const stepKey = scenario && !isStepFinished ? `${scenario.id}:${currentStepIndex}` : null;
+  const stepKey =
+    scenario && !isStepFinished
+      ? `${scenario.id}:${currentStepIndex}:${instructionOverride || ""}`
+      : null;
   const { speechSupported, isSpeaking, speak, stop } = useSpeech();
 
   useEffect(() => {
@@ -406,7 +411,7 @@ export function GuidedStepBar({
 
       {/* Row 2: Step Instruction */}
       <ScrollableTray
-        contentKey={`${scenario.id}-${currentStepIndex}-${pageNudge || ""}-${isTouchDevice}`}
+        contentKey={`${scenario.id}-${currentStepIndex}-${instructionOverride || ""}-${pageNudge || ""}-${isTouchDevice}`}
         alwaysScrollable={isTouchDevice}
         className={`w-full overflow-x-auto whitespace-nowrap touch-pan-x py-0.5 flex items-center gap-2 scrollbar-none ${
           !isTouchDevice ? "lg:overflow-visible lg:whitespace-normal lg:flex-wrap lg:py-1" : ""
