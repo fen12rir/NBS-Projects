@@ -4,8 +4,8 @@ import "./globals.css";
 import { AuthProvider } from "@/lib/auth/auth-context";
 
 export const metadata: Metadata = {
-  title: "National Book Store - POS Training Platform",
-  description: "Official Employee Learning Portal & Safe Practical POS Simulator",
+  title: "National Book Store - POS Training Portal",
+  description: "Official NBS POS Training Portal & Practical POS Simulator",
 };
 
 export const viewport: Viewport = {

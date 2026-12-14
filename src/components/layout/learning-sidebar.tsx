@@ -147,9 +147,9 @@ export function LearningSidebar({
             </div>
             <div>
               <h2 className="text-xs font-bold tracking-tight text-slate-900">
-                Training Guide
+                POS Training Portal
               </h2>
-              <p className="text-[10px] text-slate-500 font-medium">POS Cashier Steps</p>
+              <p className="text-[10px] text-slate-500 font-medium">Modules &amp; Simulator</p>
             </div>
           </div>
 
@@ -436,7 +436,7 @@ export function LearningSidebar({
 
         {/* Sidebar Footer */}
         <div className="p-3 bg-gray-50 border-t border-gray-200 text-[10px] text-gray-500 flex items-center justify-between">
-          <span className="font-bold text-gray-700">NBS Cashier Portal</span>
+          <span className="font-bold text-gray-700">NBS POS Training Portal</span>
           <span className="bg-emerald-100 text-emerald-800 font-bold px-1.5 py-0.5 rounded text-[9px] font-mono">
             SOP 2026
           </span>

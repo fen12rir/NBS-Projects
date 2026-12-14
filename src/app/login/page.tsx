@@ -295,7 +295,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans overflow-y-auto">
       {/* Top Corporate Bar */}
       <div className="bg-slate-900 text-slate-300 py-2 px-4 text-center text-xs font-medium tracking-wide shrink-0 border-b border-slate-800">
-        National Book Store • Cashier POS Training Portal
+        National Book Store • POS Training Portal
       </div>
 
       <main className="flex-1 w-full flex justify-center items-start py-6 sm:py-10 px-4">

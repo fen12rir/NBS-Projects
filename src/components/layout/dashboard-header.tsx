@@ -234,7 +234,7 @@ export function DashboardHeader({
               type="button"
               onClick={onToggleSidebar}
               aria-label="Toggle Navigation Sidebar"
-              title="Toggle Training Guide Sidebar"
+              title="Toggle Navigation Sidebar"
               className="p-2 rounded-lg text-slate-600 hover:text-[#E4002B] hover:bg-red-50 cursor-pointer transition-colors border border-transparent hover:border-red-100 shrink-0"
             >
               <PanelLeft className="w-5 h-5 shrink-0" />
@@ -249,7 +249,7 @@ export function DashboardHeader({
                 POS Training Portal
               </div>
               <div className="text-[11px] text-slate-500 font-medium leading-tight whitespace-nowrap hidden sm:block">
-                Cashier Practice &amp; Guide
+                Cashier Training &amp; Simulator
               </div>
             </div>
           </Link>

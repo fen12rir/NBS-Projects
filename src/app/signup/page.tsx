@@ -226,7 +226,7 @@ export default function SignupPage() {
                 {inviteInfo ? `${inviteInfo.roleLabel} Sign Up` : "Trainee Sign Up"}
               </h1>
               <p className="text-xs text-slate-500 font-medium">
-                National Book Store Cashier POS Training Portal
+                National Book Store POS Training Portal
               </p>
             </div>
           </div>
