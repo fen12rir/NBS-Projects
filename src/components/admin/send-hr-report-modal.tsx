@@ -67,6 +67,18 @@ function shiftDateIso(baseIso: string, deltaDays: number): string {
   }).format(dt);
 }
 
+function formatIsoDateLong(iso: string): string {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso;
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Manila",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(dt);
+}
+
 const EMPTY_BRANCHES: string[] = [];
 
 export function SendHrReportModal({
@@ -83,6 +95,7 @@ export function SendHrReportModal({
   const [dateTo, setDateTo] = useState<string>(
     () => initialDateTo || initialDateFrom || getTodayManilaIso()
   );
+  const [reportDate, setReportDate] = useState<string>("");
   const [useAllBranches, setUseAllBranches] = useState<boolean>(
     selectedBranches.length === 0
   );
@@ -255,6 +268,7 @@ export function SendHrReportModal({
         body: JSON.stringify({
           dateFrom,
           dateTo,
+          reportDate: reportDate || undefined,
           recipients,
           cc,
           timeSlot: timeSlot.trim() || "1PM-3PM",
@@ -295,6 +309,9 @@ export function SendHrReportModal({
 
   const passedCount = includedRows.filter((r) => r.passed).length;
   const failedCount = includedRows.length - passedCount;
+  const effectiveDateFormatted = reportDate
+    ? formatIsoDateLong(reportDate)
+    : dateFormatted;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-6 overflow-y-auto">
@@ -528,6 +545,46 @@ export function SendHrReportModal({
                 </label>
               )}
             </div>
+
+            {/* Training Date Override for Subject & Body */}
+            <div className="pt-2 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <label className="text-[11px] font-bold text-slate-700 uppercase shrink-0">
+                Training Date (Subject &amp; Body)
+              </label>
+              <div className="flex flex-wrap items-center gap-2 flex-1">
+                <div className="relative w-44">
+                  <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
+                  <Input
+                    type="date"
+                    value={reportDate}
+                    onChange={(e) => setReportDate(e.target.value)}
+                    className="pl-9 text-xs h-9 bg-white"
+                  />
+                </div>
+                {dateFrom !== dateTo && reportDate !== dateFrom && (
+                  <button
+                    type="button"
+                    onClick={() => setReportDate(dateFrom)}
+                    className="px-2.5 py-1 rounded text-[11px] bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 font-semibold"
+                  >
+                    Use {dateFrom}
+                  </button>
+                )}
+                {reportDate ? (
+                  <button
+                    type="button"
+                    onClick={() => setReportDate("")}
+                    className="px-2.5 py-1 rounded text-[11px] bg-slate-200 text-slate-700 hover:bg-slate-300 font-semibold"
+                  >
+                    Use Exam Date Range
+                  </button>
+                ) : (
+                  <span className="text-[11px] text-slate-500">
+                    Optional - select a single training date to display in the email subject &amp; body while keeping the Exam Date filter range above.
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
 
           {/* Recipients & Session Details */}
@@ -672,7 +729,7 @@ export function SendHrReportModal({
               <div className="text-xs">
                 <span className="font-bold text-slate-700">Subject Preview: </span>
                 <span className="font-semibold text-slate-900">
-                  POS Cashier Newbie Training Result {dateFormatted}
+                  POS Cashier Newbie Training Result {effectiveDateFormatted}
                 </span>
               </div>
               <div className="flex items-center space-x-2 text-[11px] font-bold">
@@ -693,7 +750,7 @@ export function SendHrReportModal({
                 <p>{greeting || "Good day, Ms. Hya and Team!"}</p>
                 <p>
                   Here are the results of the POS Cashier Newbie Exam conducted on{" "}
-                  <strong>{dateFormatted}</strong>.
+                  <strong>{effectiveDateFormatted}</strong>.
                 </p>
                 <p className="font-semibold text-slate-900">{summaryText}</p>
                 {customNote.trim() && <p>{customNote.trim()}</p>}

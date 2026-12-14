@@ -73,6 +73,9 @@ function LessonDetailContent() {
   const [imageScale, setImageScale] = useState(1);
   const [imagePan, setImagePan] = useState({ x: 0, y: 0 });
   const [isDraggingImage, setIsDraggingImage] = useState(false);
+  const [isWheelZooming, setIsWheelZooming] = useState(false);
+  const lightboxViewportRef = useRef<HTMLDivElement>(null);
+  const wheelZoomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dragOriginRef = useRef<{ x: number; y: number } | null>(null);
   const pinchStateRef = useRef<{
     initialDistance: number;
@@ -103,6 +106,50 @@ function LessonDetailContent() {
   }, [isOptionsOpen]);
 
   useLockBodyScroll(Boolean(zoomedImage));
+
+  // Smooth proportional wheel & touchpad pinch-to-zoom (passive: false blocks browser zoom)
+  useEffect(() => {
+    if (!zoomedImage) return;
+    const viewport = lightboxViewportRef.current;
+    if (!viewport) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      let rawDelta = e.deltaY;
+      if (e.deltaMode === 1) rawDelta *= 24;
+      else if (e.deltaMode === 2) rawDelta *= 120;
+      if (rawDelta === 0) return;
+
+      const sensitivity = e.ctrlKey ? 0.008 : 0.0018;
+      const maxStep = e.ctrlKey ? 40 : 100;
+      const clampedDelta = Math.max(-maxStep, Math.min(maxStep, rawDelta));
+      const factor = Math.exp(-clampedDelta * sensitivity);
+
+      setIsWheelZooming(true);
+      if (wheelZoomTimerRef.current) clearTimeout(wheelZoomTimerRef.current);
+      wheelZoomTimerRef.current = setTimeout(() => {
+        setIsWheelZooming(false);
+      }, 120);
+
+      setImageScale((prev) => {
+        const next = Math.min(4, Math.max(0.6, Number((prev * factor).toFixed(3))));
+        if (next <= 1) {
+          setImagePan({ x: 0, y: 0 });
+        }
+        return next;
+      });
+    };
+
+    viewport.addEventListener("wheel", handleWheel, { passive: false });
+    return () => {
+      viewport.removeEventListener("wheel", handleWheel);
+      if (wheelZoomTimerRef.current) {
+        clearTimeout(wheelZoomTimerRef.current);
+        wheelZoomTimerRef.current = null;
+      }
+      setIsWheelZooming(false);
+    };
+  }, [zoomedImage]);
 
   const openLightbox = (asset: { src: string; alt?: string; caption?: string }) => {
     setZoomedImage(asset);
@@ -930,18 +977,23 @@ function LessonDetailContent() {
 
           {/* Zoomable Image Viewport */}
           <div
+            ref={lightboxViewportRef}
             className={`flex-1 w-full max-w-5xl flex items-center justify-center overflow-hidden p-2 relative touch-none ${
               imageScale > 1
                 ? isDraggingImage
                   ? "cursor-grabbing"
                   : "cursor-grab"
-                : "cursor-default"
+                : "cursor-zoom-in"
             }`}
             onClick={(e) => e.stopPropagation()}
-            onWheel={(e) => {
-              e.preventDefault();
-              const delta = e.deltaY < 0 ? 0.2 : -0.2;
-              updateZoomScale(imageScale + delta);
+            onDoubleClick={(e) => {
+              e.stopPropagation();
+              if (imageScale > 1.05) {
+                setImageScale(1);
+                setImagePan({ x: 0, y: 0 });
+              } else {
+                setImageScale(2);
+              }
             }}
             onMouseDown={(e) => {
               if (e.button !== 0 || imageScale <= 1) return;
@@ -1079,8 +1131,8 @@ function LessonDetailContent() {
                 maxHeight: "76vh",
                 maxWidth: "100%",
               }}
-              className={`w-auto h-auto object-contain select-none pointer-events-none shadow-2xl rounded ${
-                isDraggingImage ? "" : "transition-transform duration-150 ease-out"
+              className={`w-auto h-auto object-contain select-none pointer-events-none shadow-2xl rounded will-change-transform ${
+                isDraggingImage || isWheelZooming ? "" : "transition-transform duration-150 ease-out"
               }`}
             />
           </div>

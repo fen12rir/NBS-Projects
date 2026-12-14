@@ -536,8 +536,14 @@ export async function POST(request: NextRequest) {
 
     const dateFrom = rawFrom <= rawTo ? rawFrom : rawTo;
     const dateTo = rawFrom <= rawTo ? rawTo : rawFrom;
-    const dateRangeKey = getDateRangeKey(dateFrom, dateTo);
-    const dateFormatted = formatDateRangeLong(dateFrom, dateTo);
+    const rawReportDate = String(body.reportDate || "").trim();
+    const hasCustomReportDate = /^\d{4}-\d{2}-\d{2}$/.test(rawReportDate);
+    const dateRangeKey = hasCustomReportDate
+      ? rawReportDate
+      : getDateRangeKey(dateFrom, dateTo);
+    const dateFormatted = hasCustomReportDate
+      ? formatDateRangeLong(rawReportDate, rawReportDate)
+      : formatDateRangeLong(dateFrom, dateTo);
 
     const toList = parseEmailList(body.recipients);
     const ccList = parseEmailList(body.cc);
@@ -649,6 +655,7 @@ export async function POST(request: NextRequest) {
             actorName: admin.fullName,
             dateFrom,
             dateTo,
+            reportDate: hasCustomReportDate ? rawReportDate : null,
             dateRangeKey,
             dateIso: dateFrom,
             recipients: toList,

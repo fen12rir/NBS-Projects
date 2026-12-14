@@ -13,8 +13,8 @@ export interface ModuleTranslation {
 
 export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
   "mod-1": {
-    title: "Mga Batayan ng POS, Ayos ng Screen at Function Keys",
-    shortDesc: "Unawain ang 12 pangunahing bahagi ng screen at lahat ng function keys sa Main, 2nd, 3rd, 4th, at Payment screens.",
+    title: "Mga Batayan ng POS at Ayos ng Screen",
+    shortDesc: "Unawain ang 12 pangunahing bahagi ng Main POS screen at kung paano lumipat sa bawat pahina ng mga function key.",
   },
   "mod-2": {
     title: "Pagsisimula ng Araw, Pag-login, at Pag-logout",
@@ -52,7 +52,7 @@ export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
 
 export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
   "les-1-1": {
-    title: "Panimula sa Point of Sale, Ayos ng Terminal at Function Keys",
+    title: "Panimula sa Point of Sale at Ayos ng Terminal",
     objective: "Kilalanin ang 12 pangunahing bahagi ng NBS POS screen kabilang ang barcode entry, line items, at function keys.",
     instructions: [
       "Unawain na pinagsasama ng POS ang hardware (terminal, barcode scanner, receipt printer) at software.",
@@ -70,15 +70,6 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
     visualCaptions: [
       "Bahagi ng POS Screen: Mga pangunahing rehiyon tulad ng Transaction Info, Barcode Scanner Box, Function Keys Panel, at Totals Display.",
-      "Function Keys - Main Page (Kanang Kolum): F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, at F9 Suspend.",
-      "Function Keys - Main Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F10 CSA ON/OFF (kasalukuyang hindi ginagamit), at F2 Lookup (Item Inquiry).",
-      "Function Keys - 2nd Page (Kanang Kolum): Pindutin ang F5 (Option) mula sa Main Page para sa Price Change, Trx Disc, Recall, Logout, at No Sale.",
-      "Function Keys - 2nd Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Reprint (muling pag-print ng resibo).",
-      "Function Keys - 3rd Page (Kanang Kolum): Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, at SDV.",
-      "Function Keys - 3rd Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Post Void.",
-      "Function Keys - 4th Page (Kanang Kolum): Trx Comment, Non Sales, Zero Rated, Return, at Refund.",
-      "Function Keys - 4th Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Best Buy (Bonus Buy items).",
-      "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, at F9 Sulit Coins.",
     ],
   },
   "les-2-1": {
@@ -198,6 +189,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "ENTER / Alt+Enter: Kumpirmahin",
     ],
     visualCaptions: [
+      "Function Keys - Main Page (Kanang Kolum): F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, at F9 Suspend.",
+      "Function Keys - Main Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F10 CSA ON/OFF (kasalukuyang hindi ginagamit), at F2 Lookup (Item Inquiry).",
       "Hakbang 1: Pindutin ang F3 (Quantity) para buksan ang quantity prompt, ilagay ang dami (hal. 5), at pindutin ang ENTER.",
       "Hakbang 2: I-scan o i-type ang item barcode. Kusang mare-record ang item na may tamang quantity.",
       "Video Walkthrough: Pagpapakita ng paggamit ng F3 quantity multiplier at pag-scan ng mga item.",
@@ -251,6 +244,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Alt+Enter: Ilapat",
     ],
     visualCaptions: [
+      "Function Keys - 2nd Page (Kanang Kolum): Pindutin ang F5 (Option) mula sa Main Page para sa Price Change, Trx Disc, Recall, Logout, at No Sale.",
+      "Function Keys - 2nd Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Reprint (muling pag-print ng resibo).",
       "Hakbang 1: Pumunta sa 2nd Screen ng POS register.",
       "Hakbang 2: Pindutin ang F6 (TRX Disc) para buksan ang discount category list.",
       "Hakbang 3: Piliin ang tamang discount type (hal. Senior 20%) at pindutin ang Alt + Enter.",
@@ -304,6 +299,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "F9 (3rd): Terminal Z-Reading",
     ],
     visualCaptions: [
+      "Function Keys - 3rd Page (Kanang Kolum): Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, at SDV.",
+      "Function Keys - 3rd Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Post Void.",
       "Cashier Y-Reading Hakbang 1: Pindutin ang F8 (Cashier Rdg) sa 3rd Screen para sa end-of-shift reconciliation.",
       "Cashier Y-Reading Hakbang 2: Pindutin ang ENTER para i-print ang shift Y-Reading summary.",
       "Terminal Z-Reading Hakbang 1: Pindutin ang F9 (Terminal Rdg) sa 3rd Screen para sa pagsasara ng tindahan.",
@@ -351,6 +348,8 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "F11: Page Up",
     ],
     visualCaptions: [
+      "Function Keys - 4th Page (Kanang Kolum): Trx Comment, Non Sales, Zero Rated, Return, at Refund.",
+      "Function Keys - 4th Page (Ibabang Hilera): F11 Page Up, F12 Page Down, F1 Help (naka-disable), at F2 Best Buy (Bonus Buy items).",
       "Hakbang 1: Pindutin ang F3 (TRX Comment) sa 4th Screen para buksan ang corporate billing details.",
       "Hakbang 2: Ilagay ang pangalan ng kumpanya, business address, at TIN, pagkatapos ay pindutin ang OK.",
       "Hakbang 3: Mare-record ang mga detalye at kusang mai-print sa official sales invoice receipt.",
@@ -428,6 +427,7 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
       "Enter: Kumpirmahin ang Cash Tender",
     ],
     visualCaptions: [
+      "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, at F9 Sulit Coins.",
       "Cash Tender: Kusang naka-select ang Cash pagbukas ng Payment Screen. Diretso nang ilagay ang halagang ibinayad ng customer.",
       "Pagkalkula ng Sukli: Pagkatapos kumpirmahin ang cash tender, i-ha-highlight sa Change row ang eksaktong sukli para sa customer bago mabuo ang resibo.",
     ],

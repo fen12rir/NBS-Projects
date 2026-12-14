@@ -32,13 +32,13 @@ export const TRAINING_MODULES: TrainingModule[] = [
   {
     id: "mod-1",
     number: 1,
-    title: "POS Basics, Screen Layout & Function Keys",
-    shortDesc: "Understand the 12 core screen sections and all POS function keys across Main, 2nd, 3rd, 4th, and Payment screens.",
+    title: "POS Basics & Screen Layout",
+    shortDesc: "Understand the 12 core sections of the Main POS screen and how pages and function keys navigate.",
     deckPages: "Slides 3-6",
     lessons: [
       {
         id: "les-1-1",
-        title: "Introduction to Point of Sale, Terminal Layout & Function Keys",
+        title: "Introduction to Point of Sale & Terminal Layout",
         objective: "Identify the 12 key sections of the NBS POS screen including barcode entry, line items, and function keys.",
         deckSlideRef: "Slides 3-6",
         visualAssets: [
@@ -46,51 +46,6 @@ export const TRAINING_MODULES: TrainingModule[] = [
             src: "/assets/modules/module-1-pos-basics/images/pos-screen-details.png",
             caption: "POS Screen Anatomy: Key screen regions including Transaction Info, Barcode Scanner Box, Function Keys Panel, and Totals Display.",
             alt: "Diagram of National Book Store POS Screen Details labeling all 12 key screen regions"
-          },
-          {
-            src: "/assets/modules/module-4-main-page-keys/images/function-keys-mainpage.png",
-            caption: "Function Keys - Main Page (Right Column): F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, and F9 Suspend.",
-            alt: "Main Page POS right-column function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-1-pos-basics/images/function-keys-mainpage-2.png",
-            caption: "Function Keys - Main Page (Bottom Row): F11 Page Up, F12 Page Down, F10 CSA ON/OFF (currently not in use), and F2 Lookup (Item Inquiry for SRP/Promo).",
-            alt: "Main Page POS bottom-row function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-5-second-page-functions/images/functionkeys-2ndpage.png",
-            caption: "Function Keys - 2nd Page (Right Column): Press F5 (Option) from the Main Page to access Price Change, Trx Disc, Recall, Logout, and No Sale.",
-            alt: "2nd Page POS right-column function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-1-pos-basics/images/function-keys-2ndpage-2.png",
-            caption: "Function Keys - 2nd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Reprint (reprint POS receipt).",
-            alt: "2nd Page POS bottom-row function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
-            caption: "Function Keys - 3rd Page (Right Column): Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
-            alt: "3rd Page POS right-column function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage-2.png",
-            caption: "Function Keys - 3rd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Post Void.",
-            alt: "3rd Page POS bottom-row function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-7-fourth-page-functions/images/functionkeys-4thpage.png",
-            caption: "Function Keys - 4th Page (Right Column): Trx Comment, Non Sales, Zero Rated, Return, and Refund.",
-            alt: "4th Page POS right-column function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-1-pos-basics/images/function-keys-4thpage-2.png",
-            caption: "Function Keys - 4th Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Best Buy (Bonus Buy items).",
-            alt: "4th Page POS bottom-row function keys description slide"
-          },
-          {
-            src: "/assets/modules/module-8-payment-screens/images/functionkeys-paymentscreen.png",
-            caption: "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, and F9 Sulit Coins.",
-            alt: "Payment Screen POS function keys description slide"
           }
         ],
         instructions: [
@@ -303,6 +258,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 27, 29-31",
         visualAssets: [
           {
+            src: "/assets/modules/module-4-main-page-keys/images/function-keys-mainpage.png",
+            caption: "Function Keys - Main Page (Right Column): F3 Quantity, F4 Payment, F5 Option, F6 Non Mdse, F7 Item Void, F8 Trx Void, and F9 Suspend.",
+            alt: "Main Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-mainpage-2.png",
+            caption: "Function Keys - Main Page (Bottom Row): F11 Page Up, F12 Page Down, F10 CSA ON/OFF (currently not in use), and F2 Lookup (Item Inquiry for SRP/Promo).",
+            alt: "Main Page POS bottom-row function keys description slide"
+          },
+          {
             src: "/assets/modules/module-4-main-page-keys/images/pos-quantity-step1-f3.png",
             caption: "Step 1: Press F3 (Quantity) to open the quantity multiplier prompt, enter the number of pieces (e.g. 5), then press ENTER.",
             alt: "Checkout screen displaying the F3 Quantity prompt with multiplier input"
@@ -415,6 +380,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
         objective: "Apply mandated statutory or company discounts with supervisor authorization.",
         deckSlideRef: "Slides 48, 50-53, 63-66",
         visualAssets: [
+          {
+            src: "/assets/modules/module-5-second-page-functions/images/functionkeys-2ndpage.png",
+            caption: "Function Keys - 2nd Page (Right Column): Press F5 (Option) from the Main Page to access Price Change, Trx Disc, Recall, Logout, and No Sale.",
+            alt: "2nd Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-2ndpage-2.png",
+            caption: "Function Keys - 2nd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Reprint (reprint POS receipt).",
+            alt: "2nd Page POS bottom-row function keys description slide"
+          },
           {
             src: "/assets/modules/module-5-second-page-functions/images/pos-trxdisc-step1-f6.png",
             caption: "Step 1: Navigate to the 2nd Screen of the POS register.",
@@ -542,6 +517,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
         deckSlideRef: "Slides 68-76",
         visualAssets: [
           {
+            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
+            caption: "Function Keys - 3rd Page (Right Column): Trx Journal, Sales Journal, Cashier Reading, Terminal Reading, and SDV.",
+            alt: "3rd Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage-2.png",
+            caption: "Function Keys - 3rd Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Post Void.",
+            alt: "3rd Page POS bottom-row function keys description slide"
+          },
+          {
             src: "/assets/modules/module-6-third-page-functions/images/pos-cashierread-step1-f8.png",
             caption: "Cashier Y-Reading Step 1: Press F8 (Cashier Rdg) on the 3rd Screen for end-of-shift reconciliation.",
             alt: "3rd Screen with F8 Cashier Rdg button highlighted"
@@ -641,6 +626,16 @@ export const TRAINING_MODULES: TrainingModule[] = [
         objective: "Enter BIR-compliant customer details for corporate or tax-exempt transactions.",
         deckSlideRef: "Slides 83, 86-88",
         visualAssets: [
+          {
+            src: "/assets/modules/module-7-fourth-page-functions/images/functionkeys-4thpage.png",
+            caption: "Function Keys - 4th Page (Right Column): Trx Comment, Non Sales, Zero Rated, Return, and Refund.",
+            alt: "4th Page POS right-column function keys description slide"
+          },
+          {
+            src: "/assets/modules/module-1-pos-basics/images/function-keys-4thpage-2.png",
+            caption: "Function Keys - 4th Page (Bottom Row): F11 Page Up, F12 Page Down, F1 Help (currently disabled), and F2 Best Buy (Bonus Buy items).",
+            alt: "4th Page POS bottom-row function keys description slide"
+          },
           {
             src: "/assets/modules/module-7-fourth-page-functions/images/pos-trxcomment-step1-f3.png",
             caption: "Step 1: Press F3 (TRX Comment) on the 4th Screen to open corporate billing details.",
@@ -795,6 +790,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
         objective: "Navigate to the payment screen, enter tender amount, and confirm change balance.",
         deckSlideRef: "Slides 102-103",
         visualAssets: [
+          {
+            src: "/assets/modules/module-8-payment-screens/images/functionkeys-paymentscreen.png",
+            caption: "Function Keys - Payment Screen: F1 Cancel, F2 Cash, F3 Bank Card, F5 Gift Cert, F6 Coupon, F8 Credit Memo, and F9 Sulit Coins.",
+            alt: "Payment Screen POS function keys description slide"
+          },
           {
             src: "/assets/modules/module-8-payment-screens/images/pos-cashpayment-step1-f2.png",
             caption: "Cash Tender: Cash is selected by default upon opening the Payment Screen. Directly enter the amount handed by the customer.",
