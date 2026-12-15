@@ -314,10 +314,10 @@ export function SendHrReportModal({
     : dateFormatted;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-3 sm:p-6 overflow-y-auto">
-      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-2 sm:p-6 overflow-y-auto">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[94dvh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="bg-slate-900 text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div className="bg-slate-900 text-white px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between gap-2 shrink-0">
           <div className="flex items-center space-x-3">
             <div className="w-9 h-9 rounded-lg bg-[#E4002B] flex items-center justify-center shrink-0">
               <Mail className="w-4 h-4 text-white" />
@@ -342,7 +342,7 @@ export function SendHrReportModal({
         </div>
 
         {/* Modal Body */}
-        <form onSubmit={handleSendEmail} className="flex-1 overflow-y-auto p-5 space-y-5">
+        <form onSubmit={handleSendEmail} className="flex-1 overflow-y-auto p-3.5 sm:p-5 space-y-4 sm:space-y-5">
           {/* Alerts */}
           {successMessage && (
             <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs flex items-center justify-between">
@@ -552,7 +552,7 @@ export function SendHrReportModal({
                 Training Date (Subject &amp; Body)
               </label>
               <div className="flex flex-wrap items-center gap-2 flex-1">
-                <div className="relative w-44">
+                <div className="relative w-full sm:w-44">
                   <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" />
                   <Input
                     type="date"
@@ -890,13 +890,13 @@ export function SendHrReportModal({
           </div>
 
           {/* Modal Footer */}
-          <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-200">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 sm:gap-2.5 pt-2 border-t border-slate-200">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={onClose}
-              className="text-xs font-semibold"
+              className="w-full sm:w-auto text-xs font-semibold"
             >
               Cancel
             </Button>
@@ -904,7 +904,7 @@ export function SendHrReportModal({
               type="submit"
               size="sm"
               disabled={isSending || includedRows.length === 0}
-              className="text-xs font-bold bg-[#E4002B] hover:bg-[#C30024] text-white flex items-center space-x-1.5 px-4"
+              className="w-full sm:w-auto text-xs font-bold bg-[#E4002B] hover:bg-[#C30024] text-white flex items-center justify-center space-x-1.5 px-4"
             >
               {isSending ? (
                 <>

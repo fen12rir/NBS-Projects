@@ -301,8 +301,8 @@ export default function AdminOverviewPage() {
         {/* Two-Column Grid: Branch Summary & Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Branch Summary (7 cols) */}
-          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-5">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+          <div className="lg:col-span-7 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2.5">
                 <div className="w-7 h-7 rounded-lg bg-red-50 text-[#E4002B] flex items-center justify-center">
                   <Building2 className="w-4 h-4" />
@@ -367,7 +367,7 @@ export default function AdminOverviewPage() {
           </div>
 
           {/* Recent Practice & Exam Attempts Feed (5 cols) */}
-          <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-5">
+          <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-5">
             <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
               <div className="flex items-center space-x-2.5">
                 <div className="w-7 h-7 rounded-lg bg-red-50 text-[#E4002B] flex items-center justify-center">

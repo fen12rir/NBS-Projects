@@ -130,7 +130,110 @@ export default function AdminBranchesPage() {
             </h2>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Branch Card List */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {isLoading ? (
+              <div className="py-8 text-center text-xs text-gray-400">
+                Loading branches and enrolled cashiers...
+              </div>
+            ) : (
+              branches.map((b) => {
+                const isExpanded = expandedBranch === b.code;
+                const branchTrainees = trainees.filter((t) => t.branchCode === b.code);
+                return (
+                  <div key={b.code} className="p-3.5 space-y-2.5">
+                    <div
+                      className="flex items-start justify-between gap-2 cursor-pointer"
+                      onClick={() => setExpandedBranch(isExpanded ? null : b.code)}
+                    >
+                      <div className="min-w-0">
+                        <div className="font-bold text-slate-900 text-sm">{b.name}</div>
+                        <div className="text-[11px] text-slate-500 font-mono">
+                          {b.code} • {b.region}
+                        </div>
+                      </div>
+                      <span className="shrink-0 px-2 py-0.5 text-[10px] font-mono font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 leading-none">
+                        ACTIVE
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-4 gap-1.5 text-center bg-slate-50 rounded-lg p-2 border border-slate-200/80 text-[11px]">
+                      <div>
+                        <div className="text-[10px] text-slate-400">Total</div>
+                        <div className="font-bold text-slate-800">{b.totalUsers}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">Active</div>
+                        <div className="font-bold text-emerald-700">{b.activeUsers}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">Pending</div>
+                        <div className="font-bold text-amber-600">{b.pendingUsers}</div>
+                      </div>
+                      <div>
+                        <div className="text-[10px] text-slate-400">Certified</div>
+                        <div className="font-bold text-[#E4002B]">{b.certifiedUsers}</div>
+                      </div>
+                    </div>
+
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setExpandedBranch(isExpanded ? null : b.code)}
+                      className={`w-full text-xs h-8 font-bold flex items-center justify-center space-x-1 ${
+                        isExpanded ? "border-[#E4002B] text-[#E4002B] bg-red-50" : "border-slate-300 text-slate-700"
+                      }`}
+                    >
+                      <span>{isExpanded ? "Hide Roster" : `View Cashiers (${branchTrainees.length})`}</span>
+                      {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                    </Button>
+
+                    {isExpanded && (
+                      <div className="pt-2 border-t border-red-200 space-y-2">
+                        <div className="flex flex-wrap gap-2">
+                          <Link href={`/admin/trainees?branch=${b.code}`} className="flex-1">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="w-full text-[11px] h-7 font-bold border-slate-300"
+                            >
+                              Open in Directory
+                            </Button>
+                          </Link>
+                        </div>
+                        {branchTrainees.length === 0 ? (
+                          <div className="py-4 text-center text-xs text-gray-400 bg-slate-50 rounded-lg border border-dashed border-gray-300">
+                            No trainees registered under this branch.
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            {branchTrainees.map((t) => (
+                              <Link
+                                key={t.id}
+                                href={`/admin/trainees/${t.id}`}
+                                className="block p-2.5 bg-slate-50 rounded-lg border border-slate-200 hover:border-[#E4002B]"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-bold text-xs text-slate-900 truncate">{t.fullName}</span>
+                                  <span className="text-[10px] font-mono text-slate-500 shrink-0">
+                                    {t.progressPercent}%
+                                  </span>
+                                </div>
+                                <div className="text-[10px] text-slate-500 font-mono truncate">{t.email}</div>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 uppercase font-bold border-b border-gray-200 whitespace-nowrap">
@@ -266,7 +369,7 @@ export default function AdminBranchesPage() {
                                     No trainees or cashiers currently registered under this branch.
                                   </div>
                                 ) : (
-                                  <div className="bg-white border border-gray-200 shadow-sm overflow-hidden">
+                                  <div className="bg-white border border-gray-200 shadow-sm overflow-x-auto">
                                     <table className="w-full text-left text-xs">
                                       <thead>
                                         <tr className="bg-gray-100/80 text-gray-600 uppercase font-bold border-b border-gray-200">

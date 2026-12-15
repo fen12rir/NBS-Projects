@@ -283,27 +283,29 @@ export default function AdminTraineesPage() {
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2">
               {/* Multi-Branch Picker */}
               {hasGlobalScope && (
-                <SearchableBranchSelect
-                  branches={branches}
-                  value="all"
-                  onChange={handleAddBranchFilter}
-                  placeholder="Add branch filter..."
-                  allLabel={
-                    selectedBranches.length > 0
-                      ? `All Branches (${selectedBranches.length} selected)`
-                      : `All Branches (${branches.length || 275})`
-                  }
-                />
+                <div className="w-full sm:w-auto">
+                  <SearchableBranchSelect
+                    branches={branches}
+                    value="all"
+                    onChange={handleAddBranchFilter}
+                    placeholder="Add branch filter..."
+                    allLabel={
+                      selectedBranches.length > 0
+                        ? `All Branches (${selectedBranches.length} selected)`
+                        : `All Branches (${branches.length || 275})`
+                    }
+                  />
+                </div>
               )}
 
               {/* Status Filter */}
               <select
                 value={selectedStatus}
                 onChange={(e) => setSelectedStatus(e.target.value)}
-                className="text-xs h-9 border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#E4002B]/20 focus:border-[#E4002B]"
+                className="w-full sm:w-auto text-xs h-9 border border-slate-300 rounded-lg bg-white px-3 py-1.5 text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-[#E4002B]/20 focus:border-[#E4002B]"
               >
                 <option value="all">All Account Statuses</option>
                 <option value="active">Active Accounts</option>
@@ -314,14 +316,14 @@ export default function AdminTraineesPage() {
               </select>
 
               {/* Exam Date Range */}
-              <div className="flex items-center gap-1.5 text-xs">
+              <div className="grid grid-cols-[auto_1fr_auto_1fr] sm:flex items-center gap-1.5 text-xs">
                 <span className="text-[11px] font-semibold text-slate-500">Exam:</span>
                 <Input
                   type="date"
                   value={examFrom}
                   onChange={(e) => setExamFrom(e.target.value)}
                   title="Practical Exam From Date"
-                  className="text-xs h-9 w-[135px]"
+                  className="text-xs h-9 w-full sm:w-[135px] min-w-0"
                 />
                 <span className="text-slate-400">-</span>
                 <Input
@@ -329,7 +331,7 @@ export default function AdminTraineesPage() {
                   value={examTo}
                   onChange={(e) => setExamTo(e.target.value)}
                   title="Practical Exam To Date"
-                  className="text-xs h-9 w-[135px]"
+                  className="text-xs h-9 w-full sm:w-[135px] min-w-0"
                 />
               </div>
 
@@ -343,7 +345,7 @@ export default function AdminTraineesPage() {
                   setExamFrom("");
                   setExamTo("");
                 }}
-                className="text-xs h-9"
+                className="text-xs h-9 w-full sm:w-auto"
               >
                 Reset
               </Button>
@@ -388,7 +390,153 @@ export default function AdminTraineesPage() {
 
         {/* Trainees Table Card */}
         <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {isLoading ? (
+              <div className="py-8 text-center text-xs text-gray-400">
+                Loading trainee records...
+              </div>
+            ) : trainees.length === 0 ? (
+              <div className="py-12 px-4 text-center text-gray-400">
+                <Users className="w-8 h-8 mx-auto mb-2 opacity-50" />
+                <div className="font-bold text-gray-700 text-sm">No trainees found matching criteria</div>
+                <div className="text-[11px] text-gray-400 mt-0.5">
+                  Try clearing search terms or selecting another branch.
+                </div>
+              </div>
+            ) : (
+              trainees.map((t) => (
+                <div key={t.id} className="p-3.5 space-y-2.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <Link
+                        href={`/admin/trainees/${t.id}`}
+                        className="font-bold text-slate-900 hover:text-[#E4002B] text-sm block truncate"
+                      >
+                        {t.fullName}
+                      </Link>
+                      <div className="text-[11px] text-slate-500 font-mono break-all">
+                        {t.email}
+                      </div>
+                      <div className="text-[11px] text-slate-600 mt-0.5">
+                        <span className="font-semibold">{t.branchName}</span>{" "}
+                        <span className="text-slate-400 font-mono">({t.branchCode})</span>
+                      </div>
+                    </div>
+                    <span
+                      className={`shrink-0 inline-flex items-center justify-center px-2 py-0.5 rounded-none text-[10px] font-mono font-bold uppercase leading-none ${
+                        t.status === "active"
+                          ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          : t.status === "pending"
+                          ? "bg-amber-50 text-amber-700 border border-amber-200"
+                          : t.status === "deactivated"
+                          ? "bg-slate-100 text-slate-600 border border-slate-200"
+                          : "bg-rose-50 text-rose-700 border border-rose-200"
+                      }`}
+                    >
+                      {t.status === "deactivated" ? "ARCHIVED" : t.status}
+                    </span>
+                  </div>
+
+                  {/* Progress Bar */}
+                  <div>
+                    <div className="flex items-center justify-between text-[11px] mb-1">
+                      <span className="font-semibold text-slate-700">
+                        {t.completedLessonsCount} / {t.totalLessonsCount} lessons
+                      </span>
+                      <span className="text-slate-500 font-semibold">{t.progressPercent}%</span>
+                    </div>
+                    <div className="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full ${
+                          t.progressPercent === 100 ? "bg-emerald-500" : "bg-[#E4002B]"
+                        }`}
+                        style={{ width: `${t.progressPercent}%` }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Exam & Expiry Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div className="flex items-center gap-1.5">
+                      {t.examPassed ? (
+                        <span className="inline-flex items-center space-x-1 text-emerald-700 font-semibold">
+                          <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                          <span>Passed ({t.examScore}%)</span>
+                        </span>
+                      ) : t.examScore !== null && t.examScore !== undefined ? (
+                        <span className="text-rose-600 font-semibold">
+                          Failed ({t.examScore}%)
+                        </span>
+                      ) : (
+                        <span className="text-slate-400">Exam: Not taken</span>
+                      )}
+                      {t.isCertified && (
+                        <span className="inline-flex items-center space-x-0.5 text-[9px] font-bold uppercase text-[#E4002B] bg-red-50 px-1.5 py-0.5 border border-red-200 leading-none">
+                          <Award className="w-3 h-3 shrink-0" />
+                          <span>Certified</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-slate-500">
+                      {t.isExpired ? (
+                        <span className="text-rose-700 font-bold">Expired</span>
+                      ) : t.isExpiringSoon ? (
+                        <span className="text-amber-700 font-bold">Expiring Soon</span>
+                      ) : t.accessExpiresAt ? (
+                        <span>Exp: {new Date(t.accessExpiresAt).toLocaleDateString()}</span>
+                      ) : (
+                        <span>No Expiry</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Mobile Actions */}
+                  <div className="flex items-center gap-2 pt-1">
+                    <Link href={`/admin/trainees/${t.id}`} className="flex-1">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="w-full text-xs h-8 border-slate-300 font-bold hover:text-[#E4002B] hover:border-[#E4002B]"
+                      >
+                        <span>View Record</span>
+                        <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
+                      </Button>
+                    </Link>
+                    {!isHr && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleArchiveToggle(t)}
+                        title={t.status === "deactivated" ? "Restore Trainee" : "Archive Trainee"}
+                        className="h-8 px-2.5 text-xs font-semibold border-slate-300"
+                      >
+                        {t.status === "deactivated" ? (
+                          <RotateCcw className="w-3.5 h-3.5 text-emerald-600" />
+                        ) : (
+                          <Archive className="w-3.5 h-3.5 text-amber-600" />
+                        )}
+                      </Button>
+                    )}
+                    {isSuper && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => handleDeleteTrainee(t)}
+                        title="Delete Trainee Permanently"
+                        className="h-8 px-2.5 text-xs font-semibold border-rose-200 text-rose-600 hover:bg-rose-50"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 whitespace-nowrap">

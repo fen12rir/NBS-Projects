@@ -186,6 +186,21 @@ export async function POST(request: NextRequest) {
     return response;
   } catch (error: any) {
     console.error("Login error:", error);
+    const code = error?.code || "";
+    if (
+      code === "PROTOCOL_SEQUENCE_TIMEOUT" ||
+      code === "ETIMEDOUT" ||
+      code === "ECONNREFUSED" ||
+      code === "PROTOCOL_CONNECTION_LOST"
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "Unable to reach the database right now (connection timed out). Please try again in a moment, or check the MariaDB service on the server.",
+        },
+        { status: 503 }
+      );
+    }
     return NextResponse.json(
       { error: error?.message || "An unexpected error occurred during login." },
       { status: 500 }

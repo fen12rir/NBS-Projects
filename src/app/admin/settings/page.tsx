@@ -206,7 +206,7 @@ export default function AdminSettingsPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Change Password Card (7 cols) */}
-          <div className="md:col-span-7 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-6 space-y-4">
+          <div className="md:col-span-7 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-6 space-y-4">
             <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
               <Lock className="w-4 h-4 text-[#E4002B]" />
               <h2 className="text-sm font-bold text-slate-900">
@@ -272,7 +272,7 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Account Profile Summary Card (5 cols) */}
-          <div className="md:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-6 space-y-4">
+          <div className="md:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-6 space-y-4">
             <div className="flex items-center space-x-2 pb-3 border-b border-slate-100">
               <Shield className="w-4 h-4 text-slate-700" />
               <h2 className="text-sm font-bold text-slate-900">

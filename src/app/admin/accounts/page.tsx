@@ -307,7 +307,7 @@ export default function AdminAccountsPage() {
               </Button>
 
               {inviteMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-64 bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50">
+                <div className="absolute left-0 sm:left-auto sm:right-0 mt-1.5 w-64 max-w-[calc(100vw-2rem)] bg-white border border-slate-200 rounded-xl shadow-lg py-1.5 z-50">
                   <div className="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-100">
                     Select Role for Registration Link
                   </div>
@@ -628,8 +628,8 @@ export default function AdminAccountsPage() {
 
         {/* Modal: Create Administrator */}
         {showCreateModal && (
-          <div className="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white max-w-lg w-full border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+            <div className="bg-white max-w-lg w-full max-h-[90dvh] overflow-y-auto border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center space-x-2 text-slate-900 font-bold text-base">
                   <div className="w-8 h-8 rounded-lg bg-red-50 text-[#E4002B] flex items-center justify-center">

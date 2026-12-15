@@ -295,15 +295,15 @@ export default function TraineeDetailPage() {
             </div>
 
             {/* Quick Summary Metrics */}
-            <div className="flex items-center space-x-4 text-xs shrink-0">
-              <div className="text-right">
+            <div className="flex items-center space-x-4 text-xs shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 w-full sm:w-auto">
+              <div className="text-left sm:text-right">
                 <div className="text-gray-400 font-mono text-[10px] uppercase">Progress</div>
                 <div className="font-mono font-extrabold text-base text-gray-900">
                   {completedLessonsSet.size} / {totalLessons} ({progressPercent}%)
                 </div>
               </div>
               <div className="h-8 w-px bg-gray-200" />
-              <div className="text-right">
+              <div className="text-left sm:text-right">
                 <div className="text-gray-400 font-mono text-[10px] uppercase">Access Status</div>
                 <div className="font-mono font-bold text-sm">
                   {daysRemaining !== null ? (
@@ -323,7 +323,7 @@ export default function TraineeDetailPage() {
           </div>
 
           {/* Details Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-4 text-xs">
             <div className="min-w-0">
               <span className="text-gray-500 block text-[10px] uppercase font-bold">Email Address</span>
               <span className="font-mono font-bold text-gray-800 break-all">{trainee.email}</span>
@@ -393,7 +393,7 @@ export default function TraineeDetailPage() {
                 {trainee.accessExpiresAt ? new Date(trainee.accessExpiresAt).toLocaleDateString() : "Unlimited"}
               </span>
             </div>
-            <div className="min-w-0 col-span-2">
+            <div className="min-w-0 sm:col-span-2">
               <span className="text-gray-500 block text-[10px] uppercase font-bold">POS Terminal Login (UserName / Password)</span>
               <div className="flex flex-wrap items-center gap-2 mt-0.5">
                 <span className="font-mono font-bold text-gray-900 bg-slate-100 border border-slate-200 px-2 py-0.5">
@@ -415,7 +415,7 @@ export default function TraineeDetailPage() {
 
         {/* Access Control & Actions Card */}
         {!isHr && (
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-xs">
           <div className="flex items-center space-x-2 pb-3 mb-4 border-b border-slate-100">
             <Lock className="w-4 h-4 text-[#E4002B]" />
             <h2 className="text-sm font-bold text-slate-900">
@@ -817,7 +817,7 @@ export default function TraineeDetailPage() {
         })()}
 
         {/* Assessment Attempts History */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-xs">
           <div className="pb-3 mb-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="text-sm font-bold text-slate-900">
               Scenario &amp; Skills Assessment History ({attempts.length})

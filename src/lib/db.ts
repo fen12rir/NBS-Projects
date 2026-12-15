@@ -25,7 +25,7 @@ export const dbPool =
     queueLimit: 0,
     // Stale Connection Guard
     maxIdle: 5,
-    idleTimeout: 60_000,
+    idleTimeout: 30_000,
     enableKeepAlive: true,
     keepAliveInitialDelay: 10_000,
     connectTimeout: 8_000,
@@ -33,9 +33,40 @@ export const dbPool =
 
 globalForDb.pool = dbPool;
 
+const RETRYABLE_DB_ERROR_CODES = new Set([
+  "PROTOCOL_SEQUENCE_TIMEOUT",
+  "PROTOCOL_CONNECTION_LOST",
+  "ECONNRESET",
+  "EPIPE",
+  "ETIMEDOUT",
+  "PROTOCOL_ENQUEUE_AFTER_FATAL_ERROR",
+]);
+
 export async function query<T = any>(sql: string, params?: any[]): Promise<T> {
-  const [results] = await dbPool.execute({ sql, timeout: 10_000 }, params);
-  return results as T;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const conn = await dbPool.getConnection();
+    let destroyed = false;
+    try {
+      const [results] = await conn.execute({ sql, timeout: 15_000 }, params);
+      return results as T;
+    } catch (err: any) {
+      const code = err?.code || "";
+      if (RETRYABLE_DB_ERROR_CODES.has(code)) {
+        // Destroy dead/stuck socket so it is never returned to the pool
+        conn.destroy();
+        destroyed = true;
+        if (attempt === 0) {
+          continue;
+        }
+      }
+      throw err;
+    } finally {
+      if (!destroyed) {
+        conn.release();
+      }
+    }
+  }
+  throw new Error("Database query failed after retry.");
 }
 
 export async function ensurePosCredentialColumns(): Promise<void> {

@@ -314,7 +314,109 @@ export default function AdminApprovalsPage() {
             </div>
           )}
 
-          <div className="overflow-x-auto">
+          {/* Mobile Card List */}
+          <div className="md:hidden divide-y divide-slate-200">
+            {isLoading ? (
+              <div className="py-8 text-center text-xs text-gray-400">
+                Loading pending approvals...
+              </div>
+            ) : pendingList.length === 0 ? (
+              <div className="py-12 px-4 text-center text-gray-400">
+                <CheckCircle2 className="w-8 h-8 text-emerald-500 mx-auto mb-2 opacity-80" />
+                <div className="font-bold text-gray-700 text-sm">Approval queue is empty</div>
+                <div className="text-[11px] text-gray-400 mt-0.5">
+                  All trainee registrations for your branch have been verified.
+                </div>
+              </div>
+            ) : (
+              pendingList.map((t) => {
+                const isChecked = selectedIds.includes(t.id);
+                return (
+                  <div
+                    key={t.id}
+                    className={`p-3.5 space-y-2.5 ${isChecked ? "bg-red-50/40" : ""}`}
+                  >
+                    <div className="flex items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={isChecked}
+                        onChange={() => toggleSelectOne(t.id)}
+                        aria-label={`Select ${t.fullName}`}
+                        className="w-4 h-4 mt-0.5 accent-[#E4002B] cursor-pointer shrink-0"
+                      />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-bold text-gray-900 text-sm">{t.fullName}</span>
+                          {t.role && t.role !== "trainee" && (
+                            <span
+                              className={`px-1.5 py-0.5 text-[10px] font-mono font-bold uppercase leading-none ${
+                                t.role === "super_admin"
+                                  ? "bg-slate-900 text-white"
+                                  : t.role === "hr"
+                                  ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                                  : "bg-blue-50 text-blue-700 border border-blue-200"
+                              }`}
+                            >
+                              {t.role === "super_admin"
+                                ? "SUPER ADMIN"
+                                : t.role === "hr"
+                                ? "HR PARTNER"
+                                : "BRANCH ADMIN"}
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-[11px] text-gray-700 font-mono break-all flex items-center gap-1.5">
+                          <Mail className="w-3 h-3 text-gray-400 shrink-0" />
+                          <span>{t.email}</span>
+                        </div>
+                        <div className="text-[11px] text-gray-500 font-mono flex items-center gap-1.5">
+                          <Phone className="w-3 h-3 text-gray-400 shrink-0" />
+                          <span>{t.contactNo}</span>
+                        </div>
+                        <div className="text-[11px] text-gray-800">
+                          <span className="font-bold">{t.branchName}</span>{" "}
+                          <span className="text-gray-500 font-mono">({t.branchCode})</span>
+                        </div>
+                        <div className="text-[10px] text-gray-400 font-mono">
+                          Registered: {new Date(t.createdAt).toLocaleString()}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 pt-1">
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          setApprovingTrainees([t]);
+                          setSelectedDays(defaultDays);
+                          setIsUnlimited(false);
+                        }}
+                        className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs h-8 flex items-center justify-center space-x-1"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        <span>Approve</span>
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => {
+                          setRejectingTrainees([t]);
+                          setRejectionReason("");
+                        }}
+                        className="w-full border-red-300 text-red-700 hover:bg-red-50 font-bold text-xs h-8 flex items-center justify-center space-x-1"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                        <span>Reject</span>
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="bg-gray-100 text-gray-700 uppercase font-bold border-b border-gray-200 whitespace-nowrap">
@@ -448,8 +550,8 @@ export default function AdminApprovalsPage() {
 
         {/* Modal: Approve Trainee(s) & Set Expiry */}
         {approvingTrainees.length > 0 && (
-          <div className="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-            <div className="bg-white max-w-md w-full border border-slate-200 rounded-2xl p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-[9999] bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+            <div className="bg-white max-w-md w-full max-h-[90dvh] overflow-y-auto border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xl space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center space-x-2.5 text-emerald-700 font-bold text-base">
                   <CheckCircle2 className="w-5 h-5" />
