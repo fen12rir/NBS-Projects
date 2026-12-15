@@ -368,7 +368,7 @@ export default function ModuleDetailPage() {
         )}
 
         {/* Sticky Module Navigation Footer */}
-        <div className="sticky bottom-3 z-20 bg-white border-2 border-gray-300 shadow-lg p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="sticky bottom-0 z-20 bg-white border-t-2 sm:border-2 border-gray-300 shadow-lg px-3 py-2.5 sm:p-4 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:pb-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">
           {prevModule ? (
             <Link href={`/modules/${prevModule.id}`} className="w-full sm:w-auto">
               <Button

@@ -27,7 +27,7 @@ export function LearningShell({
   };
 
   return (
-    <div className="h-screen flex flex-col bg-gray-50 text-gray-900 font-sans overflow-hidden">
+    <div className="h-[100dvh] flex flex-col bg-gray-50 text-gray-900 font-sans overflow-hidden">
       <DashboardHeader
         onToggleSidebar={handleToggleSidebar}
         isSidebarOpen={!isSidebarCollapsedDesktop}
@@ -44,7 +44,7 @@ export function LearningShell({
           onToggleDesktop={() => setIsSidebarCollapsedDesktop(true)}
         />
 
-        <main className="flex-1 min-w-0 overflow-y-auto">
+        <main className="flex-1 min-w-0 overflow-y-auto pb-6 sm:pb-0">
           {children}
         </main>
       </div>
