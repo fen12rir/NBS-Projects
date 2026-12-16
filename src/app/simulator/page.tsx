@@ -1619,6 +1619,12 @@ function SimulatorContent() {
   const getPartialPaidTotal = () =>
     partialPayments.reduce((sum, p) => sum + p.amount, 0) + (sulitCoinsRedeemedAmount || 0);
 
+  const totals = calculateTotals(
+    state.lineItems,
+    state.appliedDiscount?.percent || 0,
+    state.isZeroRated
+  );
+
   const getRemainingBalanceDue = () =>
     Math.max(0, Number((totals.totalAmount - getPartialPaidTotal()).toFixed(2)));
 
@@ -4351,11 +4357,6 @@ function SimulatorContent() {
     );
   }
 
-  const totals = calculateTotals(
-    state.lineItems,
-    state.appliedDiscount?.percent || 0,
-    state.isZeroRated
-  );
   const activeItems = state.lineItems.filter((i) => !i.isVoided);
   const lastItem = activeItems[activeItems.length - 1];
   const rightKeys = RIGHT_FUNCTION_KEYS[state.currentPage] || [];
