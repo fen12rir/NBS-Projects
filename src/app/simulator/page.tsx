@@ -3259,30 +3259,38 @@ function SimulatorContent() {
     if (!activeGuidedStep || isExamMode || isExamCompleted) return null;
     const stepNum = currentStepIndex + 1;
     const exp = activeGuidedStep.expectedAction;
+    const stripDashes = (v: string) => v.replace(/[\s-]/g, "").toUpperCase();
 
     if (exp === "SWIPE_CARD" && selectedTenderMethod === "BANK_CARD") {
       if (bankCardStep === "DETAILS") {
-        const amtLabel = (getRemainingBalanceDue() || 0).toFixed(2);
-        if (!bankCardHolder.trim()) {
+        const expectedAmt = getRemainingBalanceDue() || 0;
+        const amtLabel = expectedAmt.toFixed(2);
+        const parsedAmt = parseFloat(bankCardAmountInput);
+        const expectedAuth = (currentCardAuth || "AP8812").toUpperCase();
+        const expectedSlip = currentCardInvoice || "004921";
+
+        if (bankCardHolder.trim().toUpperCase() !== "X") {
           return `Step ${stepNum} (1/4): Press 'H' then 'X' for Card Holder.`;
         }
-        if (!bankCardAmountInput.trim()) {
+        if (!Number.isFinite(parsedAmt) || Math.abs(parsedAmt - expectedAmt) >= 0.01) {
           return `Step ${stepNum} (2/4): Enter Credit Amount (${amtLabel}).`;
         }
-        if (!bankCardAuthCode.trim()) {
-          return `Step ${stepNum} (3/4): Enter Authorization Code (${currentCardAuth || "AP8812"}).`;
+        if (bankCardAuthCode.trim().length < expectedAuth.length) {
+          return `Step ${stepNum} (3/4): Enter Authorization Code (${expectedAuth}).`;
         }
-        if (!bankCardSlipNo.trim()) {
-          return `Step ${stepNum} (4/4): Enter Sales Slip No. (${currentCardInvoice || "004921"}), then press Ok.`;
+        if (bankCardSlipNo.trim().length < expectedSlip.length) {
+          return `Step ${stepNum} (4/4): Enter Sales Slip No. (${expectedSlip}), then press Ok.`;
         }
         return `Step ${stepNum}: Press Ok (or ENTER) to complete card payment.`;
       }
       if (bankCardStep === "EWALLET_DETAILS") {
-        const amtLabel = (getRemainingBalanceDue() || 0).toFixed(2);
-        if (!bankCardAmountInput.trim()) {
+        const expectedAmt = getRemainingBalanceDue() || 0;
+        const amtLabel = expectedAmt.toFixed(2);
+        const parsedAmt = parseFloat(bankCardAmountInput);
+        if (!Number.isFinite(parsedAmt) || Math.abs(parsedAmt - expectedAmt) >= 0.01) {
           return `Step ${stepNum} (1/2): Enter the Amount (${amtLabel}).`;
         }
-        if (!bankCardRefNo.trim()) {
+        if (bankCardRefNo.trim().length < 6) {
           return `Step ${stepNum} (2/2): Enter the Reference / Voucher Code, then press Ok.`;
         }
         return `Step ${stepNum}: Press Ok (or ENTER) to complete payment.`;
@@ -3290,22 +3298,29 @@ function SimulatorContent() {
     }
 
     if (exp === "REDEEM_SULIT_COINS" && bankCardStep === "EWALLET_DETAILS") {
+      const expectedCoins =
+        activeGuidedStep.expectedData !== undefined
+          ? Number(activeGuidedStep.expectedData)
+          : getRemainingBalanceDue() || 0;
       const amtLabel =
         activeGuidedStep.expectedData !== undefined
           ? String(activeGuidedStep.expectedData)
-          : (getRemainingBalanceDue() || 0).toFixed(2);
-      if (!bankCardAmountInput.trim()) {
+          : expectedCoins.toFixed(2);
+      const parsedCoins = parseFloat(bankCardAmountInput);
+      const expectedQr = "20221003LN000004";
+
+      if (!Number.isFinite(parsedCoins) || Math.abs(parsedCoins - expectedCoins) >= 0.01) {
         return `Step ${stepNum} (1/3): Enter Sulit Coins Amount (${amtLabel}).`;
       }
-      if (!customerQrInput.trim()) {
-        return `Step ${stepNum} (2/3): Enter Customer QR (20221003LN000004).`;
+      if (stripDashes(customerQrInput) !== stripDashes(expectedQr)) {
+        return `Step ${stepNum} (2/3): Enter Customer QR (${expectedQr}).`;
       }
       return `Step ${stepNum} (3/3): Press Ok (or ENTER) to redeem Sulit Coins.`;
     }
 
     if (exp === "SUBMIT_LNQR" && isLnqrScanScreenOpen) {
       const qr = activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "20221003LN000004";
-      if (!customerQrInput.trim()) {
+      if (stripDashes(customerQrInput) !== stripDashes(qr)) {
         return `Step ${stepNum} (1/2): Enter Customer QR (${qr}).`;
       }
       return `Step ${stepNum} (2/2): Press TAB to [Ok], then press ENTER.`;
@@ -3313,7 +3328,7 @@ function SimulatorContent() {
 
     if (exp === "SUBMIT_LNC" && isLncCardScreenOpen) {
       const card = activeGuidedStep.expectedData ? String(activeGuidedStep.expectedData) : "1008-2024-9901";
-      if (!customerLncInput.trim()) {
+      if (stripDashes(customerLncInput) !== stripDashes(card)) {
         return `Step ${stepNum} (1/2): Enter Laking National Card No. (${card}).`;
       }
       return `Step ${stepNum} (2/2): Press TAB to [Ok], then press ENTER.`;
@@ -3325,12 +3340,18 @@ function SimulatorContent() {
       selectedTenderMethod === "CASH" &&
       !isLnqrTenderProcessed
     ) {
-      const amt =
-        activeGuidedStep.expectedData !== undefined
-          ? String(activeGuidedStep.expectedData)
-          : (getRemainingBalanceDue() || 0).toFixed(2);
-      if (!lnqrCashTenderInput.trim()) {
-        return `Step ${stepNum} (1/2): Enter Cash Amount (${amt}).`;
+      const remainingDue = getRemainingBalanceDue() || 0;
+      const hasExpectedAmt =
+        activeGuidedStep.expectedData !== undefined &&
+        Number.isFinite(Number(activeGuidedStep.expectedData));
+      const targetAmt = hasExpectedAmt ? Number(activeGuidedStep.expectedData) : remainingDue;
+      const amtLabel = hasExpectedAmt
+        ? String(activeGuidedStep.expectedData)
+        : remainingDue.toFixed(2);
+      const parsedCash = parseFloat(lnqrCashTenderInput);
+
+      if (!Number.isFinite(parsedCash) || parsedCash < targetAmt - 0.009) {
+        return `Step ${stepNum} (1/2): Enter Cash Amount (${amtLabel}).`;
       }
       return `Step ${stepNum} (2/2): Press ENTER to process Cash payment.`;
     }
