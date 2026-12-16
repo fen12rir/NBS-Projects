@@ -1507,7 +1507,44 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedAction: "ADD_ITEM",
         expectedData: "NBS-CAL-005",
         hint: "Type NBS-CAL-005 in the yellow barcode input and press Enter.",
-        errorFeedback: "Scan or enter 'NBS-CAL-005' to complete the Zero-Rated sale practice."
+        errorFeedback: "Scan or enter 'NBS-CAL-005' to record the Zero-Rated item."
+      },
+      {
+        stepNumber: 16,
+        instruction: "Step 16: Press F4 (PAYMENT) to proceed to checkout for the Zero-Rated sale.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Click F4 Payment on the right column or press F4.",
+        errorFeedback: "Press F4 (PAYMENT) to open the payment flow."
+      },
+      {
+        stepNumber: 17,
+        instruction: "Step 17: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
+        expectedAction: "CONFIRM_BEST_BUY",
+        hint: "Press Alt+B or click [CANCEL], then confirm [Yes].",
+        errorFeedback: "Close the Bonus Buy List with Alt+B -> Yes."
+      },
+      {
+        stepNumber: 18,
+        instruction: "Step 18: Press F4 (PAYMENT) again to open the 'Choose Option' loyalty prompt.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment.",
+        errorFeedback: "Press F4 (PAYMENT) again to open the loyalty prompt."
+      },
+      {
+        stepNumber: 19,
+        instruction: "Step 19: Customer has no loyalty card. Press 1 (None) to open Payment Screen.",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 on your keyboard or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to open the Payment Screen."
+      },
+      {
+        stepNumber: 20,
+        instruction: "Step 20: Customer hands ₱500.00. Enter '500' and press ENTER to complete the Zero-Rated sale.",
+        expectedAction: "CONFIRM_TENDER",
+        expectedData: 500,
+        hint: "Type 500 in Cash Amount and press Enter to finish the Zero-Rated transaction.",
+        errorFeedback: "Enter 500 and press Enter to complete the Zero-Rated payment."
       }
     ]
   },
@@ -1639,35 +1676,80 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 9,
-        instruction: "Step 9: Back on the Main Screen, press F11 (PAGE UP) to jump directly back to the 4th Screen.",
+        instruction: "Step 9: Enter 'NBS-CAL-005' (Sci Calculator) in the Barcode box and press ENTER.",
+        expectedAction: "ADD_ITEM",
+        expectedData: "NBS-CAL-005",
+        hint: "Type NBS-CAL-005 in the yellow barcode input and press Enter.",
+        errorFeedback: "Scan or enter 'NBS-CAL-005' to record the Zero-Rated item."
+      },
+      {
+        stepNumber: 10,
+        instruction: "Step 10: Press F4 (PAYMENT) to proceed to checkout for the Zero-Rated sale.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Click F4 Payment on the right column or press F4.",
+        errorFeedback: "Press F4 (PAYMENT) to open the payment flow."
+      },
+      {
+        stepNumber: 11,
+        instruction: "Step 11: No paper bag needed. Press Alt+B (CANCEL) and confirm [Yes].",
+        expectedAction: "CONFIRM_BEST_BUY",
+        hint: "Press Alt+B or click [CANCEL], then confirm [Yes].",
+        errorFeedback: "Close the Bonus Buy List with Alt+B -> Yes."
+      },
+      {
+        stepNumber: 12,
+        instruction: "Step 12: Press F4 (PAYMENT) again to open the 'Choose Option' loyalty prompt.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment.",
+        errorFeedback: "Press F4 (PAYMENT) again to open the loyalty prompt."
+      },
+      {
+        stepNumber: 13,
+        instruction: "Step 13: Customer has no loyalty card. Press 1 (None) to open Payment Screen.",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 on your keyboard or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to open the Payment Screen."
+      },
+      {
+        stepNumber: 14,
+        instruction: "Step 14: Customer hands ₱500.00. Enter '500' and press ENTER to complete the Zero-Rated sale.",
+        expectedAction: "CONFIRM_TENDER",
+        expectedData: 500,
+        hint: "Type 500 in Cash Amount and press Enter to finish the Zero-Rated transaction.",
+        errorFeedback: "Enter 500 and press Enter to complete the Zero-Rated payment."
+      },
+      {
+        stepNumber: 15,
+        instruction: "Step 15: Back on the Main Screen, press F11 (PAGE UP) to jump directly back to the 4th Screen.",
         expectedAction: "PAGE_UP",
         hint: "Press F11 on your keyboard or click the F11 Page Up arrow button.",
         errorFeedback: "Press F11 (PAGE UP) to return to the 4th Screen."
       },
       {
-        stepNumber: 10,
-        instruction: "Step 10: Initiate a cash Refund exception by pressing F10 (REFUND) on the 4th Screen.",
+        stepNumber: 16,
+        instruction: "Step 16: Initiate a cash Refund exception by pressing F10 (REFUND) on the 4th Screen.",
         expectedAction: "REFUND",
         hint: "Click F10 Refund at the bottom of the 4th Screen keypad.",
         errorFeedback: "Press F10 (REFUND) on the 4th Screen."
       },
       {
-        stepNumber: 11,
-        instruction: "Step 11: Click [Yes] (or press ENTER) on the Manager Override screen to authorize the refund.",
+        stepNumber: 17,
+        instruction: "Step 17: Click [Yes] (or press ENTER) on the Manager Override screen to authorize the refund.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen for Refund.",
         errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen to authorize the refund."
       },
       {
-        stepNumber: 12,
-        instruction: "Step 12: Enter or verify the ORNO and continue to the refund confirmation screen.",
+        stepNumber: 18,
+        instruction: "Step 18: Enter or verify the ORNO and continue to the refund confirmation screen.",
         expectedAction: "REFUND_ORNO",
         hint: "Enter the ORNO in the Refund form and press Alt+Enter or click Ok.",
         errorFeedback: "Enter the ORNO and continue to the refund confirmation screen."
       },
       {
-        stepNumber: 13,
-        instruction: "Step 13: Review the refund details and press ENTER on [Yes] to confirm.",
+        stepNumber: 19,
+        instruction: "Step 19: Review the refund details and press ENTER on [Yes] to confirm.",
         expectedAction: "CONFIRM_REFUND",
         hint: "Review the displayed receipt and click Yes or press Enter to confirm the refund.",
         errorFeedback: "Review the refund receipt and confirm the refund."
