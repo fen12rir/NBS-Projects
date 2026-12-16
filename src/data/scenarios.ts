@@ -1110,9 +1110,9 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   // =========================================================================
   {
     id: "scen-les-6-1",
-    title: "Lesson 6-1 Practice: Journals, Cashier (Y) & Terminal (Z) Readings",
+    title: "Lesson 6-1 Practice: Cashier (Y) & Terminal (Z) Readings",
     reminder: "Reminder: End-of-Day Closing order is SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Once Z-Reading prints, the terminal clears automatically (no F8 Logout).",
-    description: "Navigate to the 3rd Screen, inspect and close the Transaction Journal (F4) and Sales Journal (F6), print the shift Cashier Reading (F8 -> Print), and complete the end-of-day Terminal Reading (F9 -> Yes -> Print).",
+    description: "Navigate to the 3rd Screen, print the shift Cashier Reading (F8 -> Print), and complete the end-of-day Terminal Reading (F9 -> Yes -> Print).",
     moduleRef: "mod-6",
     lessonRef: "les-6-1",
     passingScore: 70,
@@ -1133,63 +1133,35 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: On the 3rd Screen, open the electronic Transaction Journal by pressing F4 (TRX JOURNAL).",
-        expectedAction: "TRX_JOURNAL",
-        hint: "Click F4 Trx Journal on the 3rd Screen or press F4.",
-        errorFeedback: "Press F4 (TRX JOURNAL) on the 3rd Screen."
-      },
-      {
-        stepNumber: 4,
-        instruction: "Step 4: Review the Transaction Journal tape, then click 'Back (Alt + B)' or press ESC to return to the 3rd Screen.",
-        expectedAction: "CLOSE_JOURNAL",
-        hint: "Click Back (Alt + B) or press ESC.",
-        errorFeedback: "Close the Transaction Journal with Back (Alt + B) or ESC."
-      },
-      {
-        stepNumber: 5,
-        instruction: "Step 5: Next, inspect the daily Sales Journal by pressing F6 (SALES JOURNAL) on the 3rd Screen.",
-        expectedAction: "SALES_JOURNAL",
-        hint: "Click F6 Sales Journal on the 3rd Screen or press F6.",
-        errorFeedback: "Press F6 (SALES JOURNAL) on the 3rd Screen."
-      },
-      {
-        stepNumber: 6,
-        instruction: "Step 6: Review the Sales Journal record, then click 'Back (Alt + B)' or press ESC to return to the 3rd Screen.",
-        expectedAction: "CLOSE_JOURNAL",
-        hint: "Click Back (Alt + B) or press ESC.",
-        errorFeedback: "Close the Sales Journal with Back (Alt + B) or ESC."
-      },
-      {
-        stepNumber: 7,
-        instruction: "Step 7: Open your end-of-shift Cashier (Y) Reading by pressing F8 (CASHIER RDG).",
+        instruction: "Step 3: Open your end-of-shift Cashier (Y) Reading by pressing F8 (CASHIER RDG).",
         expectedAction: "READING_Y",
         hint: "Click F8 Cashier Rdg on the 3rd Screen or press F8.",
         errorFeedback: "Press F8 (CASHIER RDG) on the 3rd Screen."
       },
       {
-        stepNumber: 8,
-        instruction: "Step 8: On the Y-Reading screen, press ENTER or click 'Print (Enter)' to generate and print the shift summary.",
+        stepNumber: 4,
+        instruction: "Step 4: On the Y-Reading screen, press ENTER or click 'Print (Enter)' to generate and print the shift summary.",
         expectedAction: "PRINT_READING_Y",
         hint: "Click 'Print (Enter)' or press Enter to print the Y-Reading.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Y-Reading."
       },
       {
-        stepNumber: 9,
-        instruction: "Step 9: Open the end-of-day Terminal (Z) Reading by pressing F9 (TERMINAL RDG) on the 3rd Screen.",
+        stepNumber: 5,
+        instruction: "Step 5: Open the end-of-day Terminal (Z) Reading by pressing F9 (TERMINAL RDG) on the 3rd Screen.",
         expectedAction: "READING_Z",
         hint: "Click F9 Terminal Rdg on the 3rd Screen or press F9.",
         errorFeedback: "Press F9 (TERMINAL RDG) on the 3rd Screen."
       },
       {
-        stepNumber: 10,
-        instruction: "Step 10: On REGISTER CLEARING, press ENTER on [Yes] to clear terminal totals.",
+        stepNumber: 6,
+        instruction: "Step 6: On REGISTER CLEARING, press ENTER on [Yes] to clear terminal totals.",
         expectedAction: "CONFIRM_Z_CLEARING",
         hint: "Click [Yes] or press Enter in the Register Clearing prompt.",
         errorFeedback: "Confirm [Yes] in the Register Clearing dialog."
       },
       {
-        stepNumber: 11,
-        instruction: "Step 11: On the Z-Reading screen, press ENTER or click 'Print (Enter)' to generate the final Z-Reading report.",
+        stepNumber: 7,
+        instruction: "Step 7: On the Z-Reading screen, press ENTER or click 'Print (Enter)' to generate the final Z-Reading report.",
         expectedAction: "PRINT_READING_Z",
         hint: "Click 'Print (Enter)' or press Enter to print the Z-Reading.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Z-Reading."
@@ -1258,9 +1230,9 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   },
   {
     id: "scen-mod-6",
-    title: "Module 6 Assessment: Journal Review, Post-Void Audit & Closing Readings",
+    title: "Module 6 Assessment: Post-Void Audit, SDV & Closing Readings",
     reminder: "Reminder: Close in order: SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Do not run F8 Logout after Z-Reading.",
-    description: "Put all 3rd-Screen accounting utilities to the test: navigate to the 3rd Screen, review the Transaction Journal (F4), execute a Post Void (F2) with supervisor override, verify database integrity via SDV (F10), and print both Y-Reading (F8) and Z-Reading (F9).",
+    description: "Put all 3rd-Screen closing utilities to the test: navigate to the 3rd Screen, execute a Post Void (F2) with supervisor override, verify database integrity via SDV (F10), and print both Y-Reading (F8) and Z-Reading (F9).",
     moduleRef: "mod-6",
     passingScore: 70,
     timeLimitSeconds: 5 * 60,
@@ -1281,84 +1253,70 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 3,
-        instruction: "Step 3: Inspect the electronic Transaction Journal first by pressing F4 (TRX JOURNAL).",
-        expectedAction: "TRX_JOURNAL",
-        hint: "Click F4 Trx Journal on the 3rd Screen or press F4.",
-        errorFeedback: "Press F4 (TRX JOURNAL) on the 3rd Screen."
-      },
-      {
-        stepNumber: 4,
-        instruction: "Step 4: Close the Transaction Journal by clicking 'Back (Alt + B)' or pressing ESC.",
-        expectedAction: "CLOSE_JOURNAL",
-        hint: "Click Back (Alt + B) or press ESC to return to the 3rd Screen.",
-        errorFeedback: "Close the Transaction Journal using Back (Alt + B) or ESC."
-      },
-      {
-        stepNumber: 5,
-        instruction: "Step 5: Post-void a completed receipt first. Press F2 (POST VOID) on 3rd Screen.",
+        instruction: "Step 3: Post-void a completed receipt first. Press F2 (POST VOID) on 3rd Screen.",
         expectedAction: "POST_VOID",
         hint: "Click F2 Post Void at the top of the 3rd Screen function column.",
         errorFeedback: "Press F2 (POST VOID) on the 3rd Screen."
       },
       {
-        stepNumber: 6,
-        instruction: "Step 6: Enter the supervisor PIN ('9999' or '1234') and click [Authorize (Enter)] to approve the Post Void.",
+        stepNumber: 4,
+        instruction: "Step 4: Enter the supervisor PIN ('9999' or '1234') and click [Authorize (Enter)] to approve the Post Void.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Enter the supervisor PIN (9999 or 1234) and click [Authorize (Enter)].",
         errorFeedback: "Enter and authorize with the supervisor PIN (9999 or 1234)."
       },
       {
-        stepNumber: 7,
-        instruction: "Step 7: Select the OR, press Alt+Enter, choose a reason, and confirm [Yes].",
+        stepNumber: 5,
+        instruction: "Step 5: Select the OR, press Alt+Enter, choose a reason, and confirm [Yes].",
         expectedAction: "CONFIRM_POST_VOID",
         hint: "Click [Yes, Void Transaction (Alt+Enter)] or press ENTER in the Post Void dialog.",
         errorFeedback: "Click [Yes, Void Transaction (Alt+Enter)] to confirm the Post Void."
       },
       {
-        stepNumber: 8,
-        instruction: "Step 8: Press F10 (SDV) to verify all sales tables tally before readings.",
+        stepNumber: 6,
+        instruction: "Step 6: Press F10 (SDV) to verify all sales tables tally before readings.",
         expectedAction: "SDV_CHECK",
         hint: "Click F10 SDV on the 3rd Screen function keypad.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen."
       },
       {
-        stepNumber: 9,
-        instruction: "Step 9: Confirm all tables tally, then press ESC to return to 3rd Screen.",
+        stepNumber: 7,
+        instruction: "Step 7: Confirm all tables tally, then press ESC to return to 3rd Screen.",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> on the green bottom bar or press ESC.",
         errorFeedback: "Close SDV using CANCEL <Alt-B> or ESC."
       },
       {
-        stepNumber: 10,
-        instruction: "Step 10: Open the Cashier shift reconciliation report by pressing F8 (CASHIER RDG).",
+        stepNumber: 8,
+        instruction: "Step 8: Open the Cashier shift reconciliation report by pressing F8 (CASHIER RDG).",
         expectedAction: "READING_Y",
         hint: "Click F8 Cashier Rdg on the 3rd Screen or press F8.",
         errorFeedback: "Press F8 (CASHIER RDG) to open the Y-Reading."
       },
       {
-        stepNumber: 11,
-        instruction: "Step 11: Print the Cashier Y-Reading report by pressing ENTER or clicking 'Print (Enter)'.",
+        stepNumber: 9,
+        instruction: "Step 9: Print the Cashier Y-Reading report by pressing ENTER or clicking 'Print (Enter)'.",
         expectedAction: "PRINT_READING_Y",
         hint: "Click 'Print (Enter)' or press Enter.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Y-Reading."
       },
       {
-        stepNumber: 12,
-        instruction: "Step 12: Open the final End-of-Day Terminal reconciliation by pressing F9 (TERMINAL RDG).",
+        stepNumber: 10,
+        instruction: "Step 10: Open the final End-of-Day Terminal reconciliation by pressing F9 (TERMINAL RDG).",
         expectedAction: "READING_Z",
         hint: "Click F9 Terminal Rdg on the 3rd Screen or press F9.",
         errorFeedback: "Press F9 (TERMINAL RDG) to open the Z-Reading."
       },
       {
-        stepNumber: 13,
-        instruction: "Step 13: Confirm Register Clearing by pressing ENTER on [Yes] (or clicking [Yes]).",
+        stepNumber: 11,
+        instruction: "Step 11: Confirm Register Clearing by pressing ENTER on [Yes] (or clicking [Yes]).",
         expectedAction: "CONFIRM_Z_CLEARING",
         hint: "Click [Yes] or press Enter in the Register Clearing prompt.",
         errorFeedback: "Confirm [Yes] in the Register Clearing prompt."
       },
       {
-        stepNumber: 14,
-        instruction: "Step 14: Print the final Terminal Z-Reading report by pressing ENTER or clicking 'Print (Enter)'.",
+        stepNumber: 12,
+        instruction: "Step 12: Print the final Terminal Z-Reading report by pressing ENTER or clicking 'Print (Enter)'.",
         expectedAction: "PRINT_READING_Z",
         hint: "Click 'Print (Enter)' or press Enter to complete the Z-Reading.",
         errorFeedback: "Press Enter or click 'Print (Enter)' to print the Z-Reading."

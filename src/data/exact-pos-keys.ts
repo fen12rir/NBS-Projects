@@ -41,9 +41,9 @@ export const RIGHT_FUNCTION_KEYS: Record<POSPage, RightFunctionKeyDef[]> = {
   ],
   THIRD: [
     { key: "F3", label: "Cash Count", actionId: "CASH_COUNT", variant: "red", disabled: true },
-    { key: "F4", label: "Trx Journal", actionId: "TRX_JOURNAL", variant: "silver" },
+    { key: "F4", label: "Trx Journal", actionId: "TRX_JOURNAL", variant: "silver", disabled: true },
     { key: "F5", label: "Next Option", actionId: "NAV_FOURTH", variant: "silver" },
-    { key: "F6", label: "Sales Journal", actionId: "SALES_JOURNAL", variant: "silver" },
+    { key: "F6", label: "Sales Journal", actionId: "SALES_JOURNAL", variant: "silver", disabled: true },
     { key: "F7", label: "Report Wizard", actionId: "REPORT_WIZARD", variant: "red", disabled: true },
     { key: "F8", label: "Cashier Reading", actionId: "READING_Y", variant: "silver" },
     { key: "F9", label: "Terminal Reading", actionId: "READING_Z", variant: "silver" },

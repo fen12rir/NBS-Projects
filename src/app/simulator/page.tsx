@@ -3970,6 +3970,8 @@ function SimulatorContent() {
         validateScenarioStep("SDV_CHECK");
         break;
       case "NO_SALE":
+      case "TRX_JOURNAL":
+      case "SALES_JOURNAL":
       case "ON_OFF_DISCOUNT":
       case "PRICE_CHANGE":
       case "ITEM_DISC":
@@ -3991,14 +3993,6 @@ function SimulatorContent() {
       case "POST_VOID":
         setIsPostVoidOpen(true);
         validateScenarioStep("POST_VOID");
-        break;
-      case "TRX_JOURNAL":
-        setJournalModalMode("TRX_JOURNAL");
-        validateScenarioStep("TRX_JOURNAL");
-        break;
-      case "SALES_JOURNAL":
-        setJournalModalMode("SALES_JOURNAL");
-        validateScenarioStep("SALES_JOURNAL");
         break;
       case "BONUS_BUY":
       case "BEST_BUY":

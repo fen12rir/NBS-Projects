@@ -505,12 +505,12 @@ export const TRAINING_MODULES: TrainingModule[] = [
     id: "mod-6",
     number: 6,
     title: "Third-Page Functions & Store Readings",
-    shortDesc: "Electronic journals, Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, and Terminal (Z) Reading.",
+    shortDesc: "Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, and Terminal (Z) Reading.",
     deckPages: "Slides 68-82",
     lessons: [
       {
         id: "les-6-1",
-        title: "Journals, Cashier (Y) & Terminal (Z) Readings",
+        title: "Cashier (Y) & Terminal (Z) Readings",
         objective: "Perform formal shift and daily reconciliations mandated by store accounting.",
         deckSlideRef: "Slides 68-76",
         visualAssets: [
@@ -552,12 +552,11 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
         instructions: [
           "Press F5 twice to navigate from Main -> 2nd -> 3rd Page.",
-          "To inspect electronic journals: Press F4 (Trx Journal) or F6 (Sales Journal) on the 3rd Page.",
           "For cashier change of shift: Press F8 (Cashier Reading) to print the Y-Reading summary.",
           "For end-of-day terminal closing (after SDV and Y-Reading): Press F9 (Terminal Reading), press Tab to YES, and press ENTER to print the final Z-Reading.",
           "Important: Once the Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and locks for the rest of the day. You do NOT need to perform F8 Logout after a Z-Reading (F8 Logout is only for mid-day cashier shift handovers)."
         ],
-        keyCallouts: ["F4 (3rd): Trx Journal", "F6 (3rd): Sales Journal", "F8 (3rd): Cashier Y-Reading", "F9 (3rd): Terminal Z-Reading"]
+        keyCallouts: ["F8 (3rd): Cashier Y-Reading", "F9 (3rd): Terminal Z-Reading"]
       },
       {
         id: "les-6-2",

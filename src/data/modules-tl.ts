@@ -34,7 +34,7 @@ export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
   },
   "mod-6": {
     title: "Mga Function sa 3rd Page at Store Readings",
-    shortDesc: "Electronic journals, Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, at Terminal (Z) Reading.",
+    shortDesc: "Post Void (F2), Sales Data Verification (SDV), Cashier (Y) Reading, at Terminal (Z) Reading.",
   },
   "mod-7": {
     title: "Mga Function sa 4th Page at Espesyal na Transaksyon",
@@ -279,18 +279,15 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-6-1": {
-    title: "Journals, Cashier (Y) at Terminal (Z) Readings",
+    title: "Cashier (Y) at Terminal (Z) Readings",
     objective: "Isagawa ang pormal na shift at daily reconciliation na kinakailangan ng store accounting.",
     instructions: [
       "Pindutin nang dalawang beses ang F5 para lumipat mula Main -> 2nd -> 3rd Page.",
-      "Para suriin ang electronic journals: Pindutin ang F4 (Trx Journal) o F6 (Sales Journal) sa 3rd Page.",
       "Para sa palitan ng shift ng cashier: Pindutin ang F8 (Cashier Reading) para i-print ang Y-Reading summary.",
       "Para sa panghuling pagsasara ng terminal (pagkatapos ng SDV at Y-Reading): Pindutin ang F9 (Terminal Reading), pindutin ang Tab papuntang YES, at pindutin ang ENTER para i-print ang panghuling Z-Reading.",
       "Mahalaga: Kapag natapos nang mag-print ang Z-Reading, lalabas sa POS ang 'This terminal has been cleared. It can be used again on the next day.' at hindi na ito magagamit sa natitirang bahagi ng araw. Hindi na kailangang mag-F8 Logout pagkatapos ng Z-Reading (ang F8 Logout ay para lamang sa palitan ng shift sa loob ng araw).",
     ],
     keyCallouts: [
-      "F4 (3rd): Trx Journal",
-      "F6 (3rd): Sales Journal",
       "F8 (3rd): Cashier Y-Reading",
       "F9 (3rd): Terminal Z-Reading",
     ],
