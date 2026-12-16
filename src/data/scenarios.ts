@@ -935,9 +935,9 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   },
   {
     id: "scen-les-5-2",
-    title: "Lesson 5-2 Practice: Suspend, No Sale, Recall & Reprint",
-    reminder: "Reminder: Suspending a transaction (F9) resets any applied discount. Recall (F7), Reprint (F2), and No Sale (F9 on 2nd Page) require Manager Override.",
-    description: "Practice suspending an active transaction (F9), authorizing a No Sale drawer open (F9 on 2nd Screen), and recalling the suspended sale (F7 Recall).",
+    title: "Lesson 5-2 Practice: Suspend, Recall & Reprint",
+    reminder: "Reminder: Suspending a transaction (F9) resets any applied discount. Recall (F7) and Reprint (F2 on 2nd Page) require Manager Override.",
+    description: "Practice suspending an active transaction (F9) and recalling the suspended sale (F7 Recall) with Manager Override.",
     moduleRef: "mod-5",
     lessonRef: "les-5-2",
     passingScore: 70,
@@ -966,49 +966,28 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Navigate to the 2nd Screen by pressing F5 (OPTION).",
+        instruction: "Step 4: The customer returns! Navigate to the 2nd Screen by pressing F5 (OPTION).",
         expectedAction: "NAV_SECOND",
         hint: "Click F5 Option on the right keypad or press F5.",
         errorFeedback: "Press F5 (OPTION) to reach the 2nd Screen."
       },
       {
         stepNumber: 5,
-        instruction: "Step 5: A supervisor needs to verify change in the till without a sale. Press F9 (NO SALE) on the 2nd Screen.",
-        expectedAction: "NO_SALE",
-        hint: "Click F9 No Sale on the 2nd Screen or press F9.",
-        errorFeedback: "Press F9 (NO SALE) on the 2nd Screen."
-      },
-      {
-        stepNumber: 6,
-        instruction: "Step 6: Press ENTER on [Yes] in Manager Override to open the cash drawer.",
-        expectedAction: "CONFIRM_OVERRIDE",
-        hint: "Click [Yes] or press ENTER in the Manager Override screen to authorize No Sale.",
-        errorFeedback: "Click [Yes] (or press ENTER) on the Manager Override screen to authorize No Sale."
-      },
-      {
-        stepNumber: 7,
-        instruction: "Step 7: The customer returns! Press F5 (OPTION) on the Main Screen to go back to the 2nd Screen.",
-        expectedAction: "NAV_SECOND",
-        hint: "Click F5 Option on the right keypad or press F5.",
-        errorFeedback: "Press F5 (OPTION) to reach the 2nd Screen."
-      },
-      {
-        stepNumber: 8,
-        instruction: "Step 8: On the 2nd Screen, press F7 (RECALL) to retrieve the suspended transaction.",
+        instruction: "Step 5: On the 2nd Screen, press F7 (RECALL) to retrieve the suspended transaction.",
         expectedAction: "RECALL",
         hint: "Click F7 Recall on the right keypad or press F7.",
         errorFeedback: "Press F7 (RECALL) on the 2nd Screen."
       },
       {
-        stepNumber: 9,
-        instruction: "Step 9: Press ENTER on [Yes] in Manager Override to open Recall.",
+        stepNumber: 6,
+        instruction: "Step 6: Press ENTER on [Yes] in Manager Override to open Recall.",
         expectedAction: "CONFIRM_OVERRIDE",
         hint: "Click [Yes] or press ENTER in the Manager Override screen to open the Recall buffer.",
         errorFeedback: "Click [Yes] (or press ENTER) on the Manager Override screen to continue to Recall."
       },
       {
-        stepNumber: 10,
-        instruction: "Step 10: Select the suspended transaction and press ENTER to recall it.",
+        stepNumber: 7,
+        instruction: "Step 7: Select the suspended transaction and press ENTER to recall it.",
         expectedAction: "CONFIRM_RECALL",
         hint: "Click [Recall (Enter)] or press ENTER to restore the suspended transaction.",
         errorFeedback: "Click [Recall (Enter)] or press ENTER to recall the suspended transaction."

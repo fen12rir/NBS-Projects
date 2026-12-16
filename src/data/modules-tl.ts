@@ -30,7 +30,7 @@ export const MODULE_TRANSLATIONS_TL: Record<string, ModuleTranslation> = {
   },
   "mod-5": {
     title: "Mga Function sa 2nd Page at Mga Diskwento",
-    shortDesc: "Transaction discount (Senior, PWD, Employee), pag-reprint ng resibo, suspend & recall, at No Sale.",
+    shortDesc: "Transaction discount (Senior, PWD, Employee), pag-reprint ng resibo, at suspend & recall.",
   },
   "mod-6": {
     title: "Mga Function sa 3rd Page at Store Readings",
@@ -255,18 +255,16 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-5-2": {
-    title: "Suspend, Recall, Reprint at No Sale",
+    title: "Suspend, Recall at Reprint",
     objective: "Ligtas na i-hold ang transaksyon kapag may kukunin pang item ang customer, at mag-reprint ng lumang resibo.",
     instructions: [
       "Kailan Ginagamit ang Suspend (F9) at Recall (F7) - Aktwal na Halimbawa: Gamitin ang F9 (Suspend) sa Main Page kapag may nakalimutang kunin na item ang customer sa aisle upang pansamantalang i-hold ang kanyang binibili at maasikaso mo ang susunod na customer sa pila. Tandaan: Kapag nag-Suspend (o nag-Trx Void gamit ang F8), kusang mare-reset ang anumang nakalapat na Transaction Discount upang malinis ang susunod na transaksyon.",
       "Para i-recall ang naka-hold na transaksyon: Pagbalik ng customer, pumunta sa 2nd Page gamit ang F5, pindutin ang F7 (Recall), tawagin ang iyong Store Supervisor o Branch Manager para sa Manager Override, at piliin ang naka-suspend na transaksyon (kusang babalik sa Main Screen).",
-      "Kailan Ginagamit ang No Sale (F9 sa 2nd Page) - Aktwal na Halimbawa: Ginagamit lamang ang F9 (No Sale) kapag kailangang buksan ng Supervisor ang cash drawer nang walang benta (hal. magpapalit ng barya/buo o spot cash audit). Tawagin ang iyong Supervisor o Branch Manager upang ilagay ang kanilang Manager Override credentials.",
       "Kailan Ginagamit ang Reprint (F2 sa ibabang hilera ng 2nd Page) - Aktwal na Halimbawa: Ginagamit lamang ang F2 (Reprint) kapag nag-jam o naubusan ng thermal paper ang printer habang nagpi-print ng resibo. Pumunta sa 2nd Page gamit ang F5 (pansinin na ang F2 sa ibaba ay nagiging Reprint), tawagin ang iyong Supervisor o Branch Manager para sa Manager Override, piliin ang OR number, at kumpirmahin.",
     ],
     keyCallouts: [
       "F9 (Main): Suspend",
       "F7 (2nd): Recall",
-      "F9 (2nd): No Sale",
       "F2 (2nd): Reprint",
     ],
     visualCaptions: [

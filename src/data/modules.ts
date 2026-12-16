@@ -371,7 +371,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     id: "mod-5",
     number: 5,
     title: "Second-Page Functions & Discounts",
-    shortDesc: "Transaction discounts (Senior, PWD, Employee), reprint receipt, suspend & recall, and No Sale.",
+    shortDesc: "Transaction discounts (Senior, PWD, Employee), reprint receipt, and suspend & recall.",
     deckPages: "Slides 48-67",
     lessons: [
       {
@@ -443,7 +443,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
       },
       {
         id: "les-5-2",
-        title: "Suspend, Recall, Reprint & No Sale",
+        title: "Suspend, Recall & Reprint",
         objective: "Safely hold transactions when a customer needs to grab an extra item, and reprint past receipts.",
         deckSlideRef: "Slides 44, 48, 55-61",
         visualAssets: [
@@ -491,10 +491,9 @@ export const TRAINING_MODULES: TrainingModule[] = [
         instructions: [
           "When to Use Suspend (F9) & Recall (F7) - Real Store Example: Use F9 (Suspend) on the Main Page when a customer is at the counter and realizes they need to run back to an aisle to grab an extra item or check their wallet, so you can hold their transaction and serve the next customer in line. Note: Suspending (or voiding via F8 Trx Void) automatically clears any applied Transaction Discount from the active register so the next customer starts with a clean transaction.",
           "To recall a held sale: When the customer returns, go to the 2nd Page via F5, press F7 (Recall), call your Store Supervisor or Branch Manager to authorize the Manager Override screen, and pick the suspended transaction (returns automatically to Main Screen).",
-          "When to Use No Sale (F9 on 2nd Page) - Real Store Example: Only use F9 (No Sale) when a Supervisor needs to open the cash drawer without a sale (e.g., to break bills for change or conduct a spot cash audit). Call your Supervisor or Branch Manager to enter their Manager Override credentials.",
           "When to Use Reprint (F2 on 2nd Page bottom row) - Real Store Example: Only use F2 (Reprint) if the receipt printer paper jammed or ran out of thermal paper during printing. Navigate to the 2nd Page via F5 (notice F2 on the bottom row changes from Lookup to Reprint), call your Supervisor or Branch Manager for Manager Override, select the Official Receipt (OR) number, and confirm."
         ],
-        keyCallouts: ["F9 (Main): Suspend", "F7 (2nd): Recall", "F9 (2nd): No Sale", "F2 (2nd): Reprint"]
+        keyCallouts: ["F9 (Main): Suspend", "F7 (2nd): Recall", "F2 (2nd): Reprint"]
       }
     ]
   },

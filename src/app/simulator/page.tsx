@@ -3970,9 +3970,6 @@ function SimulatorContent() {
         validateScenarioStep("SDV_CHECK");
         break;
       case "NO_SALE":
-        dispatch({ type: "REQUEST_MANAGER_OVERRIDE", targetAction: "No Sale" });
-        validateScenarioStep("NO_SALE");
-        break;
       case "ON_OFF_DISCOUNT":
       case "PRICE_CHANGE":
       case "ITEM_DISC":

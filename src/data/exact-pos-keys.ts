@@ -36,7 +36,7 @@ export const RIGHT_FUNCTION_KEYS: Record<POSPage, RightFunctionKeyDef[]> = {
     { key: "F6", label: "Trx Disc", actionId: "TRX_DISC", variant: "silver" },
     { key: "F7", label: "Recall", actionId: "RECALL", variant: "silver" },
     { key: "F8", label: "Logout", actionId: "LOGOUT", variant: "silver" },
-    { key: "F9", label: "No Sale", actionId: "NO_SALE", variant: "silver" },
+    { key: "F9", label: "No Sale", actionId: "NO_SALE", variant: "silver", disabled: true },
     { key: "F10", label: "ON/OFF DISCOUNT", actionId: "ON_OFF_DISCOUNT", variant: "red", disabled: true },
   ],
   THIRD: [

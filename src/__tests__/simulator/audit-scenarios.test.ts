@@ -244,7 +244,6 @@ describe("Comprehensive Audit of All Scenarios and Modules", () => {
       "SUSPEND",
       "TRX_DISC",
       "APPLY_DISCOUNT",
-      "NO_SALE",
       "RECALL",
       "CONFIRM_RECALL",
       "REPRINT",
