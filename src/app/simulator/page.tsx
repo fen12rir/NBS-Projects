@@ -6586,14 +6586,33 @@ function SimulatorContent() {
                               e.preventDefault();
                               handleConfirmElectronicTender("Gift Certificate", totals.totalAmount || 500);
                             }}
-                            className="w-full max-w-xs space-y-2 text-xs font-sans text-gray-800"
+                            className="w-full max-w-sm space-y-2 text-xs font-sans text-gray-800"
                           >
+                            <div className="bg-amber-50 border border-amber-400 px-2.5 py-1.5 rounded flex items-center justify-between gap-2 text-[10px]">
+                              <span className="text-amber-950 font-bold leading-tight">
+                                Customer GC: <span className="font-mono bg-white px-1 rounded border border-amber-300">GC-2026-00881</span> &bull; Amt: <span className="font-mono bg-white px-1 rounded border border-amber-300">{(totals.totalAmount || 240).toFixed(2)}</span>
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setGiftCertType("NBS Gift Certificate");
+                                  setGiftCertNumber("GC-2026-00881");
+                                }}
+                                className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded border border-amber-500 text-[10px] cursor-pointer shrink-0"
+                              >
+                                Use Details
+                              </button>
+                            </div>
                             <div className="grid grid-cols-3 items-center">
                               <span className="font-bold">GC Type:</span>
                               <select
                                 value={giftCertType}
                                 onChange={(e) => setGiftCertType(e.target.value)}
-                                className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 text-xs font-bold"
+                                className={`col-span-2 bg-white border px-2 py-0.5 text-xs font-bold ${
+                                  showGuidedIndicator && giftCertType === "-SELECT-"
+                                    ? "border-amber-500 ring-2 ring-amber-400"
+                                    : "border-gray-500"
+                                }`}
                               >
                                 <option>-SELECT-</option>
                                 <option>NBS Gift Certificate</option>
@@ -6605,8 +6624,13 @@ function SimulatorContent() {
                               <input
                                 type="text"
                                 value={giftCertNumber}
+                                placeholder="GC-2026-00881"
                                 onChange={(e) => setGiftCertNumber(e.target.value)}
-                                className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                className={`col-span-2 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                  showGuidedIndicator && !giftCertNumber.trim()
+                                    ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                                    : "border-gray-500"
+                                }`}
                               />
                             </div>
                             <div className="grid grid-cols-3 items-center">
@@ -6615,6 +6639,7 @@ function SimulatorContent() {
                                 key={totals.totalAmount}
                                 type="text"
                                 defaultValue={(totals.totalAmount || 500).toFixed(2)}
+                                placeholder={(totals.totalAmount || 500).toFixed(2)}
                                 className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold text-blue-900"
                               />
                             </div>
@@ -6656,8 +6681,24 @@ function SimulatorContent() {
                                 e.preventDefault();
                                 handleConfirmElectronicTender("Coupon", totals.totalAmount || 50);
                               }}
-                              className="w-full max-w-xs space-y-1.5 text-xs font-sans text-gray-800"
+                              className="w-full max-w-sm space-y-1.5 text-xs font-sans text-gray-800"
                             >
+                              <div className="bg-amber-50 border border-amber-400 px-2.5 py-1 rounded flex items-center justify-between gap-2 text-[10px]">
+                                <span className="text-amber-950 font-bold leading-tight">
+                                  Coupon: <span className="font-mono bg-white px-1 rounded border border-amber-300">CPN-2026-0142</span> &bull; Amt: <span className="font-mono bg-white px-1 rounded border border-amber-300">{(totals.totalAmount || 85).toFixed(2)}</span>
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setCouponType("NBS");
+                                    setCouponNumber("CPN-2026-0142");
+                                    setCouponDenom((totals.totalAmount || 85).toFixed(2));
+                                  }}
+                                  className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded border border-amber-500 text-[10px] cursor-pointer shrink-0"
+                                >
+                                  Use Details
+                                </button>
+                              </div>
                               {couponEntryMode === "WITH_SERIES" && (
                                 <div className="grid grid-cols-3 items-center">
                                   <span className="font-bold">Series:</span>
@@ -6694,8 +6735,13 @@ function SimulatorContent() {
                                 <input
                                   type="text"
                                   value={couponNumber}
+                                  placeholder="CPN-2026-0142"
                                   onChange={(e) => setCouponNumber(e.target.value)}
-                                  className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                  className={`col-span-2 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                    showGuidedIndicator && !couponNumber.trim()
+                                      ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                                      : "border-gray-500"
+                                  }`}
                                 />
                               </div>
                               <div className="grid grid-cols-3 items-center">
@@ -6703,8 +6749,13 @@ function SimulatorContent() {
                                 <input
                                   type="text"
                                   value={couponDenom}
+                                  placeholder={(totals.totalAmount || 85).toFixed(2)}
                                   onChange={(e) => setCouponDenom(e.target.value)}
-                                  className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                  className={`col-span-2 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                    showGuidedIndicator && !couponDenom.trim()
+                                      ? "border-amber-500 ring-2 ring-amber-400"
+                                      : "border-gray-500"
+                                  }`}
                                 />
                               </div>
 
@@ -6757,15 +6808,35 @@ function SimulatorContent() {
                               e.preventDefault();
                               handleConfirmElectronicTender("Credit Memo", totals.totalAmount || 2990);
                             }}
-                            className="w-full max-w-xs space-y-2 text-xs font-sans text-gray-800"
+                            className="w-full max-w-sm space-y-2 text-xs font-sans text-gray-800"
                           >
+                            <div className="bg-amber-50 border border-amber-400 px-2.5 py-1.5 rounded flex items-center justify-between gap-2 text-[10px]">
+                              <span className="text-amber-950 font-bold leading-tight">
+                                Credit Memo: <span className="font-mono bg-white px-1 rounded border border-amber-300">CM-2026-0041</span> &bull; Amt: <span className="font-mono bg-white px-1 rounded border border-amber-300">{(totals.totalAmount || 180).toFixed(2)}</span>
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setCreditMemoNumber("CM-2026-0041");
+                                  setCreditMemoAmount((totals.totalAmount || 180).toFixed(2));
+                                }}
+                                className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded border border-amber-500 text-[10px] cursor-pointer shrink-0"
+                              >
+                                Use Details
+                              </button>
+                            </div>
                             <div className="grid grid-cols-3 items-center">
                               <span className="font-bold">Credit Memo:</span>
                               <input
                                 type="text"
                                 value={creditMemoNumber}
+                                placeholder="CM-2026-0041"
                                 onChange={(e) => setCreditMemoNumber(e.target.value)}
-                                className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold"
+                                className={`col-span-2 bg-white border px-2 py-0.5 font-mono text-xs font-bold ${
+                                  showGuidedIndicator && !creditMemoNumber.trim()
+                                    ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                                    : "border-gray-500"
+                                }`}
                               />
                             </div>
                             <div className="grid grid-cols-3 items-center">
@@ -6773,8 +6844,13 @@ function SimulatorContent() {
                               <input
                                 type="text"
                                 value={creditMemoAmount}
+                                placeholder={(totals.totalAmount || 180).toFixed(2)}
                                 onChange={(e) => setCreditMemoAmount(e.target.value)}
-                                className="col-span-2 bg-white border border-gray-500 px-2 py-0.5 font-mono text-xs font-bold text-blue-900"
+                                className={`col-span-2 bg-white border px-2 py-0.5 font-mono text-xs font-bold text-blue-900 ${
+                                  showGuidedIndicator && !creditMemoAmount.trim()
+                                    ? "border-amber-500 ring-2 ring-amber-400"
+                                    : "border-gray-500"
+                                }`}
                               />
                             </div>
                             <div className="flex justify-center pt-2">
