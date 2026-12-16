@@ -4,6 +4,7 @@ import React, { useReducer, useState, useEffect, useRef, Suspense } from "react"
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth/auth-context";
+import { useLockBodyScroll } from "@/lib/use-lock-body-scroll";
 import { GuidedStepBar, resetGuidedSpeechMemory } from "@/components/simulator/guided-step-bar";
 import { F2LookupScreen } from "@/components/simulator/screens/f2-lookup-screen";
 import { ManagerOverrideScreen } from "@/components/simulator/screens/manager-override-screen";
@@ -402,6 +403,8 @@ function SimulatorContent() {
     };
   }, [oskEnabled]);
 
+  useLockBodyScroll(true);
+
   useEffect(() => {
     if (typeof navigator !== "undefined") {
       const ios =
@@ -413,15 +416,9 @@ function SimulatorContent() {
       const prevHtmlBg = document.documentElement.style.backgroundColor;
       const prevBodyBg = document.body.style.backgroundColor;
       const prevHtmlOverscroll = document.documentElement.style.overscrollBehavior;
-      const prevBodyOverscroll = document.body.style.overscrollBehavior;
-      const prevHtmlOverflow = document.documentElement.style.overflow;
-      const prevBodyOverflow = document.body.style.overflow;
       document.documentElement.style.backgroundColor = "#000000";
       document.body.style.backgroundColor = "#000000";
       document.documentElement.style.overscrollBehavior = "none";
-      document.body.style.overscrollBehavior = "none";
-      document.documentElement.style.overflow = "hidden";
-      document.body.style.overflow = "hidden";
 
       let themeMeta = document.querySelector('meta[name="theme-color"]') as HTMLMetaElement | null;
       const prevThemeColor = themeMeta?.getAttribute("content") || null;
@@ -440,9 +437,6 @@ function SimulatorContent() {
         document.documentElement.style.backgroundColor = prevHtmlBg;
         document.body.style.backgroundColor = prevBodyBg;
         document.documentElement.style.overscrollBehavior = prevHtmlOverscroll;
-        document.body.style.overscrollBehavior = prevBodyOverscroll;
-        document.documentElement.style.overflow = prevHtmlOverflow;
-        document.body.style.overflow = prevBodyOverflow;
         if (themeMeta && prevThemeColor) {
           themeMeta.setAttribute("content", prevThemeColor);
         }
@@ -1082,7 +1076,7 @@ function SimulatorContent() {
   const checkViewport = () => {
     if (typeof window === "undefined") return;
     // Skip Resize While Native Keyboard Open
-    if (isInputFocusedRef.current && !oskEnabledRef.current) return;
+    if (isTouchDevice && isInputFocusedRef.current && !oskEnabledRef.current) return;
 
     const portrait = window.innerHeight > window.innerWidth;
     setIsPortrait(portrait);
@@ -1143,7 +1137,16 @@ function SimulatorContent() {
       document.removeEventListener("fullscreenchange", checkViewport);
       document.removeEventListener("webkitfullscreenchange", checkViewport);
     };
-  }, [isFocusMode, forceRotatePortrait, isFocusHeaderExpanded, isExternalReceiptShowing, isExamMode]);
+  }, [
+    isLoading,
+    isFocusMode,
+    forceRotatePortrait,
+    isFocusHeaderExpanded,
+    isExternalReceiptShowing,
+    isExamMode,
+    isTouchDevice,
+    activeScenario?.id,
+  ]);
 
   const isCssRotated = isFocusMode && isPortrait && forceRotatePortrait;
   const showOsk = oskEnabled && oskFocusedField !== null;

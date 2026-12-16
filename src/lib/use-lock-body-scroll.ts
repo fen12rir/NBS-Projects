@@ -13,9 +13,14 @@ export function useLockBodyScroll(isLocked: boolean = true) {
     if (!isLocked || typeof document === "undefined") return;
 
     if (activeLockCount === 0) {
-      savedBodyOverflow = document.body.style.overflow;
-      savedHtmlOverflow = document.documentElement.style.overflow;
-      savedBodyOverscroll = document.body.style.overscrollBehavior;
+      const currentBodyOverflow = document.body.style.overflow;
+      const currentHtmlOverflow = document.documentElement.style.overflow;
+      savedBodyOverflow = currentBodyOverflow === "hidden" ? "" : currentBodyOverflow;
+      savedHtmlOverflow = currentHtmlOverflow === "hidden" ? "" : currentHtmlOverflow;
+      savedBodyOverscroll =
+        document.body.style.overscrollBehavior === "none"
+          ? ""
+          : document.body.style.overscrollBehavior;
 
       document.body.style.overflow = "hidden";
       document.documentElement.style.overflow = "hidden";
@@ -24,7 +29,7 @@ export function useLockBodyScroll(isLocked: boolean = true) {
       const mains = Array.from(document.querySelectorAll("main")) as HTMLElement[];
       savedMainOverflows = mains.map((el) => ({
         el,
-        overflowY: el.style.overflowY,
+        overflowY: el.style.overflowY === "hidden" ? "" : el.style.overflowY,
       }));
       mains.forEach((el) => {
         el.style.overflowY = "hidden";
