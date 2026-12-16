@@ -10,6 +10,8 @@ export interface ReturnRefundScreenProps {
   trxNumber?: string;
   totalQty?: number;
   totalSales?: number;
+  suggestedOrno?: string;
+  showGuidedCue?: boolean;
   onConfirmReturn: (data: { reason: string; orNumber: string }) => void;
   onConfirmRefund: (data: { reason: string; orNumber: string; amount: number }) => void;
   onRefundOrnoSubmit?: (orNumber: string) => void;
@@ -24,15 +26,19 @@ export function ReturnRefundScreen({
   trxNumber = "0212202629990003000595",
   totalQty = 0,
   totalSales = 0,
+  suggestedOrno,
+  showGuidedCue = false,
   onConfirmReturn,
   onConfirmRefund,
   onRefundOrnoSubmit,
   onCancel,
 }: ReturnRefundScreenProps) {
   const isReturn = mode === "RETURN";
+  const sampleOrno = suggestedOrno || (isReturn ? "0000107002026" : "0000107001988");
 
   const [reason, setReason] = useState("Wrong Author");
   const [orNumber, setOrNumber] = useState("");
+  const [ornoError, setOrnoError] = useState("");
   const [isRefundConfirmationOpen, setIsRefundConfirmationOpen] = useState(false);
   const [refundReason, setRefundReason] = useState("Wrong Product");
   const [selectedStore, setSelectedStore] = useState("");
@@ -64,11 +70,17 @@ export function ReturnRefundScreen({
 
   const handleSubmit = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    const cleanedOrno = orNumber.trim();
+    if (!cleanedOrno) {
+      setOrnoError(`Please enter the customer's ORNO (e.g. ${sampleOrno}).`);
+      return;
+    }
+    setOrnoError("");
     if (isReturn) {
-      onConfirmReturn({ reason, orNumber });
+      onConfirmReturn({ reason, orNumber: cleanedOrno });
     } else {
       if (onRefundOrnoSubmit) {
-        onRefundOrnoSubmit(orNumber);
+        onRefundOrnoSubmit(cleanedOrno);
       }
       setIsRefundConfirmationOpen(true);
     }
@@ -289,6 +301,25 @@ export function ReturnRefundScreen({
                 </div>
               )}
 
+              <div className="bg-amber-50 border border-amber-400 px-3 py-1.5 rounded flex items-center justify-between gap-2 text-[11px]">
+                <span className="text-amber-950 font-bold">
+                  Customer Receipt ORNO:{" "}
+                  <span className="font-mono bg-white px-1.5 py-0.5 rounded border border-amber-300 text-slate-900">
+                    {sampleOrno}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrNumber(sampleOrno);
+                    setOrnoError("");
+                  }}
+                  className="px-2 py-0.5 bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold rounded border border-amber-500 text-[10px] cursor-pointer shrink-0"
+                >
+                  Use ORNO
+                </button>
+              </div>
+
               <div className="flex items-center justify-between">
                 <label className="text-xs font-bold text-gray-900">
                   Enter ORNO
@@ -296,11 +327,25 @@ export function ReturnRefundScreen({
                 <input
                   type="text"
                   value={orNumber}
-                  onChange={(e) => setOrNumber(e.target.value)}
+                  placeholder={showGuidedCue ? `Type: ${sampleOrno}` : sampleOrno}
+                  onChange={(e) => {
+                    setOrNumber(e.target.value);
+                    if (ornoError) setOrnoError("");
+                  }}
                   autoFocus
-                  className="w-52 bg-white border border-gray-600 px-2 py-1 text-xs font-mono font-bold text-gray-900 focus:outline-none focus:ring-1 focus:ring-green-600"
+                  className={`w-52 bg-white border px-2 py-1 text-xs font-mono font-bold text-gray-900 focus:outline-none focus:ring-1 focus:ring-green-600 ${
+                    showGuidedCue && !orNumber.trim()
+                      ? "border-amber-500 ring-2 ring-amber-400 animate-pulse"
+                      : "border-gray-600"
+                  }`}
                 />
               </div>
+
+              {ornoError && (
+                <div role="alert" className="text-center text-[11px] font-bold text-red-700">
+                  {ornoError}
+                </div>
+              )}
 
               <div className="text-center font-bold text-[11px] text-red-600 pt-1 leading-tight">
                 Please press Alt+Enter to continue, otherwise ESC.

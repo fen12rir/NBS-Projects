@@ -4884,6 +4884,7 @@ function SimulatorContent() {
                   trxNumber={state.transactionNumber}
                   totalQty={totals.totalQty}
                   totalSales={totals.totalAmount}
+                  showGuidedCue={showGuidedIndicator}
                   onConfirmReturn={(data) => {
                     setPendingReturn({ reason: data.reason, siNumber: data.orNumber });
                     setBarcodeInput("");
