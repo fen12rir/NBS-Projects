@@ -30,14 +30,14 @@ export const RIGHT_FUNCTION_KEYS: Record<POSPage, RightFunctionKeyDef[]> = {
     { key: "F9", label: "Suspend", actionId: "SUSPEND", variant: "red" },
   ],
   SECOND: [
-    { key: "F3", label: "Price Change", actionId: "PRICE_CHANGE", variant: "red" },
+    { key: "F3", label: "Price Change", actionId: "PRICE_CHANGE", variant: "red", disabled: true },
     { key: "F4", label: "Item Disc", actionId: "ITEM_DISC", variant: "red", disabled: true },
     { key: "F5", label: "Next Option", actionId: "NAV_THIRD", variant: "silver" },
     { key: "F6", label: "Trx Disc", actionId: "TRX_DISC", variant: "silver" },
     { key: "F7", label: "Recall", actionId: "RECALL", variant: "silver" },
     { key: "F8", label: "Logout", actionId: "LOGOUT", variant: "silver" },
     { key: "F9", label: "No Sale", actionId: "NO_SALE", variant: "silver" },
-    { key: "F10", label: "ON/OFF DISCOUNT", actionId: "ON_OFF_DISCOUNT", variant: "red" },
+    { key: "F10", label: "ON/OFF DISCOUNT", actionId: "ON_OFF_DISCOUNT", variant: "red", disabled: true },
   ],
   THIRD: [
     { key: "F3", label: "Cash Count", actionId: "CASH_COUNT", variant: "red", disabled: true },
@@ -75,7 +75,7 @@ export const HORIZONTAL_FUNCTION_KEYS: Record<POSPage, HorizontalFunctionKeyDef[
   MAIN: [
     { key: "F11", label: "F11", actionId: "PAGE_UP", variant: "silver", arrow: "up" },
     { key: "F12", label: "F12", actionId: "PAGE_DOWN", variant: "silver", arrow: "down" },
-    { key: "F10", label: "CSA", sublabel: "ON/OFF", actionId: "CSA_TOGGLE", variant: "csa" },
+    { key: "F10", label: "CSA", sublabel: "ON/OFF", actionId: "CSA_TOGGLE", variant: "csa", disabled: true },
     { key: "F2", label: "Lookup", actionId: "LOOKUP", variant: "silver" },
   ],
   SECOND: [

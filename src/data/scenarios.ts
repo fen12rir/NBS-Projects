@@ -895,9 +895,9 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   // =========================================================================
   {
     id: "scen-les-5-1",
-    title: "Lesson 5-1 Practice: Transaction Discounts (F6) & Price Change (F3)",
+    title: "Lesson 5-1 Practice: Transaction Discounts (F6 Trx Disc)",
     reminder: "Reminder: Apply Transaction Discounts (F6 on 2nd Page) FIRST before scanning or punching any items. Discounted totals appear on the Payment Screen and receipt.",
-    description: "Practice applying a Transaction Discount (F6 Trx Disc) on the 2nd Screen FIRST before scanning the item, then scanning the item and executing a Price Change (F3) with Manager Override.",
+    description: "Practice applying a Transaction Discount (F6 Trx Disc) on the 2nd Screen FIRST before scanning the item, then scanning the item on the Main Screen.",
     moduleRef: "mod-5",
     lessonRef: "les-5-1",
     passingScore: 70,
@@ -930,34 +930,6 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedData: "NBS-PAP-003",
         hint: "Type NBS-PAP-003 in the yellow barcode input and press Enter.",
         errorFeedback: "Enter 'NBS-PAP-003' into the barcode field."
-      },
-      {
-        stepNumber: 5,
-        instruction: "Step 5: Next, practice a Price Change. Press F5 (OPTION) to open 2nd Screen.",
-        expectedAction: "NAV_SECOND",
-        hint: "Click F5 Option on the right column or press F5.",
-        errorFeedback: "Press F5 (OPTION) to open the 2nd Screen."
-      },
-      {
-        stepNumber: 6,
-        instruction: "Step 6: Press F3 (PRICE CHANGE) on the 2nd Screen.",
-        expectedAction: "PRICE_CHANGE",
-        hint: "Click F3 Price Change on the 2nd Screen or press F3.",
-        errorFeedback: "Press F3 (PRICE CHANGE) on the 2nd Screen."
-      },
-      {
-        stepNumber: 7,
-        instruction: "Step 7: Enter Supervisor PIN ('9999' or '1234') and press ENTER to authorize.",
-        expectedAction: "CONFIRM_OVERRIDE",
-        hint: "Type 9999 in the Supervisor PIN box and press Enter.",
-        errorFeedback: "Enter the Supervisor PIN (9999) and authorize the Price Change."
-      },
-      {
-        stepNumber: 8,
-        instruction: "Step 8: Enter the adjusted unit price and press ENTER to apply Price Change.",
-        expectedAction: "CONFIRM_PRICE_CHANGE",
-        hint: "Click 'Apply Price Change (Enter)' or press Enter to confirm.",
-        errorFeedback: "Confirm the adjusted unit price in the Price Change dialog."
       }
     ]
   },

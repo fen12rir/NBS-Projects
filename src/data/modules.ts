@@ -376,7 +376,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-5-1",
-        title: "Transaction Discounts (F6) & Price Change (F3)",
+        title: "Transaction Discounts (F6) & LNQR Family Discount",
         objective: "Apply mandated statutory or company discounts with supervisor authorization.",
         deckSlideRef: "Slides 48, 50-53, 63-66",
         visualAssets: [
@@ -434,13 +434,12 @@ export const TRAINING_MODULES: TrainingModule[] = [
         instructions: [
           "For Transaction Discounts (Senior Citizen, PWD, Employee, LNQR Family): Apply the discount FIRST before scanning or entering the customer's items (or before completing the transaction). Press F5 (Option) from the Main Screen to enter the 2nd Page.",
           "Press F6 (TRX Disc) on the 2nd Page to open the discount category list.",
-          "Call Your Supervisor / Branch Manager for Discount & Price Override: Applying a statutory/company discount or changing a unit price requires a Manager Override. In the actual store, verify the customer's physical Senior Citizen / PWD / Employee ID and booklet, then call your Store Supervisor or Branch Manager to verify and enter their Manager Override credentials.",
+          "Call Your Supervisor / Branch Manager for Discount Override: Applying a statutory/company discount requires a Manager Override. In the actual store, verify the customer's physical Senior Citizen / PWD / Employee ID and booklet, then call your Store Supervisor or Branch Manager to verify and enter their Manager Override credentials.",
           "Select the appropriate discount (e.g., ZPWD for PWD 20%, ZSEN for Senior Citizen 20%, Employee 15%, or ZQFD for LNQR Family Discount), input the customer ID details and have your Supervisor/Branch Manager authorize the override, then press Alt + Enter (returns automatically to the Main Screen so you can scan items and proceed to payment).",
           "How Discounts Display on the POS: While on the Main Screen, SubTotal, the green LED display, and Total Sales continue showing the gross regular item prices without displaying the discount deduction. Once you press F4 (Payment) and proceed to the Payment Screen, the Sales box displays the discounted amount to be paid, and the Electronic Journal / Official Receipt prints the full discount breakdown (SubTotal, Less: Discount Name (-%), and discounted Amount Due).",
-          "Discount Reset on Trx Void or Suspend: If you cancel a sale via F8 (Trx Void) or hold a transaction via F9 (Suspend), any active discount is automatically cleared so it never carries over to the next customer.",
-          "When to Use Price Change (F3) - Real Store Example: Only use F3 (Price Change) on the 2nd Page when there is an authorized shelf-tag discrepancy or markdown approved by store management. Call your Supervisor or Branch Manager to input their Manager Override credentials, enter the new unit price and reason, and confirm (returns automatically to Main Screen)."
+          "Discount Reset on Trx Void or Suspend: If you cancel a sale via F8 (Trx Void) or hold a transaction via F9 (Suspend), any active discount is automatically cleared so it never carries over to the next customer."
         ],
-        keyCallouts: ["F5: Option", "F3: Price Change (Call Supervisor Override)", "F6: TRX Disc (Call Manager & Show in Payment/Receipt)", "Alt+Enter: Apply"]
+        keyCallouts: ["F5: Option", "F6: TRX Disc (Call Manager & Show in Payment/Receipt)", "Alt+Enter: Apply"]
       },
       {
         id: "les-5-2",

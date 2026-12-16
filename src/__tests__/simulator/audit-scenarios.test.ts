@@ -242,8 +242,6 @@ describe("Comprehensive Audit of All Scenarios and Modules", () => {
       "ITEM_VOID",
       "TRX_VOID",
       "SUSPEND",
-      "PRICE_CHANGE",
-      "CONFIRM_PRICE_CHANGE",
       "TRX_DISC",
       "APPLY_DISCOUNT",
       "NO_SALE",

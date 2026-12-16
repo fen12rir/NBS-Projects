@@ -3823,7 +3823,6 @@ function SimulatorContent() {
         break;
       }
       case "CSA_TOGGLE":
-        validateScenarioStep("CSA_TOGGLE");
         break;
       case "NAV_SECOND":
         dispatch({ type: "NAVIGATE_PAGE", page: "SECOND" });
@@ -3972,8 +3971,7 @@ function SimulatorContent() {
         validateScenarioStep("NO_SALE");
         break;
       case "ON_OFF_DISCOUNT":
-        validateScenarioStep("ON_OFF_DISCOUNT");
-        break;
+      case "PRICE_CHANGE":
       case "ITEM_DISC":
       case "CASH_COUNT":
       case "CUSTOMER":
@@ -3985,10 +3983,6 @@ function SimulatorContent() {
       case "REPRINT":
         dispatch({ type: "REQUEST_MANAGER_OVERRIDE", targetAction: "Reprint" });
         validateScenarioStep("REPRINT");
-        break;
-      case "PRICE_CHANGE":
-        setIsPriceChangeOpen(true);
-        validateScenarioStep("PRICE_CHANGE");
         break;
       case "NON_MDSE":
         setIsNonMdseOpen(true);
@@ -6864,7 +6858,8 @@ function SimulatorContent() {
                           shortcut: "F4",
                           method: "CHECK",
                           variant: "red",
-                          onClick: () => setSelectedTenderMethod("CHECK"),
+                          disabled: true,
+                          onClick: () => {},
                         },
                         {
                           id: "GIFT_CERT",
@@ -6898,10 +6893,8 @@ function SimulatorContent() {
                           shortcut: "F7",
                           method: "EPURSE",
                           variant: "red",
-                          onClick: () => {
-                            setSelectedTenderMethod("EPURSE");
-                            setElectronicPaymentType("GCash / QR PH");
-                          },
+                          disabled: true,
+                          onClick: () => {},
                         },
                         {
                           id: "CREDIT_MEMO",
@@ -6922,13 +6915,16 @@ function SimulatorContent() {
                         const isCurrentSelected = selectedTenderMethod === item.method;
                         const isBankCardItem = item.id === "BANK_CARD";
 
-                        const isDisabled = isAllDisabled || (isBankCardMode && !isBankCardItem);
+                        const isDisabled =
+                          Boolean((item as { disabled?: boolean }).disabled) ||
+                          isAllDisabled ||
+                          (isBankCardMode && !isBankCardItem);
 
                         let btnClass = "";
                         let shortcutClass = "";
 
-                        if (isAllDisabled) {
-                          btnClass = "bg-[#E4002B] text-white border-red-700 font-bold cursor-not-allowed opacity-100";
+                        if (isAllDisabled || (item as { disabled?: boolean }).disabled) {
+                          btnClass = "bg-[#E4002B] text-white border-red-700 font-bold cursor-not-allowed opacity-90";
                           shortcutClass = "text-yellow-300";
                         } else if (isBankCardMode) {
                           if (isBankCardItem) {
@@ -7208,8 +7204,16 @@ function SimulatorContent() {
                             key={`${state.currentPage}-${kDef.key}-${idx}`}
                             tabIndex={-1}
                             type="button"
-                            onClick={() => handleAction(kDef.actionId)}
-                            className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
+                            disabled={kDef.disabled}
+                            onClick={() => {
+                              if (kDef.disabled) return;
+                              handleAction(kDef.actionId);
+                            }}
+                            className={`${borderClass}bg-[#D2D7DF] flex flex-col items-center justify-center p-1 transition-all select-none ${
+                              kDef.disabled
+                                ? "opacity-60 cursor-not-allowed"
+                                : "hover:bg-[#E2E6EC] active:bg-[#B8BFC9] cursor-pointer"
+                            }${guidedRingClass}`}
                           >
                             <span className="text-[10px] font-bold text-gray-900 leading-tight">CSA</span>
                             <span className="text-[9px] font-bold text-gray-900 leading-none">ON/OFF</span>

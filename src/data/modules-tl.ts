@@ -226,20 +226,18 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-5-1": {
-    title: "Mga Transaction Discount (F6) at Price Change (F3)",
+    title: "Mga Transaction Discount (F6) at LNQR Family Discount",
     objective: "Magbigay ng tamang statutory o company discount na may pahintulot ng supervisor.",
     instructions: [
       "Para sa Transaction Discounts (Senior Citizen, PWD, Employee, LNQR Family): Ilapat MUNA ang diskwento BAGO mag-scan o maglagay ng item ng customer. Pindutin ang F5 (Option) mula sa Main Screen para pumasok sa 2nd Page.",
       "Pindutin ang F6 (TRX Disc) sa 2nd Page para buksan ang listahan ng mga discount category.",
-      "Tawagin ang Iyong Supervisor o Branch Manager para sa Discount at Price Override: Ang pagbibigay ng discount o pagbabago ng presyo ay nangangailangan ng Manager Override. Sa aktwal na tindahan, suriin muna ang pisikal na Senior Citizen / PWD / Employee ID at booklet ng customer, pagkatapos ay tawagin ang iyong Store Supervisor o Branch Manager upang i-verify at ilagay ang kanilang Manager Override credentials.",
+      "Tawagin ang Iyong Supervisor o Branch Manager para sa Discount Override: Ang pagbibigay ng discount ay nangangailangan ng Manager Override. Sa aktwal na tindahan, suriin muna ang pisikal na Senior Citizen / PWD / Employee ID at booklet ng customer, pagkatapos ay tawagin ang iyong Store Supervisor o Branch Manager upang i-verify at ilagay ang kanilang Manager Override credentials.",
       "Piliin ang tamang diskwento (hal. ZPWD para sa PWD 20%, ZSEN para sa Senior 20%, Employee 15%, o ZQFD para sa LNQR Family Discount), ilagay ang ID details ng customer at ipa-authorize sa Supervisor/Branch Manager ang override, at pindutin ang Alt + Enter (kusang babalik sa Main Screen upang ma-scan na ang mga item).",
       "Paano Lumalabas ang Discount sa POS: Habang nasa Main Screen, ang SubTotal, berdeng LED display, at Total Sales ay nagpapakita pa rin ng buong regular na presyo nang hindi ipinapakita ang bawas ng discount. Kapag pinindot mo na ang F4 (Payment) at nagpatuloy sa Payment Screen, doon makikita sa Sales box ang may-diskwentong halaga na babayaran, at makikita rin sa Electronic Journal / Official Receipt ang buong detalye ng diskwento (SubTotal, Less: Discount Name (-%), at discounted Amount Due).",
       "Pag-reset ng Discount sa Trx Void o Suspend: Kapag nag-Trx Void (F8) o nag-Suspend (F9) ng transaksyon, kusang mawawala/mare-reset ang nakalapat na discount upang hindi ito mailapat sa susunod na customer.",
-      "Kailan Ginagamit ang Price Change (F3) - Aktwal na Halimbawa: Ginagamit lamang ang F3 (Price Change) sa 2nd Page kapag may awtorisadong pagkakaiba sa shelf price tag o aprubadong markdown. Tawagin ang iyong Supervisor o Branch Manager para sa Manager Override, ilagay ang bagong unit price at dahilan, at kumpirmahin (kusang babalik sa Main Screen).",
     ],
     keyCallouts: [
       "F5: Option",
-      "F3: Price Change (Tawagin ang Supervisor para sa Override)",
       "F6: TRX Disc (Tawagin ang Manager at Makikita sa Payment/Receipt)",
       "Alt+Enter: Ilapat",
     ],
