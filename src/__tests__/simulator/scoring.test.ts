@@ -2,10 +2,10 @@ import { describe, it, expect } from "vitest";
 import { TRAINING_SCENARIOS } from "@/data/scenarios";
 
 describe("Training Scenario & Scoring Validation", () => {
-  it("has the Module 4 assessment scenario with 12 ordered steps including bonus buy, loyalty, sodexho, and non-merchandise variance", () => {
+  it("has the Module 4 assessment scenario with 17 ordered steps including bonus buy, loyalty, sodexho variance, and full sodexho checkout", () => {
     const scenario = TRAINING_SCENARIOS.find((s) => s.id === "scen-cash-sale-basic")!;
     expect(scenario.id).toBe("scen-cash-sale-basic");
-    expect(scenario.steps.length).toBe(12);
+    expect(scenario.steps.length).toBe(17);
     expect(scenario.passingScore).toBe(70);
   });
 

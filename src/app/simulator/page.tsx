@@ -7437,6 +7437,193 @@ function SimulatorContent() {
           )}
           </>
         )}
+
+          {/* In-POS Modals (scoped inside POS container so Guide/Header stay clear) */}
+          <LnqrUpdatedModal
+            isOpen={isLnqrUpdatedModalOpen}
+            onConfirm={handleConfirmLnqrUpdated}
+            sulitCoinsEarnedAmount={sulitCoinsEarnedAmount ?? 29.70}
+            customerName="Jan Angela Catindig"
+            cardNumber={sulitCoinsRefNo || customerQrInput || "20260511LN000006"}
+            previousBalance={0.90}
+            currentBalance={30.60}
+          />
+
+          {(isQuantityModalOpen || state.isQuantityInputActive) && (
+            <QuantityModal
+              initialQuantity={1}
+              guidedExpectedQty={guidedQtyCue}
+              onConfirm={handleConfirmQuantity}
+              onCancel={() => {
+                setIsQuantityModalOpen(false);
+                dispatch({ type: "SET_QUANTITY_CANCEL" });
+              }}
+            />
+          )}
+
+          {isElectronicPaymentOpen && (
+            <ElectronicPaymentModal
+              initialType={electronicPaymentType}
+              totalDue={totals.totalAmount}
+              onConfirmPayment={(data) => {
+                dispatch({ type: "TENDER_PAYMENT", amount: data.amount });
+                dispatch({ type: "SELECT_PAYMENT_METHOD", method: data.tenderType });
+                setIsElectronicPaymentOpen(false);
+                dispatch({ type: "CLOSE_PAYMENT" });
+                dispatch({ type: "RESET_TRANSACTION" });
+                setIsLnqrCashPaymentOpen(false);
+                setIsLnqrTenderProcessed(false);
+                setHasBonusBuyBeenPrompted(false);
+                setLoyaltyType("NONE");
+                setSelectedTenderMethod("CASH");
+                validateScenarioStep("CONFIRM_TENDER", data.amount);
+              }}
+              onCancel={() => setIsElectronicPaymentOpen(false)}
+            />
+          )}
+
+          {isPriceChangeOpen && (
+            <PriceChangeModal
+              items={state.lineItems}
+              onAuthorizeOverride={() => validateScenarioStep("CONFIRM_OVERRIDE")}
+              onConfirm={(data) => {
+                dispatch({
+                  type: "CHANGE_ITEM_PRICE",
+                  itemId: data.itemId,
+                  newPrice: data.newPrice,
+                  reason: data.reason,
+                });
+                setIsPriceChangeOpen(false);
+                dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
+                validateScenarioStep("CONFIRM_PRICE_CHANGE", data.newPrice);
+              }}
+              onCancel={() => {
+                setIsPriceChangeOpen(false);
+                dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
+              }}
+            />
+          )}
+
+          {partialPaymentPrompt && (
+            <div className="absolute inset-0 z-[70] flex items-center justify-center bg-black/50 p-4 font-sans select-none">
+              <div className="w-full max-w-md max-h-[95%] overflow-y-auto bg-[#D4D0C8] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow-2xl">
+                <div className="bg-[#228B22] text-white px-3 py-1.5 flex items-center justify-between border-b border-green-900">
+                  <span className="font-bold text-xs tracking-wide uppercase">
+                    Partial Payment / Split Tender Required
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setPartialPaymentPrompt(null)}
+                    className="w-5 h-5 bg-[#D4D0C8] text-gray-900 font-bold text-xs flex items-center justify-center border border-t-white border-l-white border-r-[#404040] border-b-[#404040] hover:bg-red-600 hover:text-white cursor-pointer"
+                    aria-label="Close"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <div className="p-4 space-y-3 text-xs text-gray-900">
+                  <p className="font-bold text-gray-900 leading-relaxed">
+                    The {partialPaymentPrompt.method} payment of{" "}
+                    <span className="font-mono text-blue-900">
+                      ₱{partialPaymentPrompt.tenderedAmount.toFixed(2)}
+                    </span>{" "}
+                    is less than the balance due. How would the customer like to pay the remaining balance?
+                  </p>
+
+                  <div className="bg-white border-2 border-gray-500 p-2.5 font-mono text-xs space-y-1 shadow-inner">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">Total Amount Due:</span>
+                      <span className="font-bold">₱{totals.totalAmount.toFixed(2)}</span>
+                    </div>
+                    {partialPayments.map((pp, idx) => (
+                      <div key={idx} className="flex justify-between text-blue-900">
+                        <span>Paid ({pp.method}):</span>
+                        <span className="font-bold">-₱{pp.amount.toFixed(2)}</span>
+                      </div>
+                    ))}
+                    <div className="flex justify-between text-emerald-800">
+                      <span>Current Tender ({partialPaymentPrompt.method}):</span>
+                      <span className="font-bold">-₱{partialPaymentPrompt.tenderedAmount.toFixed(2)}</span>
+                    </div>
+                    <div className="border-t border-dashed border-gray-400 pt-1 flex justify-between text-sm font-extrabold text-red-700">
+                      <span>Remaining Balance:</span>
+                      <span>₱{partialPaymentPrompt.remainingBalance.toFixed(2)}</span>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-1">
+                    <div className="text-[11px] font-bold text-gray-800">
+                      Accommodate another payment method for the balance:
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const recorded = partialPaymentPrompt;
+                          setPartialPayments((prev) => [
+                            ...prev,
+                            {
+                              method: recorded.method,
+                              amount: recorded.tenderedAmount,
+                              reference: recorded.reference,
+                            },
+                          ]);
+                          setPartialPaymentPrompt(null);
+                          setSelectedTenderMethod("CASH");
+                          setSelectedBankCardType("-SELECT-");
+                          setBankCardStep("SELECT_TYPE");
+                          setIsLnqrCashPaymentOpen(true);
+                          setIsLnqrTenderProcessed(false);
+                          setIsFinalTenderStep(false);
+                          setLnqrCashTenderInput("");
+                        }}
+                        className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <Banknote className="w-4 h-4 text-emerald-700 shrink-0" />
+                        <span>Pay Balance with Cash (F2)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const recorded = partialPaymentPrompt;
+                          setPartialPayments((prev) => [
+                            ...prev,
+                            {
+                              method: recorded.method,
+                              amount: recorded.tenderedAmount,
+                              reference: recorded.reference,
+                            },
+                          ]);
+                          setPartialPaymentPrompt(null);
+                          setSelectedTenderMethod("BANK_CARD");
+                          setSelectedBankCardType("-SELECT-");
+                          setBankCardStep("SELECT_TYPE");
+                          setBankCardAmountInput("");
+                        }}
+                        className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <CreditCard className="w-4 h-4 text-blue-700 shrink-0" />
+                        <span>Card / E-Wallet (F3)</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end pt-2 border-t border-gray-400">
+                    <button
+                      type="button"
+                      onClick={() => setPartialPaymentPrompt(null)}
+                      className="px-4 py-1 bg-[#D4D0C8] hover:bg-[#E2E0DC] text-xs font-bold text-gray-800 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] cursor-pointer"
+                    >
+                      Cancel / Edit Amount
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          <PosAlertModal alert={posAlert} onClose={() => setPosAlert(null)} />
         </div>
         {/* Terminal Slip */}
         {isExternalReceiptShowing && (
@@ -7570,17 +7757,6 @@ function SimulatorContent() {
         }
       `}</style>
 
-      {/* LNQR HAS BEEN UPDATED MODAL */}
-      <LnqrUpdatedModal
-        isOpen={isLnqrUpdatedModalOpen}
-        onConfirm={handleConfirmLnqrUpdated}
-        sulitCoinsEarnedAmount={sulitCoinsEarnedAmount ?? 29.70}
-        customerName="Jan Angela Catindig"
-        cardNumber={sulitCoinsRefNo || customerQrInput || "20260511LN000006"}
-        previousBalance={0.90}
-        currentBalance={30.60}
-      />
-
       {/* QUICK CATALOG PICKER */}
       {!isExamMode && (
         <div className="max-w-[1080px] w-full mx-auto px-3 pb-1.5 pt-0.5 shrink-0 hidden md:block">
@@ -7599,67 +7775,6 @@ function SimulatorContent() {
           </div>
         </div>
       )}
-
-      {/* F3 QUANTITY MODAL */}
-      {(isQuantityModalOpen || state.isQuantityInputActive) && (
-        <QuantityModal
-          initialQuantity={1}
-          guidedExpectedQty={guidedQtyCue}
-          onConfirm={handleConfirmQuantity}
-          onCancel={() => {
-            setIsQuantityModalOpen(false);
-            dispatch({ type: "SET_QUANTITY_CANCEL" });
-          }}
-        />
-      )}
-
-      {/* MODULE 8 ELECTRONIC / CARD PAYMENT MODAL */}
-      {isElectronicPaymentOpen && (
-        <ElectronicPaymentModal
-          initialType={electronicPaymentType}
-          totalDue={totals.totalAmount}
-          onConfirmPayment={(data) => {
-            dispatch({ type: "TENDER_PAYMENT", amount: data.amount });
-            dispatch({ type: "SELECT_PAYMENT_METHOD", method: data.tenderType });
-            setIsElectronicPaymentOpen(false);
-            dispatch({ type: "CLOSE_PAYMENT" });
-            dispatch({ type: "RESET_TRANSACTION" });
-            setIsLnqrCashPaymentOpen(false);
-            setIsLnqrTenderProcessed(false);
-            setHasBonusBuyBeenPrompted(false);
-            setLoyaltyType("NONE");
-            setSelectedTenderMethod("CASH");
-            validateScenarioStep("CONFIRM_TENDER", data.amount);
-          }}
-          onCancel={() => setIsElectronicPaymentOpen(false)}
-        />
-      )}
-
-
-      {/* F3 PRICE CHANGE MODAL */}
-      {isPriceChangeOpen && (
-        <PriceChangeModal
-          items={state.lineItems}
-          onAuthorizeOverride={() => validateScenarioStep("CONFIRM_OVERRIDE")}
-          onConfirm={(data) => {
-            dispatch({
-              type: "CHANGE_ITEM_PRICE",
-              itemId: data.itemId,
-              newPrice: data.newPrice,
-              reason: data.reason,
-            });
-            setIsPriceChangeOpen(false);
-            dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
-            validateScenarioStep("CONFIRM_PRICE_CHANGE", data.newPrice);
-          }}
-          onCancel={() => {
-            setIsPriceChangeOpen(false);
-            dispatch({ type: "NAVIGATE_PAGE", page: "MAIN" });
-          }}
-        />
-      )}
-
-      
 
       {/* Results Loader */}
       {finishingCountdown != null && !isExamCompleted && !timedOut && (
@@ -7706,131 +7821,6 @@ function SimulatorContent() {
         onResetExam={handleResetExam}
         attemptId={completedAttemptId}
       />
-
-      {/* Split Tender Modal */}
-      {partialPaymentPrompt && (
-        <div className="fixed inset-0 z-[500] flex items-center justify-center bg-black/60 p-4 font-sans select-none">
-          <div className="w-full max-w-md bg-[#D4D0C8] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow-2xl">
-            {/* Title Bar */}
-            <div className="bg-[#228B22] text-white px-3 py-1.5 flex items-center justify-between border-b border-green-900">
-              <span className="font-bold text-xs tracking-wide uppercase">
-                Partial Payment / Split Tender Required
-              </span>
-              <button
-                type="button"
-                onClick={() => setPartialPaymentPrompt(null)}
-                className="w-5 h-5 bg-[#D4D0C8] text-gray-900 font-bold text-xs flex items-center justify-center border border-t-white border-l-white border-r-[#404040] border-b-[#404040] hover:bg-red-600 hover:text-white cursor-pointer"
-                aria-label="Close"
-              >
-                ✕
-              </button>
-            </div>
-
-            {/* Body */}
-            <div className="p-4 space-y-3 text-xs text-gray-900">
-              <p className="font-bold text-gray-900 leading-relaxed">
-                The {partialPaymentPrompt.method} payment of{" "}
-                <span className="font-mono text-blue-900">
-                  ₱{partialPaymentPrompt.tenderedAmount.toFixed(2)}
-                </span>{" "}
-                is less than the balance due. How would the customer like to pay the remaining balance?
-              </p>
-
-              <div className="bg-white border-2 border-gray-500 p-2.5 font-mono text-xs space-y-1 shadow-inner">
-                <div className="flex justify-between">
-                  <span className="text-gray-600">Total Amount Due:</span>
-                  <span className="font-bold">₱{totals.totalAmount.toFixed(2)}</span>
-                </div>
-                {partialPayments.map((pp, idx) => (
-                  <div key={idx} className="flex justify-between text-blue-900">
-                    <span>Paid ({pp.method}):</span>
-                    <span className="font-bold">-₱{pp.amount.toFixed(2)}</span>
-                  </div>
-                ))}
-                <div className="flex justify-between text-emerald-800">
-                  <span>Current Tender ({partialPaymentPrompt.method}):</span>
-                  <span className="font-bold">-₱{partialPaymentPrompt.tenderedAmount.toFixed(2)}</span>
-                </div>
-                <div className="border-t border-dashed border-gray-400 pt-1 flex justify-between text-sm font-extrabold text-red-700">
-                  <span>Remaining Balance:</span>
-                  <span>₱{partialPaymentPrompt.remainingBalance.toFixed(2)}</span>
-                </div>
-              </div>
-
-              <div className="space-y-2 pt-1">
-                <div className="text-[11px] font-bold text-gray-800">
-                  Accommodate another payment method for the balance:
-                </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const recorded = partialPaymentPrompt;
-                      setPartialPayments((prev) => [
-                        ...prev,
-                        {
-                          method: recorded.method,
-                          amount: recorded.tenderedAmount,
-                          reference: recorded.reference,
-                        },
-                      ]);
-                      setPartialPaymentPrompt(null);
-                      setSelectedTenderMethod("CASH");
-                      setSelectedBankCardType("-SELECT-");
-                      setBankCardStep("SELECT_TYPE");
-                      setIsLnqrCashPaymentOpen(true);
-                      setIsLnqrTenderProcessed(false);
-                      setIsFinalTenderStep(false);
-                      setLnqrCashTenderInput("");
-                    }}
-                    className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <Banknote className="w-4 h-4 text-emerald-700 shrink-0" />
-                    <span>Pay Balance with Cash (F2)</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const recorded = partialPaymentPrompt;
-                      setPartialPayments((prev) => [
-                        ...prev,
-                        {
-                          method: recorded.method,
-                          amount: recorded.tenderedAmount,
-                          reference: recorded.reference,
-                        },
-                      ]);
-                      setPartialPaymentPrompt(null);
-                      setSelectedTenderMethod("BANK_CARD");
-                      setSelectedBankCardType("-SELECT-");
-                      setBankCardStep("SELECT_TYPE");
-                      setBankCardAmountInput("");
-                    }}
-                    className="px-3 py-2 bg-[#D4D0C8] hover:bg-[#E2E0DC] active:bg-[#BDB8AF] text-xs font-bold text-gray-900 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] shadow flex items-center justify-center gap-1.5 cursor-pointer"
-                  >
-                    <CreditCard className="w-4 h-4 text-blue-700 shrink-0" />
-                    <span>Card / E-Wallet (F3)</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="flex justify-end pt-2 border-t border-gray-400">
-                <button
-                  type="button"
-                  onClick={() => setPartialPaymentPrompt(null)}
-                  className="px-4 py-1 bg-[#D4D0C8] hover:bg-[#E2E0DC] text-xs font-bold text-gray-800 border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] cursor-pointer"
-                >
-                  Cancel / Edit Amount
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* POS Green Beveled Alert Modal */}
-      <PosAlertModal alert={posAlert} onClose={() => setPosAlert(null)} />
     </div>
   );
 }

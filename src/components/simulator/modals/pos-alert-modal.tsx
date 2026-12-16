@@ -41,8 +41,8 @@ export function PosAlertModal({ alert, onClose }: PosAlertModalProps) {
   const isWarning = alert.type === "warning";
 
   return (
-    <div className="fixed inset-0 bg-black/60 z-[999] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none touch-none">
-      <div className="bg-[#D4D0C8] border-4 border-[#7A8A99] p-4 sm:p-5 shadow-2xl max-w-sm w-full max-h-[90dvh] overflow-y-auto font-sans text-gray-900 border-t-white border-l-white border-r-[#404040] border-b-[#404040]">
+    <div className="absolute inset-0 bg-black/45 z-[90] flex items-center justify-center p-4 animate-in fade-in duration-150 select-none overscroll-none touch-none">
+      <div className="bg-[#D4D0C8] border-4 border-[#7A8A99] p-4 sm:p-5 shadow-2xl max-w-sm w-full max-h-[95%] overflow-y-auto font-sans text-gray-900 border-t-white border-l-white border-r-[#404040] border-b-[#404040]">
         {/* POS Header Bar */}
         <div
           className={`${

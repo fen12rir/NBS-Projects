@@ -85,13 +85,13 @@ export function ElectronicPaymentModal({
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm transition-opacity overscroll-none touch-none"
+        className="absolute inset-0 z-40 bg-black/45 transition-opacity overscroll-none touch-none"
         onClick={onCancel}
       />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 select-none pointer-events-none">
+      <div className="absolute inset-0 z-50 flex items-center justify-center p-4 select-none pointer-events-none">
         <form
           onSubmit={handleSubmit}
-          className="w-full max-w-[460px] max-h-[92dvh] overflow-y-auto bg-[#D4D0C8] border-4 border-[#2563EB] shadow-2xl font-sans pointer-events-auto"
+          className="w-full max-w-[460px] max-h-[95%] overflow-y-auto bg-[#D4D0C8] border-4 border-[#2563EB] shadow-2xl font-sans pointer-events-auto"
         >
           <div className="bg-[#2563EB] text-white py-1.5 px-3 text-center font-bold text-sm uppercase tracking-wide">
             Card Payment Details

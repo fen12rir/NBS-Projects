@@ -48,6 +48,13 @@ describe("Comprehensive Audit of All Scenarios and Modules", () => {
 
           const bonusBuyStep = scenario.steps[idx - 2];
           expect(bonusBuyStep).toBeDefined();
+          if (bonusBuyStep.expectedAction === "CONFIRM_NON_MDSE") {
+            const hadEarlierBonusBuy = scenario.steps
+              .slice(0, idx - 2)
+              .some((s) => s.expectedAction === "CONFIRM_BEST_BUY");
+            expect(hadEarlierBonusBuy).toBe(true);
+            return;
+          }
           expect(bonusBuyStep.expectedAction).toBe("CONFIRM_BEST_BUY");
 
           const stepMinus3 = scenario.steps[idx - 3];

@@ -625,6 +625,44 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedAction: "CONFIRM_NON_MDSE",
         hint: "Select SODEXHO VARIANCE, enter 25.00, and press Enter (or click [Ok]).",
         errorFeedback: "Select SODEXHO VARIANCE, enter 25.00, and confirm with Enter / [Ok]."
+      },
+      {
+        stepNumber: 13,
+        instruction: "Step 13: Total is now ₱200.00. Press F4 (PAYMENT) to finish the Sodexho sale.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
+        errorFeedback: "Press F4 (PAYMENT) to return to payment and finalize the Sodexho tender."
+      },
+      {
+        stepNumber: 14,
+        instruction: "Step 14: Customer has no loyalty card. Press 1 (None) to open Payment Screen.",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 on your keyboard or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to open the Payment Screen."
+      },
+      {
+        stepNumber: 15,
+        instruction: "Step 15: On the Payment Screen, press F3 (BANK CARD) for Sodexho.",
+        expectedAction: "PAY_CARD",
+        hint: "Press F3 on your keyboard or click F3 Bank Card.",
+        errorFeedback: "Press F3 (BANK CARD) on the Payment Screen."
+      },
+      {
+        stepNumber: 16,
+        instruction: "Step 16: Select 'SODEXHO' from the dropdown and press ENTER (or click [Ok]).",
+        expectedAction: "SELECT_CARD_TYPE",
+        expectedData: "SODEXHO",
+        hint: "Choose SODEXHO in the dropdown and press ENTER (or click [Ok]).",
+        errorFeedback: "Select SODEXHO as the tender type and confirm."
+      },
+      {
+        stepNumber: 17,
+        instruction: "Step 17: Pick 'Without Series', enter No. '1', pick Denom '200', and press [Ok].",
+        expectedAction: "CONFIRM_TENDER",
+        expectedData: 200,
+        hint: "Select Without Series -> Ok, enter Sodexho Number 1, choose Denomination 200, and press Ok to complete the sale.",
+        errorFeedback: "Complete the ₱200 Sodexho tender to finish the transaction."
       }
     ]
   },
@@ -810,6 +848,44 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedAction: "CONFIRM_NON_MDSE",
         hint: "Select SODEXHO VARIANCE, enter 245.00, and press Enter (or click [Ok]).",
         errorFeedback: "Select SODEXHO VARIANCE, enter 245.00, and confirm with Enter / [Ok]."
+      },
+      {
+        stepNumber: 13,
+        instruction: "Step 13: Total is now ₱500.00. Press F4 (PAYMENT) to finish the Sodexho sale.",
+        expectedAction: "GO_PAYMENT",
+        hint: "Press F4 on your keyboard or click F4 Payment in the right column.",
+        errorFeedback: "Press F4 (PAYMENT) to return to payment and finalize the Sodexho tender."
+      },
+      {
+        stepNumber: 14,
+        instruction: "Step 14: Customer has no loyalty card. Press 1 (None) to open Payment Screen.",
+        expectedAction: "CHOOSE_LNQR_OPTION",
+        expectedData: 1,
+        hint: "Press 1 on your keyboard or click '1. None'.",
+        errorFeedback: "Select option 1 (None) to open the Payment Screen."
+      },
+      {
+        stepNumber: 15,
+        instruction: "Step 15: On the Payment Screen, press F3 (BANK CARD) for Sodexho.",
+        expectedAction: "PAY_CARD",
+        hint: "Press F3 on your keyboard or click F3 Bank Card.",
+        errorFeedback: "Press F3 (BANK CARD) on the Payment Screen."
+      },
+      {
+        stepNumber: 16,
+        instruction: "Step 16: Select 'SODEXHO' from the dropdown and press ENTER (or click [Ok]).",
+        expectedAction: "SELECT_CARD_TYPE",
+        expectedData: "SODEXHO",
+        hint: "Choose SODEXHO in the dropdown and press ENTER (or click [Ok]).",
+        errorFeedback: "Select SODEXHO as the tender type and confirm."
+      },
+      {
+        stepNumber: 17,
+        instruction: "Step 17: Pick 'Without Series', enter No. '1', pick Denom '500', and press [Ok].",
+        expectedAction: "CONFIRM_TENDER",
+        expectedData: 500,
+        hint: "Select Without Series -> Ok, enter Sodexho Number 1, choose Denomination 500, and press Ok to complete the sale.",
+        errorFeedback: "Complete the ₱500 Sodexho tender to finish the assessment."
       }
     ]
   },
