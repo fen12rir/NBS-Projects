@@ -989,9 +989,9 @@ export default function TraineeDetailPage() {
         </div>
 
         {/* Audit Log Card */}
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs">
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-6 shadow-xs overflow-hidden">
           <div className="pb-3 mb-4 border-b border-slate-100 flex items-center space-x-2">
-            <History className="w-4 h-4 text-slate-500" />
+            <History className="w-4 h-4 text-slate-500 shrink-0" />
             <h2 className="text-sm font-bold text-slate-900">
               Administrative Audit History
             </h2>
@@ -1004,19 +1004,28 @@ export default function TraineeDetailPage() {
               auditLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="p-3 bg-slate-50/80 border border-slate-200/80 rounded-xl text-xs flex items-center justify-between"
+                  className="p-3 bg-slate-50/80 border border-slate-200/80 rounded-xl text-xs flex flex-col sm:flex-row sm:items-start justify-between gap-2 overflow-hidden"
                 >
-                  <div>
-                    <span className="font-semibold text-slate-900 font-mono uppercase">{log.action}</span>
-                    <span className="text-slate-400 mx-2">•</span>
-                    <span className="text-slate-600">by {log.actorName}</span>
-                    {log.details && (
-                      <span className="text-[11px] text-slate-400 ml-2 font-mono">
-                        ({JSON.stringify(log.details)})
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                      <span className="font-semibold text-slate-900 font-mono uppercase">
+                        {log.action}
                       </span>
+                      <span className="text-slate-400">•</span>
+                      <span className="text-slate-600">by {log.actorName}</span>
+                    </div>
+                    {log.details && (
+                      <div className="text-[11px] text-slate-500 font-mono break-all leading-relaxed bg-white/80 border border-slate-200/70 rounded-lg px-2 py-1">
+                        {typeof log.details === "object" && !Array.isArray(log.details)
+                          ? Object.entries(log.details)
+                              .filter(([, v]) => v !== null && v !== undefined && v !== "")
+                              .map(([k, v]) => `${k}: ${typeof v === "object" ? JSON.stringify(v) : String(v)}`)
+                              .join(" • ")
+                          : JSON.stringify(log.details)}
+                      </div>
                     )}
                   </div>
-                  <div className="text-[10px] text-slate-400">
+                  <div className="text-[10px] text-slate-400 font-mono shrink-0 sm:text-right">
                     {new Date(log.createdAt).toLocaleString()}
                   </div>
                 </div>

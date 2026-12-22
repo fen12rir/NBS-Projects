@@ -936,8 +936,8 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   {
     id: "scen-les-5-2",
     title: "Lesson 5-2 Practice: Suspend, Recall & Reprint",
-    reminder: "Reminder: Suspending a transaction (F9) resets any applied discount. Recall (F7) and Reprint (F2 on 2nd Page) require Manager Override.",
-    description: "Practice suspending an active transaction (F9) and recalling the suspended sale (F7 Recall) with Manager Override.",
+    reminder: "Reminder: Suspending a transaction (F9) resets any applied discount. Recall (F7) and Reprint (F2 on 2nd Screen) require Manager Override.",
+    description: "Practice suspending an active transaction (F9), recalling the suspended sale (F7 Recall), and reprinting an Official Receipt (F2 Reprint) with Manager Override.",
     moduleRef: "mod-5",
     lessonRef: "les-5-2",
     passingScore: 70,
@@ -991,6 +991,34 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedAction: "CONFIRM_RECALL",
         hint: "Click [Recall (Enter)] or press ENTER to restore the suspended transaction.",
         errorFeedback: "Click [Recall (Enter)] or press ENTER to recall the suspended transaction."
+      },
+      {
+        stepNumber: 8,
+        instruction: "Step 8: Now practice Receipt Reprint. Press F5 (OPTION) to open 2nd Screen.",
+        expectedAction: "NAV_SECOND",
+        hint: "Click F5 Option on the right keypad or press F5.",
+        errorFeedback: "Press F5 (OPTION) to open the 2nd Screen."
+      },
+      {
+        stepNumber: 9,
+        instruction: "Step 9: Press F2 (REPRINT) on the bottom row under the barcode box.",
+        expectedAction: "REPRINT",
+        hint: "Click F2 Reprint on the bottom row under the barcode box, or press F2.",
+        errorFeedback: "Press F2 (REPRINT) on the 2nd Screen."
+      },
+      {
+        stepNumber: 10,
+        instruction: "Step 10: Press ENTER on [Yes] in Manager Override to authorize Reprint.",
+        expectedAction: "CONFIRM_OVERRIDE",
+        hint: "Click [Yes] or press ENTER in the Manager Override screen to authorize Reprint.",
+        errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen."
+      },
+      {
+        stepNumber: 11,
+        instruction: "Step 11: Verify the OR No. and press ENTER (or click [PRINT <Enter>]) to finish.",
+        expectedAction: "CONFIRM_REPRINT",
+        hint: "Click [PRINT <Enter>] or press ENTER to complete the receipt reprint.",
+        errorFeedback: "Click [PRINT <Enter>] or press ENTER to finish Lesson 5-2."
       }
     ]
   },
@@ -1085,7 +1113,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         stepNumber: 12,
         instruction: "Step 12: On the 2nd Screen, initiate reprinting an Official Receipt by pressing F2 (REPRINT).",
         expectedAction: "REPRINT",
-        hint: "Click F2 Reprint at the top of the 2nd Screen function column.",
+        hint: "Click F2 Reprint on the bottom row under the barcode box, or press F2.",
         errorFeedback: "Press F2 (REPRINT) on the 2nd Screen."
       },
       {
@@ -1195,7 +1223,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         stepNumber: 3,
         instruction: "Step 3: Cancel a paid same-day receipt. Press F2 (POST VOID) on 3rd Screen.",
         expectedAction: "POST_VOID",
-        hint: "Click F2 Post Void at the top of the 3rd Screen function column.",
+        hint: "Click F2 Post Void on the bottom row under the barcode box, or press F2.",
         errorFeedback: "Press F2 (POST VOID) on the 3rd Screen."
       },
       {
@@ -1214,14 +1242,14 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Press F10 (SDV) on 3rd Screen to check Sales Data Verification.",
+        instruction: "Step 6: Return to 3rd Screen (press F5 twice), then press F10 (SDV) to check Sales Data Verification.",
         expectedAction: "SDV_CHECK",
-        hint: "Click F10 SDV at the bottom of the 3rd Screen function keypad.",
+        hint: "Press F5 twice to reach the 3rd Screen, then click F10 SDV on the bottom row under the barcode box.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen to verify database tallies."
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Confirm all 3 tables tally, then press ESC (or click CANCEL).",
+        instruction: "Step 7: Confirm Saleshdr, Salesdtl, and Paydtl show 'TALLY', then click CANCEL <Alt-B> (or press ESC).",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> on the green bottom bar or press ESC.",
         errorFeedback: "Click CANCEL <Alt-B> or press ESC to close the SDV screen."
@@ -1255,33 +1283,33 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         stepNumber: 3,
         instruction: "Step 3: Post-void a completed receipt first. Press F2 (POST VOID) on 3rd Screen.",
         expectedAction: "POST_VOID",
-        hint: "Click F2 Post Void at the top of the 3rd Screen function column.",
+        hint: "Click F2 Post Void on the bottom row under the barcode box, or press F2.",
         errorFeedback: "Press F2 (POST VOID) on the 3rd Screen."
       },
       {
         stepNumber: 4,
-        instruction: "Step 4: Enter the supervisor PIN ('9999' or '1234') and click [Authorize (Enter)] to approve the Post Void.",
+        instruction: "Step 4: Call Supervisor for Manager Override, then press ENTER on [Yes].",
         expectedAction: "CONFIRM_OVERRIDE",
-        hint: "Enter the supervisor PIN (9999 or 1234) and click [Authorize (Enter)].",
-        errorFeedback: "Enter and authorize with the supervisor PIN (9999 or 1234)."
+        hint: "Click [Yes] or press ENTER in the Manager Override screen to authorize Post Void.",
+        errorFeedback: "Click [Yes] (or press ENTER) in the Manager Override screen."
       },
       {
         stepNumber: 5,
         instruction: "Step 5: Select the OR, press Alt+Enter, choose a reason, and confirm [Yes].",
         expectedAction: "CONFIRM_POST_VOID",
-        hint: "Click [Yes, Void Transaction (Alt+Enter)] or press ENTER in the Post Void dialog.",
-        errorFeedback: "Click [Yes, Void Transaction (Alt+Enter)] to confirm the Post Void."
+        hint: "Select the OR and press Alt+Enter, then choose a Reason and press Yes.",
+        errorFeedback: "Select the OR (Alt+Enter), pick a Reason, and confirm Yes to complete Post Void."
       },
       {
         stepNumber: 6,
-        instruction: "Step 6: Press F10 (SDV) to verify all sales tables tally before readings.",
+        instruction: "Step 6: Return to 3rd Screen (press F5 twice), then press F10 (SDV) to verify all sales tables tally before readings.",
         expectedAction: "SDV_CHECK",
-        hint: "Click F10 SDV on the 3rd Screen function keypad.",
+        hint: "Press F5 twice to reach the 3rd Screen, then click F10 SDV on the bottom row under the barcode box.",
         errorFeedback: "Press F10 (SDV) on the 3rd Screen."
       },
       {
         stepNumber: 7,
-        instruction: "Step 7: Confirm all tables tally, then press ESC to return to 3rd Screen.",
+        instruction: "Step 7: Confirm Saleshdr, Salesdtl, and Paydtl show 'TALLY', then click CANCEL <Alt-B> (or press ESC).",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> on the green bottom bar or press ESC.",
         errorFeedback: "Close SDV using CANCEL <Alt-B> or ESC."
@@ -1329,8 +1357,8 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
   // =========================================================================
   {
     id: "scen-les-7-1",
-    title: "Lesson 7-1 Practice: Transaction Comments (F3) & Non-Sales (F4)",
-    description: "Navigate to the 4th Screen, record corporate billing and TIN details in Transaction Comments (F3), and process a Non-Sales deposit/gift card reload (F4).",
+    title: "Lesson 7-1 Practice: Transaction Comments (F3)",
+    description: "Navigate to the 4th Screen and record corporate billing and TIN details in Transaction Comments (F3).",
     moduleRef: "mod-7",
     lessonRef: "les-7-1",
     passingScore: 70,
@@ -1369,27 +1397,6 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
         expectedAction: "SAVE_TRX_COMMENT",
         hint: "Copy the details from the Customer TIN / Billing Slip card on the right (or click Use Details), then click [Ok] or press ENTER.",
         errorFeedback: "Click [Ok] (or press ENTER) to save the transaction comment."
-      },
-      {
-        stepNumber: 6,
-        instruction: "Step 6: Press F11 (PAGE UP) to jump directly to the 4th Screen.",
-        expectedAction: "PAGE_UP",
-        hint: "Press F11 on your keyboard or click the F11 Page Up button under the barcode box.",
-        errorFeedback: "Press F11 (PAGE UP) to jump directly to the 4th Screen."
-      },
-      {
-        stepNumber: 7,
-        instruction: "Step 7: On the 4th Screen, press F4 (NON SALES) to open the NON SALES screen.",
-        expectedAction: "NON_SALES",
-        hint: "Click F4 Non Sales on the 4th Screen or press F4.",
-        errorFeedback: "Press F4 (NON SALES) on the 4th Screen."
-      },
-      {
-        stepNumber: 8,
-        instruction: "Step 8: On NON SALES, enter '500' for LNQR EGC, press [Ok], then confirm [Ok].",
-        expectedAction: "CONFIRM_NON_SALES",
-        hint: "Enter 500 in Enter Price, click [Ok], and click [Ok] in the confirmation pop-up.",
-        errorFeedback: "Confirm the P500 LNQR EGC load in the NON SALES screen and confirmation pop-up."
       }
     ]
   },
@@ -2534,7 +2541,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 13,
-        instruction: "Step 13: Confirm all 3 tables show 'Tally', then press ESC to finish!",
+        instruction: "Step 13: Confirm Saleshdr, Salesdtl, and Paydtl show 'TALLY', then click CANCEL <Alt-B> (or press ESC).",
         expectedAction: "CLOSE_SDV",
         hint: "Press ESC or click CANCEL <Alt-B> to close SDV.",
         errorFeedback: "Close SDV with ESC or CANCEL <Alt-B>."
@@ -3098,7 +3105,7 @@ export const TRAINING_SCENARIOS: TrainingScenario[] = [
       },
       {
         stepNumber: 55,
-        instruction: "Step 55: Confirm all 3 tables tally, then press ESC to return to 3rd Screen.",
+        instruction: "Step 55: Confirm Saleshdr, Salesdtl, and Paydtl show 'TALLY', then click CANCEL <Alt-B> (or press ESC).",
         expectedAction: "CLOSE_SDV",
         hint: "Click CANCEL <Alt-B> or press ESC to close SDV.",
         errorFeedback: "Close SDV with CANCEL <Alt-B> or ESC."

@@ -22,6 +22,7 @@ interface ReprintModalProps {
   clerkName?: string;
   terminalId?: string;
   branchCode?: string;
+  showGuidedCue?: boolean;
 }
 
 export function ReprintModal({
@@ -30,6 +31,7 @@ export function ReprintModal({
   clerkName = "Jan Angela",
   terminalId = "0003",
   branchCode = "2999",
+  showGuidedCue = false,
 }: ReprintModalProps) {
   const recentReceipts: MockRecentReceipt[] = [
     {
@@ -146,8 +148,15 @@ export function ReprintModal({
         <button
           type="button"
           onClick={() => activeRcpt && onPrint(activeRcpt.orNumber)}
-          className="min-w-[110px] px-4 py-1.5 bg-[#D4D0C8] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] text-blue-900 font-extrabold text-xs shadow flex flex-col items-center cursor-pointer active:border-t-[#404040] active:border-l-[#404040] active:border-r-white active:border-b-white"
+          className={`min-w-[110px] px-4 py-1.5 bg-[#D4D0C8] border-2 border-t-white border-l-white border-r-[#404040] border-b-[#404040] text-blue-900 font-extrabold text-xs shadow flex flex-col items-center cursor-pointer active:border-t-[#404040] active:border-l-[#404040] active:border-r-white active:border-b-white ${
+            showGuidedCue ? "ring-4 ring-amber-400 animate-pulse" : ""
+          }`}
         >
+          {showGuidedCue && (
+            <span className="bg-amber-400 text-slate-950 text-[8px] font-black uppercase px-1 rounded leading-tight mb-0.5">
+              Press
+            </span>
+          )}
           <span className="font-black text-sm">PRINT</span>
           <span className="text-[10px] text-gray-900">&lt;Enter&gt;</span>
         </button>

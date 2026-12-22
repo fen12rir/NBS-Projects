@@ -619,7 +619,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-7-1",
-        title: "Transaction Comments (F3) & Non-Sales (F4)",
+        title: "Transaction Comments (F3)",
         objective: "Enter BIR-compliant customer details for corporate or tax-exempt transactions.",
         deckSlideRef: "Slides 83, 86-88",
         visualAssets: [

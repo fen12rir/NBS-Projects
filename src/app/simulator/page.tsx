@@ -2699,6 +2699,14 @@ function SimulatorContent() {
           handleCloseCompletedReceipt();
           return;
         }
+        if (isSdvOpen) {
+          e.preventDefault();
+          setIsSdvOpen(false);
+          if (isExamMode || activeScenario?.steps[currentStepIndex]?.expectedAction === "CLOSE_SDV") {
+            validateScenarioStep("CLOSE_SDV");
+          }
+          return;
+        }
         if (isPostVoidOpen) {
           e.preventDefault();
           setIsPostVoidOpen(false);
@@ -5111,6 +5119,10 @@ function SimulatorContent() {
               ) : isReprintOpen ? (
                 <ReprintModal
                   clerkName={state.cashierName}
+                  showGuidedCue={
+                    showGuidedIndicator &&
+                    activeGuidedStep?.expectedAction === "CONFIRM_REPRINT"
+                  }
                   onPrint={(orNo: string) => {
                     setIsReprintOpen(false);
                     setIsReprintReceiptOpen(true);
@@ -5157,6 +5169,15 @@ function SimulatorContent() {
                 />
               ) : isSdvOpen ? (
                 <SdvModal
+                  clerkName={state.cashierName}
+                  terminalId={state.terminalId}
+                  branchCode={state.branchCode}
+                  trxNumber={state.transactionNumber}
+                  dateLabel={fmtDate(now)}
+                  showGuidedCue={
+                    showGuidedIndicator &&
+                    activeGuidedStep?.expectedAction === "CLOSE_SDV"
+                  }
                   onClose={() => {
                     setIsSdvOpen(false);
                     if (isExamMode || activeScenario?.steps[currentStepIndex]?.expectedAction === "CLOSE_SDV") {
@@ -7219,6 +7240,12 @@ function SimulatorContent() {
                         ? " ring-4 ring-inset ring-amber-400 animate-pulse relative z-10"
                         : "";
 
+                      const guidedBadge = isGuidedHorizKey ? (
+                        <span className="bg-amber-400 text-slate-950 text-[7px] font-black uppercase px-1 rounded leading-none mb-0.5">
+                          Press
+                        </span>
+                      ) : null;
+
                       if (kDef.arrow === "up") {
                         return (
                           <button
@@ -7228,6 +7255,7 @@ function SimulatorContent() {
                             onClick={() => handleAction(kDef.actionId)}
                             className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                           >
+                            {guidedBadge}
                             <div className="w-0 h-0 border-x-[7px] border-x-transparent border-b-[10px] border-b-[#16A34A] mb-0.5"></div>
                             <span className="text-[10px] font-bold text-gray-900">{kDef.key}</span>
                           </button>
@@ -7243,6 +7271,7 @@ function SimulatorContent() {
                             onClick={() => handleAction(kDef.actionId)}
                             className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                           >
+                            {guidedBadge}
                             <div className="w-0 h-0 border-x-[7px] border-x-transparent border-t-[10px] border-t-[#16A34A] mb-0.5"></div>
                             <span className="text-[10px] font-bold text-gray-900">{kDef.key}</span>
                           </button>
@@ -7263,6 +7292,7 @@ function SimulatorContent() {
                                 : "hover:bg-[#C10024] active:bg-[#9B001D] cursor-pointer"
                             }${guidedRingClass}`}
                           >
+                            {guidedBadge}
                             <span className="text-[11px] font-bold leading-tight">{kDef.label}</span>
                             <span className="text-[10px] font-extrabold text-[#000080]">{kDef.key}</span>
                           </button>
@@ -7286,6 +7316,7 @@ function SimulatorContent() {
                                 : "hover:bg-[#E2E6EC] active:bg-[#B8BFC9] cursor-pointer"
                             }${guidedRingClass}`}
                           >
+                            {guidedBadge}
                             <span className="text-[10px] font-bold text-gray-900 leading-tight">CSA</span>
                             <span className="text-[9px] font-bold text-gray-900 leading-none">ON/OFF</span>
                             <span className="text-[10px] font-extrabold text-[#1D4ED8]">{kDef.key}</span>
@@ -7302,6 +7333,7 @@ function SimulatorContent() {
                           onClick={() => handleAction(kDef.actionId)}
                           className={`${borderClass}bg-[#D2D7DF] hover:bg-[#E2E6EC] active:bg-[#B8BFC9] flex flex-col items-center justify-center p-1 transition-all select-none cursor-pointer${guidedRingClass}`}
                         >
+                          {guidedBadge}
                           <span className="text-[11px] font-bold leading-tight text-gray-900">{kDef.label}</span>
                           <span className="text-[10px] font-extrabold text-[#1D4ED8]">{kDef.key}</span>
                         </button>

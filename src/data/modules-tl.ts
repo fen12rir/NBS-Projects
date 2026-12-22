@@ -325,19 +325,17 @@ export const LESSON_TRANSLATIONS_TL: Record<string, LessonTranslation> = {
     ],
   },
   "les-7-1": {
-    title: "Mga Transaction Comment (F3) at Non-Sales (F4)",
+    title: "Mga Transaction Comment (F3)",
     objective: "Maglagay ng BIR-compliant customer details para sa corporate o tax-exempt transactions.",
     instructions: [
       "Pindutin nang tatlong beses ang F5 para pumunta sa 4th Page (o pindutin ang F11 Page Up mula Main Screen para direkta sa 4th Page; gamitin ang F12 para bumalik sa Main).",
       "Pindutin ang F3 (TRX Comment). May lalabas na 'Customer TIN / Billing Slip' card sa tabi ng POS register (katulad ng BDO, Maya, at GCash terminal slips) na naglalaman ng Company Name ('PRIME HOLDINGS INC.'), TIN ('123-456-789-000'), at Business Address ('150 PIONEER ST. MANDALUYONG CITY') ng customer.",
       "I-type ang Company Name, TIN, at Address mula sa card papunta sa Transaction Comment fields (o i-click ang [Use Details] sa card / [Auto-fill from Customer Card]), pagkatapos ay pindutin ang OK (kusang babalik sa Main Screen).",
-      "Para sa non-sales reference coding: Pumunta sa 4th Page at pindutin ang F4 (Non Sales), ilagay ang reference code, at kumpirmahin (kusang babalik sa Main Screen).",
       "Kusang mai-print ang mga comment na ito sa official sales invoice receipt.",
     ],
     keyCallouts: [
       "F3 (4th): TRX Comment",
       "Customer TIN / Billing Slip Card",
-      "F4 (4th): Non Sales",
       "F11: Page Up",
     ],
     visualCaptions: [
