@@ -1,5 +1,4 @@
 import { TRAINING_MODULES } from "@/data/modules";
-import { getScenarioForModule } from "@/data/scenarios";
 
 export interface AttemptRecord {
   id: string;
@@ -267,17 +266,22 @@ export function recordScenarioAttempt(attempt: AttemptRecord): UserProgress {
   return updated;
 }
 
-// Module Assessment Unlock Helpers
+// Module Unlock Helpers (unlocks next module once all lessons are completed)
+export function isModuleLessonsCompleted(
+  moduleId: string,
+  progress: UserProgress | null | undefined
+): boolean {
+  const mod = TRAINING_MODULES.find((m) => m.id === moduleId);
+  if (!mod || mod.lessons.length === 0) return true;
+  if (!progress?.completedLessons) return false;
+  return mod.lessons.every((l) => progress.completedLessons.includes(l.id));
+}
+
 export function hasPassedModuleAssessment(
   moduleId: string,
   progress: UserProgress | null | undefined
 ): boolean {
-  const assessment = getScenarioForModule(moduleId);
-  if (!assessment) return true;
-  if (!progress?.scenarioAttempts) return false;
-  return progress.scenarioAttempts.some(
-    (a) => a.scenarioId === assessment.id && a.passed
-  );
+  return isModuleLessonsCompleted(moduleId, progress);
 }
 
 export function getBlockingModuleFor(

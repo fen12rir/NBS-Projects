@@ -260,7 +260,7 @@ export function LearningSidebar({
                     }`}
                     title={
                       !isUnlocked && blockingMod
-                        ? `Pass Module ${blockingMod.number} Practical Assessment to unlock`
+                        ? `Complete Module ${blockingMod.number} lessons to unlock`
                         : undefined
                     }
                     onClick={() => {

@@ -17,7 +17,6 @@ import {
   UserProgress,
   isModuleUnlocked,
   getBlockingModuleFor,
-  hasPassedModuleAssessment,
 } from "@/lib/progress/progress-store";
 import { useAuth } from "@/lib/auth/auth-context";
 import { getLocalizedLesson, getLocalizedModule, useModuleLanguage } from "@/lib/i18n/module-language";
@@ -71,6 +70,9 @@ function LessonDetailContent() {
   const [justCompleted, setJustCompleted] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [visitedSlides, setVisitedSlides] = useState<Set<number>>(() => new Set([0]));
+  const [isSlideLoading, setIsSlideLoading] = useState(false);
+  const activeImgRef = useRef<HTMLImageElement>(null);
+  const activeVideoRef = useRef<HTMLVideoElement>(null);
   const [zoomedImage, setZoomedImage] = useState<{ src: string; alt?: string; caption?: string } | null>(null);
   const [imageScale, setImageScale] = useState(1);
   const [imagePan, setImagePan] = useState({ x: 0, y: 0 });
@@ -231,6 +233,24 @@ function LessonDetailContent() {
     openLightbox(targetSlide);
   };
 
+  // Preload next 2 image slides for instant transitions
+  useEffect(() => {
+    if (!activeSlide) return;
+    if (activeSlide.src.endsWith(".mp4")) {
+      setIsSlideLoading(!(activeVideoRef.current && activeVideoRef.current.readyState >= 1));
+    } else {
+      setIsSlideLoading(!(activeImgRef.current && activeImgRef.current.complete));
+    }
+    const nextImages = [slides[safeSlideIndex + 1], slides[safeSlideIndex + 2]].filter(
+      (s) => s && !s.src.endsWith(".mp4")
+    );
+    nextImages.forEach((s) => {
+      const img = new window.Image();
+      img.decoding = "async";
+      img.src = s.src;
+    });
+  }, [activeSlide?.src, safeSlideIndex]);
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement | null)?.tagName;
@@ -351,20 +371,15 @@ function LessonDetailContent() {
               Module {currentModule.number} is Locked
             </h1>
             <p className="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
-              You must complete and pass the{" "}
+              You must complete all lessons in{" "}
               <strong className="text-gray-900">
-                Module {blockingModule.number} Practical Assessment
+                Module {blockingModule.number}
               </strong>{" "}
               before continuing to Module {currentModule.number}.
             </p>
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link href={`/simulator?module=${blockingModule.id}`}>
-                <Button className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-5 py-2.5">
-                  Take Module {blockingModule.number} Assessment
-                </Button>
-              </Link>
               <Link href={`/modules/${blockingModule.id}`}>
-                <Button variant="outline" className="font-bold text-xs px-5 py-2.5">
+                <Button className="bg-[#E4002B] hover:bg-[#C10024] text-white font-bold text-xs px-5 py-2.5">
                   Go to Module {blockingModule.number}
                 </Button>
               </Link>
@@ -380,8 +395,6 @@ function LessonDetailContent() {
   const simulatorUrl = lessonScenario
     ? `/simulator?scenario=${lessonScenario.id}&lesson=${currentLesson.id}&module=${currentModule.id}`
     : `/simulator?module=${currentModule.id}&lesson=${currentLesson.id}`;
-
-  const hasPassedModAssessment = hasPassedModuleAssessment(currentModule.id, progress);
 
   const handleMarkComplete = () => {
     if (!hasCompletedPractice) return;
@@ -585,7 +598,9 @@ function LessonDetailContent() {
               <span>
                 {nextLesson
                   ? lang === "tl" ? "Susunod na Aralin" : "Next Lesson"
-                  : lang === "tl" ? `Module ${currentModule.number} Assessment` : `Module ${currentModule.number} Assessment`}
+                  : nextModule
+                  ? `Module ${nextModule.number}`
+                  : lang === "tl" ? "Final Practical Exam" : "Final Practical Exam"}
               </span>
             </span>
           </div>
@@ -705,13 +720,22 @@ function LessonDetailContent() {
               </div>
 
               {/* Active Slide Frame */}
-              <div className="overflow-hidden bg-black border border-gray-300 flex items-center justify-center">
+              <div className="relative overflow-hidden bg-black border border-gray-300 flex items-center justify-center min-h-[200px]">
+                {isSlideLoading && (
+                  <div className="pointer-events-none absolute top-2 left-2 z-10 bg-black/75 text-white text-[10px] font-mono font-bold px-2 py-1 rounded">
+                    {lang === "tl" ? "Naglo-load..." : "Loading..."}
+                  </div>
+                )}
                 {activeSlide.src.endsWith(".mp4") ? (
                   <video
+                    ref={activeVideoRef}
                     key={activeSlide.src}
                     controls
                     playsInline
                     preload="metadata"
+                    onLoadedMetadata={() => setIsSlideLoading(false)}
+                    onCanPlay={() => setIsSlideLoading(false)}
+                    onError={() => setIsSlideLoading(false)}
                     className="w-full max-h-[460px] bg-black"
                     src={activeSlide.src}
                   >
@@ -724,8 +748,13 @@ function LessonDetailContent() {
                     title="Click to view enlarged image"
                   >
                     <img
+                      ref={activeImgRef}
+                      key={activeSlide.src}
                       src={activeSlide.src}
                       alt={activeSlide.alt}
+                      decoding="async"
+                      onLoad={() => setIsSlideLoading(false)}
+                      onError={() => setIsSlideLoading(false)}
                       draggable={false}
                       onDragStart={(e) => e.preventDefault()}
                       className="w-full h-auto object-contain max-h-[460px] transition-transform duration-200 group-hover:scale-[1.01] select-none"
@@ -880,24 +909,6 @@ function LessonDetailContent() {
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>{lang === "tl" ? "Susunod na Aralin" : "Continue to Next Lesson"}</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </Button>
-                  </Link>
-                ) : !hasPassedModAssessment ? (
-                  <Link
-                    href={`/simulator?module=${currentModule.id}`}
-                    className="w-full sm:w-auto"
-                  >
-                    <Button
-                      size="lg"
-                      className="w-full sm:w-auto bg-[#E4002B] hover:bg-[#C10024] text-white font-black text-sm flex items-center justify-center space-x-2 px-6 py-2.5 shadow-sm"
-                    >
-                      <Award className="w-4 h-4" />
-                      <span>
-                        {lang === "tl"
-                          ? `Kumuha ng Module ${currentModule.number} Assessment`
-                          : `Take Module ${currentModule.number} Assessment`}
-                      </span>
                       <ChevronRight className="w-4 h-4" />
                     </Button>
                   </Link>
