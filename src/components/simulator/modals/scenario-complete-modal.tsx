@@ -12,6 +12,8 @@ interface ScenarioCompleteModalProps {
   isLessonSpecific: boolean;
   returnLessonUrl: string;
   returnButtonLabel: string;
+  nextUrl?: string;
+  nextButtonLabel?: string;
   onResetExam: () => void;
   timedOut: boolean;
   attemptId: string | null
@@ -27,6 +29,8 @@ export function ScenarioCompleteModal({
   isLessonSpecific,
   returnLessonUrl,
   returnButtonLabel,
+  nextUrl,
+  nextButtonLabel,
   onResetExam,
   timedOut,
   attemptId,
@@ -38,9 +42,12 @@ export function ScenarioCompleteModal({
   if (!isOpen || !scenario) return null;
 
   const finalScore = timedOut ? 0 : Math.max(0, 100 - mistakesCount * 10);
+  const didPass = !timedOut && finalScore >= scenario.passingScore;
   const modalReturnUrl = isLessonSpecific
     ? `${returnLessonUrl}?fromPractice=true&score=${finalScore}`
     : returnLessonUrl;
+  const primaryUrl = didPass && nextUrl ? nextUrl : modalReturnUrl;
+  const primaryLabel = didPass && nextButtonLabel ? nextButtonLabel : returnButtonLabel;
 
   return (
     <>
@@ -132,12 +139,12 @@ export function ScenarioCompleteModal({
                 <span>Practice Again</span>
               </button>
 
-              <Link href={modalReturnUrl} className="flex-1">
+              <Link href={primaryUrl} className="flex-1">
                 <button
                   type="button"
                   className="w-full px-4 py-2 bg-[#E4002B] hover:bg-[#C10024] active:bg-[#9B001D] text-xs font-bold text-white border-2 border-red-800 shadow flex items-center justify-center space-x-1.5 cursor-pointer font-sans"
                 >
-                  <span>{returnButtonLabel}</span>
+                  <span>{primaryLabel}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </Link>

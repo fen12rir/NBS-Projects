@@ -75,7 +75,7 @@ import {
   getScenarioById 
 } from "@/data/scenarios";
 import { TRAINING_MODULES } from "@/data/modules";
-import { recordScenarioAttempt } from "@/lib/progress/progress-store";
+import { recordScenarioAttempt, markLessonAsCompleted } from "@/lib/progress/progress-store";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -851,6 +851,37 @@ function SimulatorContent() {
     ? `/modules/${targetModuleId}`
     : "/dashboard";
   const returnButtonLabel = isLessonSpecific ? "Back to Lesson" : "Back to Module";
+
+  const { nextDestinationUrl, nextButtonLabel } = (() => {
+    const modIdx = targetModuleId
+      ? TRAINING_MODULES.findIndex((m) => m.id === targetModuleId)
+      : -1;
+    if (modIdx === -1) {
+      return { nextDestinationUrl: returnLessonUrl, nextButtonLabel: returnButtonLabel };
+    }
+    const currentMod = TRAINING_MODULES[modIdx];
+    const lessonIdx = targetLessonId
+      ? currentMod.lessons.findIndex((l) => l.id === targetLessonId)
+      : -1;
+    if (isLessonSpecific && lessonIdx !== -1 && lessonIdx < currentMod.lessons.length - 1) {
+      const nextLesson = currentMod.lessons[lessonIdx + 1];
+      return {
+        nextDestinationUrl: `/modules/${currentMod.id}/lessons/${nextLesson.id}`,
+        nextButtonLabel: "Next Lesson",
+      };
+    }
+    if (modIdx < TRAINING_MODULES.length - 1) {
+      const nextMod = TRAINING_MODULES[modIdx + 1];
+      return {
+        nextDestinationUrl: `/modules/${nextMod.id}`,
+        nextButtonLabel: "Next Module",
+      };
+    }
+    return {
+      nextDestinationUrl: "/simulator?exam=practical",
+      nextButtonLabel: "Start Practical Exam",
+    };
+  })();
   const [terminalMode, setTerminalMode] = useState<POSTerminalMode>(
     getInitialTerminalMode(initialScenario, isExamMode)
   );
@@ -1436,6 +1467,7 @@ function SimulatorContent() {
       const timeSpent = Math.max(1, Math.round((Date.now() - scenarioStartTime) / 1000));
       const penalty = mistakes.length * 10;
       const score = timedOut ? 0 : Math.max(0, 100 - penalty);
+      const passed = !timedOut && score >= activeScenario.passingScore;
       const attemptId = `attempt-${Date.now()}`;
       setCompletedAttemptId(attemptId);
       recordScenarioAttempt({
@@ -1444,13 +1476,16 @@ function SimulatorContent() {
         scenarioTitle: activeScenario.title,
         timestamp: new Date().toISOString(),
         score,
-        passed: !timedOut && score >= activeScenario.passingScore,
+        passed,
         stepsCompleted: currentStepIndex,
         totalSteps: activeScenario.steps.length,
         mistakes,
         hintsUsed,
         timeSpentSeconds: timeSpent,
       });
+      if (passed && isLessonSpecific && targetLessonId && targetModuleId) {
+        markLessonAsCompleted(targetLessonId, targetModuleId);
+      }
     }
   }, [
     isExamCompleted,
@@ -1460,6 +1495,9 @@ function SimulatorContent() {
     mistakes,
     currentStepIndex,
     hintsUsed,
+    isLessonSpecific,
+    targetLessonId,
+    targetModuleId,
   ]);
 
   const handleVerifyDateYes = () => {
@@ -7956,6 +7994,8 @@ function SimulatorContent() {
         isLessonSpecific={isLessonSpecific}
         returnLessonUrl={returnLessonUrl}
         returnButtonLabel={returnButtonLabel}
+        nextUrl={nextDestinationUrl}
+        nextButtonLabel={nextButtonLabel}
         onResetExam={handleResetExam}
         attemptId={completedAttemptId}
       />
