@@ -1390,7 +1390,7 @@ function SimulatorContent() {
   const remainingSeconds = isExamMode
     ? Math.max(
         0,
-        (examSession?.totalTimeLimitSeconds || 900) -
+        (examSession?.totalTimeLimitSeconds || 1200) -
           Math.floor((now.getTime() - scenarioStartTime) / 1000)
       )
     : activeScenario?.timeLimitSeconds == null
@@ -3404,7 +3404,7 @@ function SimulatorContent() {
       scenarioId: "exam-practical",
       scenarioTitle: "Practical Hands-On Exam (Full Shift Operations)",
       timestamp: new Date().toISOString(),
-      score: timedOutOccurred ? 0 : finalGraded.totalScore,
+      score: finalGraded.totalScore,
       passed: timedOutOccurred ? false : finalGraded.passed,
       stepsCompleted: finalGraded.passedCasesCount,
       totalSteps: finalGraded.casesTotal,
@@ -7496,11 +7496,30 @@ function SimulatorContent() {
                 );
               })}
 
-              {state.currentPage === "MAIN" && (
-                <div className="text-center font-mono text-[9px] text-gray-700 pt-1 border-t border-gray-400">
-                  Page: 0 / 0
+              <div className="text-center font-mono pt-1 border-t border-gray-500">
+                <div
+                  className={`text-[9px] font-black uppercase px-1 py-0.5 leading-tight border ${
+                    state.currentPage === "MAIN"
+                      ? "bg-[#0B192C] text-white border-slate-700"
+                      : state.currentPage === "SECOND"
+                      ? "bg-blue-900 text-blue-100 border-blue-700"
+                      : state.currentPage === "THIRD"
+                      ? "bg-amber-400 text-slate-950 border-amber-600"
+                      : "bg-emerald-700 text-white border-emerald-900"
+                  }`}
+                >
+                  {state.currentPage === "MAIN"
+                    ? "MAIN (1/4)"
+                    : state.currentPage === "SECOND"
+                    ? "2ND (2/4)"
+                    : state.currentPage === "THIRD"
+                    ? "3RD (3/4)"
+                    : "4TH (4/4)"}
                 </div>
-              )}
+                <div className="text-[8px] font-bold text-gray-800 leading-tight mt-0.5">
+                  F5 Next · F12 Main
+                </div>
+              </div>
             </div>
           </div>
 
@@ -7866,19 +7885,31 @@ function SimulatorContent() {
 
       {/* QUICK CATALOG PICKER */}
       {!isExamMode && (
-        <div className="max-w-[1080px] w-full mx-auto px-3 pb-1.5 pt-0.5 shrink-0 hidden md:block">
-          <div className="bg-gray-800 px-2 py-1 border border-gray-700 text-xs font-mono text-gray-300 flex items-center space-x-2 overflow-x-auto">
+        <div className="max-w-[1080px] w-full mx-auto px-3 pb-1.5 pt-0.5 shrink-0 block">
+          <div
+            className={`bg-gray-800 px-2 py-1.5 border text-xs font-mono text-gray-300 flex items-center space-x-2 overflow-x-auto ${
+              showGuidedIndicator && activeGuidedStep?.expectedAction === "ADD_ITEM"
+                ? "border-2 border-amber-400 ring-2 ring-amber-400/50"
+                : "border-gray-700"
+            }`}
+          >
             <span className="text-yellow-400 font-bold whitespace-nowrap">Catalog Quick-Fill:</span>
-            {SYNTHETIC_PRODUCTS.map((p) => (
-              <button
-                key={p.sku}
-                type="button"
-                onClick={() => setBarcodeInput(p.sku)}
-                className="bg-gray-700 hover:bg-gray-600 text-white px-2 py-1 rounded-none border border-gray-500 whitespace-nowrap text-[11px]"
-              >
-                {p.sku} ({p.srp} PHP)
-              </button>
-            ))}
+            {SYNTHETIC_PRODUCTS.map((p) => {
+              const shortDesc = p.description.length > 20 ? `${p.description.slice(0, 18)}..` : p.description;
+              return (
+                <button
+                  key={p.sku}
+                  type="button"
+                  onClick={() => setBarcodeInput(p.sku)}
+                  title={`${p.description} (${p.sku}) - ₱${p.srp.toFixed(2)}`}
+                  className="bg-gray-700 hover:bg-gray-600 text-white px-2 py-1 rounded-none border border-gray-500 whitespace-nowrap text-[11px] flex items-center gap-1.5 cursor-pointer"
+                >
+                  <span className="font-sans font-bold text-amber-200">{shortDesc}</span>
+                  <span className="text-gray-300 text-[10px]">({p.sku})</span>
+                  <span className="text-emerald-300 text-[10px]">₱{p.srp.toFixed(2)}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}

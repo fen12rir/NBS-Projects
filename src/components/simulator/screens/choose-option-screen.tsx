@@ -93,27 +93,30 @@ export function ChooseOptionScreen({
           </div>
 
           {/* Options Content */}
-          <div className="p-8 flex flex-col space-y-6 text-gray-900">
+          <div className="p-6 flex flex-col space-y-3 text-gray-900">
             <button
               type="button"
               onClick={() => onSelectOption(1)}
-              className="text-left text-lg font-bold hover:text-green-800 transition-colors cursor-pointer select-none focus:outline-none"
+              className="text-left px-3 py-2.5 border border-transparent hover:border-green-700 hover:bg-white/70 focus:border-green-700 focus:bg-white/80 transition-colors cursor-pointer select-none focus:outline-none"
             >
-              1. None
+              <div className="text-lg font-bold leading-tight">1. None</div>
+              <div className="text-xs font-medium text-gray-700 pl-5 mt-0.5">No loyalty card</div>
             </button>
             <button
               type="button"
               onClick={() => onSelectOption(2)}
-              className="text-left text-lg font-bold hover:text-green-800 transition-colors cursor-pointer select-none focus:outline-none"
+              className="text-left px-3 py-2.5 border border-transparent hover:border-green-700 hover:bg-white/70 focus:border-green-700 focus:bg-white/80 transition-colors cursor-pointer select-none focus:outline-none"
             >
-              2. Laking National Card
+              <div className="text-lg font-bold leading-tight">2. Laking National Card</div>
+              <div className="text-xs font-medium text-gray-700 pl-5 mt-0.5">Physical card number</div>
             </button>
             <button
               type="button"
               onClick={() => onSelectOption(3)}
-              className="text-left text-lg font-bold hover:text-green-800 transition-colors cursor-pointer select-none focus:outline-none"
+              className="text-left px-3 py-2.5 border border-transparent hover:border-green-700 hover:bg-white/70 focus:border-green-700 focus:bg-white/80 transition-colors cursor-pointer select-none focus:outline-none"
             >
-              3. LNQR / LNQR PLUS
+              <div className="text-lg font-bold leading-tight">3. LNQR / LNQR PLUS</div>
+              <div className="text-xs font-medium text-gray-700 pl-5 mt-0.5">Mobile app QR &amp; Sulit Coins</div>
             </button>
           </div>
         </div>

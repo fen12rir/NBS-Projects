@@ -5,6 +5,13 @@ export interface VisualAsset {
   type?: "image" | "video";
 }
 
+export interface RecapQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
 export interface Lesson {
   id: string;
   title: string;
@@ -14,6 +21,7 @@ export interface Lesson {
   keyCallouts: string[];
   visualAsset?: VisualAsset;
   visualAssets?: VisualAsset[];
+  recapQuestions?: RecapQuestion[];
 }
 
 export interface TrainingModule {
@@ -236,7 +244,33 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "A popup confirms: 'LNQR has been updated!' showing the customer name, card number, previous balance, earned Sulit Coins, and new balance. Press ENTER or click OK.",
           "The terminal returns to the active register home. The receipt automatically prints LNQR details including earned Sulit Coins."
         ],
-        keyCallouts: ["F4: Payment", "Alt+B: Bonus Buy Cancel", "Alt+Enter: Bonus Buy OK (when checked)", "1: No Loyalty", "2: LNC Card", "3: LNQR / LNQR Plus", "TAB: Move to OK", "ENTER: Confirm"]
+        keyCallouts: ["F4: Payment", "Alt+B: Bonus Buy Cancel", "Alt+Enter: Bonus Buy OK (when checked)", "1: No Loyalty", "2: LNC Card", "3: LNQR / LNQR Plus", "TAB: Move to OK", "ENTER: Confirm"],
+        recapQuestions: [
+          {
+            question: "What is the very first thing you must verify during Start of Day?",
+            options: ["POS Date and Time", "Receipt paper roll color", "Branch email password", "Promo banner"],
+            correctIndex: 0,
+            explanation: "Always verify that the POS Date and Time are correct. If incorrect, press NO and contact Technical Support / Helpdesk."
+          },
+          {
+            question: "Inside F2 Lookup, which key searches by Item Description (and shows promo price)?",
+            options: ["F2", "F3", "F5", "F8"],
+            correctIndex: 1,
+            explanation: "Inside Lookup, F2 searches by SKU/Barcode and F3 searches by Item Description."
+          },
+          {
+            question: "Which option do you press if the customer has the LNQR / LNQR Plus mobile app?",
+            options: ["1. None", "2. Laking National Card", "3. LNQR / LNQR PLUS", "F6 Non Mdse"],
+            correctIndex: 2,
+            explanation: "Press 2 for the physical Laking National Card (LNC) and 3 for the LNQR / LNQR Plus mobile app QR code."
+          },
+          {
+            question: "Which shortcut closes the setup window after pressing YES on Start of Day?",
+            options: ["Alt + Enter", "Ctrl + Alt + C", "F12", "Shift + F5"],
+            correctIndex: 1,
+            explanation: "Press CTRL+ALT+C then F5 to load the Cashier Login screen after confirming the Start of Day date and time."
+          }
+        ]
       }
     ]
   },
@@ -359,7 +393,33 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "For single-line cancellation (F7 Item Void): Press F7 (Item Void), call your Supervisor or Branch Manager to authorize the Manager Override screen, select the exact cancellation reason code (e.g. 'Customer Cancel' or 'Wrong Punch') and press Alt + Enter, then highlight the line item to cancel and press Alt + Enter. Notice the quantity turns negative in the transaction log.",
           "When to Use Transaction Void (F8) - Real Store Examples: Use F8 (Trx Void) only when the entire transaction must be cancelled before payment - for example, the customer realized they forgot their wallet/cash and decides not to proceed with any items, or the entire sale was rung up by mistake. Call your Supervisor or Branch Manager for Manager Override, confirm with 'Y', and select the reason code."
         ],
-        keyCallouts: ["F7: Item Void (Wrong Punch / Changed Mind / Excess Punch)", "F8: Trx Void (Cancel Entire Sale)", "Call Supervisor / Branch Manager for Override", "Alt+Enter: Select & Confirm"]
+        keyCallouts: ["F7: Item Void (Wrong Punch / Changed Mind / Excess Punch)", "F8: Trx Void (Cancel Entire Sale)", "Call Supervisor / Branch Manager for Override", "Alt+Enter: Select & Confirm"],
+        recapQuestions: [
+          {
+            question: "On the Main Screen, which key do you press to enter item quantity BEFORE scanning?",
+            options: ["F3 Quantity", "F4 Payment", "F5 Option", "F6 Non Mdse"],
+            correctIndex: 0,
+            explanation: "Press F3 (Quantity) BEFORE scanning the item barcode so multiple units appear on one line item."
+          },
+          {
+            question: "On the Main Screen, which key proceeds to Payment (Cash, Card, GC, Coupon)?",
+            options: ["F3", "F4 Payment", "F6 Non Mdse", "F9 Suspend"],
+            correctIndex: 1,
+            explanation: "F4 is Payment. F6 (Non Mdse) is only for variances like Sodexo Pass or Return-Exchange variance."
+          },
+          {
+            question: "Which Main Screen key moves you to the 2nd Screen (Option menu)?",
+            options: ["F4", "F5 Option", "F6 Non Mdse", "F10"],
+            correctIndex: 1,
+            explanation: "Press F5 (Option) to move forward to the next POS page (Main -> 2nd -> 3rd -> 4th)."
+          },
+          {
+            question: "Which Main Screen functions require Manager Override?",
+            options: ["F3 Quantity and F4 Payment", "F7 Item Void and F8 Trx Void", "F2 Lookup and F9 Suspend", "F11 and F12"],
+            correctIndex: 1,
+            explanation: "Both F7 (Item Void) and F8 (Trx Void) require Manager Override authorization before voiding."
+          }
+        ]
       }
     ]
   },
@@ -493,7 +553,33 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "To recall a held sale: When the customer returns, go to the 2nd Page via F5, press F7 (Recall), call your Store Supervisor or Branch Manager to authorize the Manager Override screen, and pick the suspended transaction (returns automatically to Main Screen).",
           "When to Use Reprint (F2 on 2nd Page bottom row) - Real Store Example: Only use F2 (Reprint) if the receipt printer paper jammed or ran out of thermal paper during printing. Navigate to the 2nd Page via F5 (notice F2 on the bottom row changes from Lookup to Reprint), call your Supervisor or Branch Manager for Manager Override, select the Official Receipt (OR) number, and confirm."
         ],
-        keyCallouts: ["F9 (Main): Suspend", "F7 (2nd): Recall", "F2 (2nd): Reprint"]
+        keyCallouts: ["F9 (Main): Suspend", "F7 (2nd): Recall", "F2 (2nd): Reprint"],
+        recapQuestions: [
+          {
+            question: "On the 2nd Screen, which key applies Transaction Discounts (Senior, PWD, Employee)?",
+            options: ["F2 Reprint", "F6 Trx Disc", "F7 Recall", "F9 No Sale"],
+            correctIndex: 1,
+            explanation: "Press F6 (Trx Disc) on the 2nd Screen BEFORE scanning items to apply a transaction discount."
+          },
+          {
+            question: "Which key recalls a suspended transaction on the 2nd Screen?",
+            options: ["F9 Suspend", "F7 Recall", "F8 Logout", "F2 Reprint"],
+            correctIndex: 1,
+            explanation: "F9 (Suspend) holds the sale on the Main Screen; F7 (Recall) retrieves it on the 2nd Screen with Manager Override."
+          },
+          {
+            question: "What is the function of F2 on the bottom row of the 2nd Screen?",
+            options: ["Lookup", "Reprint", "Post Void", "Best Buy"],
+            correctIndex: 1,
+            explanation: "F2 changes on every screen: Lookup (Main), Reprint (2nd), Post Void (3rd), and Best Buy (4th)."
+          },
+          {
+            question: "What happens to an applied Transaction Discount when you press F9 (Suspend) or F8 (Trx Void)?",
+            options: ["It stays permanently", "It resets automatically", "It doubles the discount", "It prints a credit memo"],
+            correctIndex: 1,
+            explanation: "Suspending (F9) or voiding (F8) a transaction automatically resets any applied discount."
+          }
+        ]
       }
     ]
   },
@@ -510,9 +596,9 @@ export const TRAINING_MODULES: TrainingModule[] = [
     lessons: [
       {
         id: "les-6-1",
-        title: "Cashier (Y) & Terminal (Z) Readings",
-        objective: "Perform formal shift and daily reconciliations mandated by store accounting.",
-        deckSlideRef: "Slides 68-76",
+        title: "SDV Check (F10), Cashier (Y) & Terminal (Z) Readings",
+        objective: "Verify sales data integrity with SDV first, then execute formal shift (Y) and end-of-day (Z) reconciliation readings.",
+        deckSlideRef: "Slides 66-76",
         visualAssets: [
           {
             src: "/assets/modules/module-6-third-page-functions/images/function-keys-3rdpage.png",
@@ -525,8 +611,18 @@ export const TRAINING_MODULES: TrainingModule[] = [
             alt: "3rd Page POS bottom-row function keys description slide"
           },
           {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-sdv-step1-f10.png",
+            caption: "SDV Step 1 (Run FIRST): Press F5 twice to reach the 3rd Screen, then press F10 (SDV) at the bottom of the right column.",
+            alt: "3rd Screen with F10 SDV button highlighted"
+          },
+          {
+            src: "/assets/modules/module-6-third-page-functions/images/pos-sdv-step2-f10.png",
+            caption: "SDV Step 2: Confirm Saleshdr, Salesdtl, and Paydtl all show 'Tally'. If not tally, report to Service Desk before printing readings.",
+            alt: "Sales Data Verification audit screen confirming all counts tally"
+          },
+          {
             src: "/assets/modules/module-6-third-page-functions/images/pos-cashierread-step1-f8.png",
-            caption: "Cashier Y-Reading Step 1: Press F8 (Cashier Rdg) on the 3rd Screen for end-of-shift reconciliation.",
+            caption: "Cashier Y-Reading Step 1 (Run SECOND): Press F8 (Cashier Rdg) on the 3rd Screen for end-of-shift reconciliation.",
             alt: "3rd Screen with F8 Cashier Rdg button highlighted"
           },
           {
@@ -536,7 +632,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           },
           {
             src: "/assets/modules/module-6-third-page-functions/images/pos-terminalread-step1-f9.png",
-            caption: "Terminal Z-Reading Step 1: Press F9 (Terminal Rdg) on the 3rd Screen for end-of-day store closing.",
+            caption: "Terminal Z-Reading Step 1 (Run LAST): Press F9 (Terminal Rdg) on the 3rd Screen for end-of-day store closing.",
             alt: "3rd Screen with F9 Terminal Rdg button highlighted"
           },
           {
@@ -552,11 +648,12 @@ export const TRAINING_MODULES: TrainingModule[] = [
         ],
         instructions: [
           "Press F5 twice to navigate from Main -> 2nd -> 3rd Page.",
-          "For cashier change of shift: Press F8 (Cashier Reading) to print the Y-Reading summary.",
-          "For end-of-day terminal closing (after SDV and Y-Reading): Press F9 (Terminal Reading), press Tab to YES, and press ENTER to print the final Z-Reading.",
-          "Important: Once the Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and locks for the rest of the day. You do NOT need to perform F8 Logout after a Z-Reading (F8 Logout is only for mid-day cashier shift handovers)."
+          "Step 1 - Run SDV FIRST (F10): Press F10 (SDV / Sales Data Verification) on the 3rd Page and verify Saleshdr, Salesdtl, and Paydtl all show 'Tally'. If any row is 'Not Tally', contact your Supervisor and the Service Desk immediately before closing.",
+          "Step 2 - Cashier Y-Reading (F8): Press F8 (Cashier Reading) to print the Y-Reading financial summary for shift reconciliation.",
+          "Step 3 - Terminal Z-Reading (F9): For end-of-day closing, press F9 (Terminal Reading), press TAB to [Yes], and press ENTER to print the final Z-Reading.",
+          "Important: Once the Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and locks for the rest of the day. Do NOT run F8 Logout after a Z-Reading (F8 Logout is only for mid-day cashier shift handovers)."
         ],
-        keyCallouts: ["F8 (3rd): Cashier Y-Reading", "F9 (3rd): Terminal Z-Reading"]
+        keyCallouts: ["1st: F10 SDV Check (Verify Tally)", "2nd: F8 Cashier Y-Reading", "3rd: F9 Terminal Z-Reading"]
       },
       {
         id: "les-6-2",
@@ -602,7 +699,38 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "Check whether the Header, Detail, and PayDetail counts are listed as 'Tally'.",
           "If any row indicates 'Not Tally', take note of the discrepancy and immediately contact your Supervisor and the Service Desk."
         ],
-        keyCallouts: ["F2 (3rd): Post Void", "F10 (3rd): SDV Check"]
+        keyCallouts: ["F2 (3rd): Post Void", "F10 (3rd): SDV Check"],
+        recapQuestions: [
+          {
+            question: "What is the correct End-of-Day closing order on the 3rd Screen?",
+            options: [
+              "Z-Reading -> Y-Reading -> SDV",
+              "SDV (F10) -> Y-Reading (F8) -> Z-Reading (F9)",
+              "Y-Reading -> Logout -> SDV",
+              "Post Void -> Z-Reading -> SDV"
+            ],
+            correctIndex: 1,
+            explanation: "Always check SDV (F10) FIRST to confirm all tables Tally, then run Cashier Y-Reading (F8), then Terminal Z-Reading (F9)."
+          },
+          {
+            question: "What does the abbreviation SDV stand for?",
+            options: ["Sales Discount Verification", "Sales Data Verification", "System Daily Void", "Store Date Value"],
+            correctIndex: 1,
+            explanation: "SDV stands for Sales Data Verification, checking that Saleshdr, Salesdtl, and Paydtl are Tally."
+          },
+          {
+            question: "Which reading is generated by pressing F8 (Cashier Reading) on the 3rd Screen?",
+            options: ["X-Reading", "Y-Reading", "Z-Reading", "SDV Report"],
+            correctIndex: 1,
+            explanation: "F8 (Cashier Reading) generates the Y-Reading; F9 (Terminal Reading) generates the final Z-Reading."
+          },
+          {
+            question: "Which key on the bottom row of the 3rd Screen opens Post Void?",
+            options: ["F2 Post Void", "F6 Non Mdse", "F8 Trx Void", "F10 SDV"],
+            correctIndex: 0,
+            explanation: "On the 3rd Screen, F2 (bottom row) is Post Void, used to cancel an already-paid same-day receipt."
+          }
+        ]
       }
     ]
   },
@@ -766,7 +894,33 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "When the confirmation pop-up ('The amount to be loaded is P500. Are you sure you want to proceed?') appears, press the TAB key to [Ok] then press the ENTER key.",
           "The POS returns to the Main Screen and posts the line item (UPC: S400000001352, Description: LNQR EGC, Type: VE). Press F4 (Payment) and tender the payment to print the Acknowledgement Receipt."
         ],
-        keyCallouts: ["F4 (4th): Non Sales", "Charge: LNQR EGC", "TAB -> Ok -> ENTER", "F4: Payment"]
+        keyCallouts: ["F4 (4th): Non Sales", "Charge: LNQR EGC", "TAB -> Ok -> ENTER", "F4: Payment"],
+        recapQuestions: [
+          {
+            question: "On the 4th Screen, which key enables Zero-Rated VAT exemption (before scanning items)?",
+            options: ["F3 Trx Comment", "F7 Zero Rated", "F8 Return", "F10 Refund"],
+            correctIndex: 1,
+            explanation: "Press F7 (Zero Rated) on the 4th Screen with Manager Override BEFORE scanning items."
+          },
+          {
+            question: "Which 4th Screen key records a customer's Name, TIN, and Company Address?",
+            options: ["F2 Best Buy", "F3 Trx Comment", "F4 Non Sales", "F8 Return"],
+            correctIndex: 1,
+            explanation: "Use F3 (Trx Comment) on the 4th Screen to print BIR customer billing/TIN details on the receipt."
+          },
+          {
+            question: "Which key on the 4th Screen is used for Return/Exchange vs. Refund?",
+            options: ["F7 Return / F8 Refund", "F8 Return / F10 Refund", "F4 Return / F6 Refund", "F2 Return / F3 Refund"],
+            correctIndex: 1,
+            explanation: "F8 is Return/Exchange and F10 is Refund; both require Manager Override and the original ORNO/SI."
+          },
+          {
+            question: "Where do you select LNQR EGC reloading?",
+            options: ["F4 Non Sales (4th Screen)", "F6 Non Mdse (Main Screen)", "F3 Bank Card (Payment)", "F5 Gift Cert"],
+            correctIndex: 0,
+            explanation: "Go to the 4th Screen, press F4 (Non Sales), and select LNQR EGC."
+          }
+        ]
       }
     ]
   },
@@ -869,14 +1023,14 @@ export const TRAINING_MODULES: TrainingModule[] = [
             alt: "Confirmation popup for completed Sulit Coins redemption"
           },
           {
-            src: "/assets/modules/module-8-payment-screens/images/pos-giftcard-step1-f3.png",
-            caption: "NBS Gift Card: Press F3 (Bank Card), select NBS GIFTCARD, and input the Voucher Amount and Voucher Code.",
-            alt: "NBS Gift Card redemption screen"
-          },
-          {
             src: "/assets/modules/module-8-payment-screens/videos/pos-sulitcoins-video.mp4",
             caption: "Video Walkthrough: Demonstrating full LNQR Sulit Coins loyalty redemption and payment.",
             alt: "Video demonstration of Sulit Coins payment flow"
+          },
+          {
+            src: "/assets/modules/module-8-payment-screens/images/pos-giftcard-step1-f3.png",
+            caption: "NBS Gift Card: Press F3 (Bank Card), select NBS GIFTCARD, and input the Voucher Amount and Voucher Code.",
+            alt: "NBS Gift Card redemption screen"
           }
         ],
         instructions: [
@@ -925,7 +1079,33 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "For Promotional Coupons: Press F6 (Coupon), select 'Without Series' or 'With Series' in the Coupon Type dropdown, choose the promo campaign (e.g. NBS), fill out the required details, and press Enter or click [Ok].",
           "For Store Credit Memo: Press F8 (Credit Memo), select between Refund Credit Memo and GC Credit Memo, fill out the code and credit memo amount, and press Enter or click [Ok]."
         ],
-        keyCallouts: ["F5: Gift Cert.", "F6: Promo Coupon (With/Without Series)", "F8: Credit Memo"]
+        keyCallouts: ["F5: Gift Cert.", "F6: Promo Coupon (With/Without Series)", "F8: Credit Memo"],
+        recapQuestions: [
+          {
+            question: "Which Payment Screen key handles Credit Cards, GCash, NBS Gift Card, and LNQR Sulit Coins?",
+            options: ["F2 Cash", "F3 Bank Card", "F5 Gift Cert.", "F6 Coupon"],
+            correctIndex: 1,
+            explanation: "Press F3 (Bank Card) on the Payment Screen to access Credit/Debit Cards, GCash/Maya, NBS Gift Card, and LNQR Sulit Coins."
+          },
+          {
+            question: "Which Payment Screen key accepts paper Gift Certificates?",
+            options: ["F2 Cash", "F3 Bank Card", "F5 Gift Cert.", "F8 Credit Memo"],
+            correctIndex: 2,
+            explanation: "F5 (Gift Cert.) processes Without Series, With Series, and Specialty Store Gift Certificates."
+          },
+          {
+            question: "Which Payment Screen key accepts promo vouchers such as With Series / Without Series coupons?",
+            options: ["F5 Gift Cert.", "F6 Coupon", "F7 E-Purse", "F8 Credit Memo"],
+            correctIndex: 1,
+            explanation: "Press F6 (Coupon) for promotional coupons and vouchers."
+          },
+          {
+            question: "Which Payment Screen key is used for Refund Credit Memo or GC Credit Memo?",
+            options: ["F3 Bank Card", "F5 Gift Cert.", "F6 Coupon", "F8 Credit Memo"],
+            correctIndex: 3,
+            explanation: "Press F8 (Credit Memo) to redeem Refund or GC Credit Memos."
+          }
+        ]
       }
     ]
   },
@@ -956,7 +1136,7 @@ export const TRAINING_MODULES: TrainingModule[] = [
           "Review function key actions across all 5 POS screens (Main, 2nd, 3rd, 4th, Payment).",
           "Remember the Store Supervisor / Branch Manager Override Rule: In the store, whenever an operation requires a Manager Override - such as Item Void (F7, when you punched a wrong item, punched too many, or the customer changed their mind), Transaction Void (F8), Transaction Discounts (F6), Price Change (F3), Recall (F7), Reprint (F2), No Sale (F9), Post Void (F2), Zero-Rated (F7), Return (F8), or Refund (F10) - you must call your Supervisor or Branch Manager to verify and enter their override credentials.",
           "Remember the End-of-Day Closing Sequence: Run SDV Check (F10) -> Y-Reading (F8) -> Z-Reading (F9). Once Z-Reading finishes printing, the POS displays 'This terminal has been cleared. It can be used again on the next day.' and ends the shift automatically (no Logout step after Z-Reading).",
-          "Practical Exam Pass Mark: Accommodate at least 5 of 7 customer cases with an overall score of 70% or higher within 15 minutes to earn your Official NBS Cashier Certificate."
+          "Practical Exam Pass Mark: Accommodate at least 5 of 7 customer cases with an overall score of 70% or higher within 20 minutes to earn your Official NBS Cashier Certificate."
         ],
         keyCallouts: ["Start Practical Assessment: Test your skills"]
       }

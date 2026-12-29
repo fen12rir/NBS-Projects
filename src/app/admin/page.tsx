@@ -56,12 +56,31 @@ interface ActivityItem {
   timestamp: string;
 }
 
+interface FailureAnalytics {
+  topFailingScenarios: Array<{
+    scenarioId: string;
+    scenarioTitle: string;
+    totalAttempts: number;
+    failedAttempts: number;
+    avgScore: number;
+  }>;
+  topFailingExamCases: Array<{
+    title: string;
+    failCount: number;
+    avgScore: number;
+  }>;
+}
+
 export default function AdminOverviewPage() {
   const { user } = useAuth();
   const isHr = user?.role === "hr";
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [branches, setBranches] = useState<BranchStat[]>([]);
   const [recentActivity, setRecentActivity] = useState<ActivityItem[]>([]);
+  const [failureAnalytics, setFailureAnalytics] = useState<FailureAnalytics>({
+    topFailingScenarios: [],
+    topFailingExamCases: [],
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [lastUpdated, setLastUpdated] = useState<string | null>(null);
@@ -81,6 +100,9 @@ export default function AdminOverviewPage() {
       setStats(data.stats);
       setBranches(data.branches || []);
       setRecentActivity(data.recentActivity || []);
+      setFailureAnalytics(
+        data.failureAnalytics || { topFailingScenarios: [], topFailingExamCases: [] }
+      );
       setError(null);
       setLastUpdated(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
     } catch (err: any) {
@@ -412,6 +434,109 @@ export default function AdminOverviewPage() {
                     </div>
                   </div>
                 ))
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Where Trainees Are Failing Analytics */}
+        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-4 sm:p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+            <div className="flex items-center space-x-2.5">
+              <div className="w-7 h-7 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center">
+                <AlertCircle className="w-4 h-4" />
+              </div>
+              <div>
+                <h2 className="text-sm font-bold text-slate-900">
+                  Where Trainees Are Failing
+                </h2>
+                <p className="text-[11px] text-slate-500">
+                  Most-missed practice scenarios and Practical Exam customer cases
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/admin/trainees"
+              className="text-xs font-semibold text-[#E4002B] hover:underline whitespace-nowrap"
+            >
+              Inspect Trainees →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Top Failing Scenarios */}
+            <div className="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5">
+              <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                Top Failing Scenarios
+              </h3>
+              {failureAnalytics.topFailingScenarios.length === 0 ? (
+                <p className="text-xs text-slate-400 py-4 text-center">
+                  {isLoading ? "Loading scenario failures..." : "No failed scenario attempts recorded."}
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {failureAnalytics.topFailingScenarios.map((s) => (
+                    <div
+                      key={s.scenarioId}
+                      className="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-slate-900 truncate" title={s.scenarioTitle}>
+                          {s.scenarioTitle}
+                        </div>
+                        <div className="text-[11px] text-slate-500 font-mono">
+                          {s.scenarioId} • {s.totalAttempts} attempts
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <div className="inline-flex items-center px-2 py-0.5 bg-rose-50 text-rose-700 border border-rose-200 font-mono font-bold text-[10px] whitespace-nowrap">
+                          {s.failedAttempts} FAIL{s.failedAttempts === 1 ? "" : "S"}
+                        </div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
+                          Avg {s.avgScore}%
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Top Failing Practical Exam Cases */}
+            <div className="border border-slate-200 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5">
+              <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wide">
+                Top Failing Practical Exam Cases
+              </h3>
+              {failureAnalytics.topFailingExamCases.length === 0 ? (
+                <p className="text-xs text-slate-400 py-4 text-center">
+                  {isLoading ? "Loading exam case failures..." : "No failed exam cases recorded."}
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {failureAnalytics.topFailingExamCases.map((c) => (
+                    <div
+                      key={c.title}
+                      className="bg-white border border-slate-200 rounded-lg p-2.5 flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-slate-900 truncate" title={c.title}>
+                          {c.title}
+                        </div>
+                        <div className="text-[11px] text-slate-500">
+                          Practical Hands-On Exam
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <div className="inline-flex items-center px-2 py-0.5 bg-amber-50 text-amber-800 border border-amber-300 font-mono font-bold text-[10px] whitespace-nowrap">
+                          {c.failCount} FAIL{c.failCount === 1 ? "" : "S"}
+                        </div>
+                        <div className="text-[10px] text-slate-500 mt-0.5 font-mono">
+                          Avg {c.avgScore}%
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               )}
             </div>
           </div>

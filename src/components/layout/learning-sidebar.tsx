@@ -390,7 +390,7 @@ export function LearningSidebar({
                     )}
                   </div>
                   <p className="text-[10px] text-gray-500 mt-0.5 font-medium">
-                    15 min • Unguided shift operations
+                    20 min • Unguided shift operations
                   </p>
                 </div>
               </div>

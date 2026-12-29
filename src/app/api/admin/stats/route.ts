@@ -85,6 +85,48 @@ function getFallbackStats(admin: any) {
     },
     branches,
     recentActivity,
+    failureAnalytics: {
+      topFailingScenarios: [
+        {
+          scenarioId: "scen-mod-3",
+          scenarioTitle: "Module 3 Assessment: Lookup Item Selection & LNC Checkout",
+          totalAttempts: 6,
+          failedAttempts: 3,
+          avgScore: 52,
+        },
+        {
+          scenarioId: "scen-mod-6",
+          scenarioTitle: "Module 6 Assessment: Post-Void Audit, SDV & Closing Readings",
+          totalAttempts: 5,
+          failedAttempts: 2,
+          avgScore: 64,
+        },
+        {
+          scenarioId: "scen-les-5-2",
+          scenarioTitle: "Lesson 5-2 Practice: Suspend, Recall & Reprint",
+          totalAttempts: 4,
+          failedAttempts: 1,
+          avgScore: 78,
+        },
+      ],
+      topFailingExamCases: [
+        {
+          title: "End-of-Day Shift Close: SDV, Y & Z Readings",
+          failCount: 4,
+          avgScore: 58,
+        },
+        {
+          title: "LNQR Sulit Coins Redemption & Cash Balance",
+          failCount: 3,
+          avgScore: 61,
+        },
+        {
+          title: "Mid-Sale Item Cancellation (Item Void)",
+          failCount: 2,
+          avgScore: 54,
+        },
+      ],
+    },
   };
 }
 
@@ -189,6 +231,89 @@ export async function GET(request: NextRequest) {
     `;
     const recentAttempts = await query<any[]>(recentActivityQuery, branchFilterParams);
 
+    // Top Failing Scenarios
+    let topFailingScenarios: Array<{
+      scenarioId: string;
+      scenarioTitle: string;
+      totalAttempts: number;
+      failedAttempts: number;
+      avgScore: number;
+    }> = [];
+    try {
+      const failScenRows = await query<any[]>(
+        `SELECT
+          sa.scenario_id,
+          sa.scenario_title,
+          COUNT(*) AS total_attempts,
+          SUM(CASE WHEN sa.passed = 0 THEN 1 ELSE 0 END) AS failed_attempts,
+          ROUND(AVG(sa.score), 0) AS avg_score
+        FROM scenario_attempts sa
+        JOIN users u ON sa.user_id = u.id
+        WHERE u.role = 'trainee' ${branchFilterSql}
+        GROUP BY sa.scenario_id, sa.scenario_title
+        HAVING failed_attempts > 0
+        ORDER BY failed_attempts DESC, avg_score ASC
+        LIMIT 5`,
+        branchFilterParams
+      );
+      topFailingScenarios = (failScenRows || []).map((r) => ({
+        scenarioId: r.scenario_id,
+        scenarioTitle: r.scenario_title,
+        totalAttempts: Number(r.total_attempts) || 0,
+        failedAttempts: Number(r.failed_attempts) || 0,
+        avgScore: Number(r.avg_score) || 0,
+      }));
+    } catch {
+      topFailingScenarios = [];
+    }
+
+    // Top Failing Practical Exam Cases
+    let topFailingExamCases: Array<{
+      title: string;
+      failCount: number;
+      avgScore: number;
+    }> = [];
+    try {
+      const examCaseRows = await query<any[]>(
+        `SELECT sa.case_results
+        FROM scenario_attempts sa
+        JOIN users u ON sa.user_id = u.id
+        WHERE u.role = 'trainee'
+          AND sa.scenario_id = 'exam-practical'
+          AND sa.case_results IS NOT NULL ${branchFilterSql}`,
+        branchFilterParams
+      );
+      const caseMap = new Map<string, { failCount: number; totalScore: number; totalCount: number }>();
+      for (const row of examCaseRows || []) {
+        let parsed: any[] = [];
+        try {
+          parsed = typeof row.case_results === "string" ? JSON.parse(row.case_results) : row.case_results;
+        } catch {
+          parsed = [];
+        }
+        if (!Array.isArray(parsed)) continue;
+        for (const c of parsed) {
+          if (!c || !c.title) continue;
+          const entry = caseMap.get(c.title) || { failCount: 0, totalScore: 0, totalCount: 0 };
+          entry.totalCount += 1;
+          entry.totalScore += Number(c.score) || 0;
+          if (!c.passed) entry.failCount += 1;
+          caseMap.set(c.title, entry);
+        }
+      }
+      topFailingExamCases = Array.from(caseMap.entries())
+        .filter(([, v]) => v.failCount > 0)
+        .map(([title, v]) => ({
+          title,
+          failCount: v.failCount,
+          avgScore: v.totalCount > 0 ? Math.round(v.totalScore / v.totalCount) : 0,
+        }))
+        .sort((a, b) => b.failCount - a.failCount || a.avgScore - b.avgScore)
+        .slice(0, 5);
+    } catch {
+      topFailingExamCases = [];
+    }
+
     return NextResponse.json({
       admin: {
         id: admin.id,
@@ -226,6 +351,10 @@ export async function GET(request: NextRequest) {
         passed: Boolean(a.passed),
         timestamp: a.timestamp,
       })),
+      failureAnalytics: {
+        topFailingScenarios,
+        topFailingExamCases,
+      },
     });
   } catch (error: any) {
     // If DB is offline, provide the realistic mock data

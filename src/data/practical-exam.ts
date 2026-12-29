@@ -87,7 +87,6 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
     events: [
       {
         say: "Good morning! First, verify the terminal date and time on the Start of Day screen.",
-        note: "Check the User icon in the top-right header if you need your assigned POS UserName and Password.",
       },
       {
         triggerAfterAction: "VERIFY_DATE_YES",
@@ -95,7 +94,7 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
       },
       {
         triggerAfterAction: "RELOAD_POS_LOGIN",
-        say: "Sign in with your POS UserName and Password to open your register (check the User icon in the top-right header if you need your POS credentials).",
+        say: "Sign in with your assigned POS UserName and Password to open your register.",
       },
     ],
     milestones: [
@@ -635,7 +634,7 @@ export const PRACTICAL_CASE_POOL: PracticalExamCase[] = [
       },
       {
         triggerAfterAction: "SDV_CHECK",
-        say: "SDV Check complete. Next, generate the Y Reading.",
+        say: "Confirm SDV shows Tally and close it, then generate the Y Reading.",
       },
       {
         triggerAfterAction: "READING_Y",
@@ -691,7 +690,7 @@ export function generatePracticalExamSession(seed?: string): PracticalExamSessio
 
   return {
     sessionId: `exam-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
-    totalTimeLimitSeconds: 15 * 60, // 15-Minute Time Limit
+    totalTimeLimitSeconds: 20 * 60, // 20-Minute Time Limit
     passingScore: 70,
     cases: allCases,
   };

@@ -6,7 +6,7 @@ describe("Practical Hands-On Exam Engine", () => {
   it("generates a balanced practical exam session with opening, middle cases, and closing shift", () => {
     const session = generatePracticalExamSession();
     expect(session.cases.length).toBeGreaterThanOrEqual(6);
-    expect(session.totalTimeLimitSeconds).toBe(15 * 60);
+    expect(session.totalTimeLimitSeconds).toBe(20 * 60);
     expect(session.passingScore).toBe(70);
 
     // Opening Shift Case

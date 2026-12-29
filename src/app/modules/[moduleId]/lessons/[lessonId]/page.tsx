@@ -24,6 +24,7 @@ import { getLocalizedLesson, getLocalizedModule, useModuleLanguage } from "@/lib
 import { ModuleLanguageToggle } from "@/components/ui/module-language-toggle";
 import { useSpeech } from "@/lib/speech/use-speech";
 import { useLockBodyScroll } from "@/lib/use-lock-body-scroll";
+import { RecapQuizCard } from "@/components/lesson/recap-quiz-card";
 import { 
   ArrowLeft, 
   CheckCircle2, 
@@ -69,6 +70,7 @@ function LessonDetailContent() {
   });
   const [justCompleted, setJustCompleted] = useState(false);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+  const [visitedSlides, setVisitedSlides] = useState<Set<number>>(() => new Set([0]));
   const [zoomedImage, setZoomedImage] = useState<{ src: string; alt?: string; caption?: string } | null>(null);
   const [imageScale, setImageScale] = useState(1);
   const [imagePan, setImagePan] = useState({ x: 0, y: 0 });
@@ -91,8 +93,18 @@ function LessonDetailContent() {
 
   useEffect(() => {
     setActiveSlideIndex(0);
+    setVisitedSlides(new Set([0]));
     setJustCompleted(false);
   }, [lessonId]);
+
+  useEffect(() => {
+    setVisitedSlides((prev) => {
+      if (prev.has(activeSlideIndex)) return prev;
+      const next = new Set(prev);
+      next.add(activeSlideIndex);
+      return next;
+    });
+  }, [activeSlideIndex]);
 
   useEffect(() => {
     if (!isOptionsOpen) return;
@@ -627,6 +639,154 @@ function LessonDetailContent() {
           </div>
         )}
 
+        {/* Visual-First Canva Slide & Video Presentation Deck */}
+        {activeSlide ? (
+          <div className="bg-white border border-gray-200 p-5 sm:p-6 space-y-3 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold text-gray-600 border-b border-gray-200 pb-2">
+              <span className="uppercase text-[#E4002B]">
+                {lang === "tl" ? "Opisyal na Gabay at Demonstrasyon" : "Official Deck Visual References & Demonstrations"}
+              </span>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="bg-slate-100 border border-slate-300 text-slate-700 px-2 py-0.5 text-[11px] font-mono">
+                  {lang === "tl"
+                    ? `Natapos: ${Math.min(visitedSlides.size, slides.length)}/${slides.length}`
+                    : `Viewed ${Math.min(visitedSlides.size, slides.length)} of ${slides.length} slides`}
+                </span>
+                <span className="text-gray-500">
+                  {lang === "tl" ? `Slide ${safeSlideIndex + 1} sa ${slides.length}` : `Slide ${safeSlideIndex + 1} of ${slides.length}`}
+                  {localizedLesson.deckSlideRef ? ` • ${localizedLesson.deckSlideRef}` : ""}
+                </span>
+              </div>
+            </div>
+
+            <div className="border border-gray-300 bg-white p-3 space-y-3 shadow-sm">
+              {/* Slide Toolbar */}
+              <div className="flex items-center justify-between gap-2">
+                <span className="flex items-center text-[11px] font-mono font-bold">
+                  {activeSlide.src.endsWith(".mp4") ? (
+                    <>
+                      <Video className="w-3.5 h-3.5 text-blue-600 mr-1.5" />
+                      <span className="bg-blue-600 text-white px-2 py-0.5 rounded uppercase text-[10px]">
+                        ▶ Video Walkthrough
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <FileImage className="w-3.5 h-3.5 text-gray-500 mr-1.5" />
+                      <span className="text-gray-600 uppercase">
+                        {lang === "tl" ? `Larawan ${safeSlideIndex + 1}` : `Visual Reference ${safeSlideIndex + 1}`}
+                      </span>
+                    </>
+                  )}
+                </span>
+
+                {slides.length > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
+                      disabled={safeSlideIndex === 0}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-800 rounded disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      <ChevronLeft className="w-3.5 h-3.5" />
+                      <span>{lang === "tl" ? "Nakaraan" : "Prev"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveSlideIndex((i) => Math.min(slides.length - 1, i + 1))}
+                      disabled={safeSlideIndex >= slides.length - 1}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-gray-800 bg-gray-900 hover:bg-gray-800 text-white rounded disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                      <span>{lang === "tl" ? "Susunod" : "Next"}</span>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Active Slide Frame */}
+              <div className="overflow-hidden bg-black border border-gray-300 flex items-center justify-center">
+                {activeSlide.src.endsWith(".mp4") ? (
+                  <video
+                    key={activeSlide.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    className="w-full max-h-[460px] bg-black"
+                    src={activeSlide.src}
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                ) : (
+                  <div
+                    onClick={() => openLightbox(activeSlide)}
+                    className="relative group cursor-zoom-in w-full flex items-center justify-center bg-gray-950"
+                    title="Click to view enlarged image"
+                  >
+                    <img
+                      src={activeSlide.src}
+                      alt={activeSlide.alt}
+                      draggable={false}
+                      onDragStart={(e) => e.preventDefault()}
+                      className="w-full h-auto object-contain max-h-[460px] transition-transform duration-200 group-hover:scale-[1.01] select-none"
+                    />
+                    <div className="absolute top-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-1 rounded flex items-center space-x-1 opacity-85 group-hover:opacity-100 transition-opacity">
+                      <Maximize2 className="w-3 h-3" />
+                      <span>{lang === "tl" ? "Palakihin" : "Enlarge"}</span>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Slide Caption */}
+              <p className="text-xs sm:text-sm text-gray-800 font-sans text-center pt-1 font-semibold">
+                {activeSlide.caption}
+              </p>
+
+              {/* Quick Slide Jump Pills */}
+              {slides.length > 1 && (
+                <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2 border-t border-gray-200">
+                  {slides.map((s, idx) => {
+                    const isVid = s.src.endsWith(".mp4");
+                    const isActive = idx === safeSlideIndex;
+                    const isSeen = visitedSlides.has(idx);
+                    return (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setActiveSlideIndex(idx)}
+                        className={`px-2.5 py-1 text-[11px] font-bold rounded border transition-colors cursor-pointer inline-flex items-center gap-1 ${
+                          isActive
+                            ? isVid
+                              ? "bg-blue-700 text-white border-blue-800"
+                              : "bg-[#E4002B] text-white border-[#E4002B]"
+                            : isVid
+                            ? "bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100"
+                            : isSeen
+                            ? "bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:bg-emerald-100"
+                            : "bg-gray-50 text-gray-700 border-gray-300 hover:bg-gray-100"
+                        }`}
+                      >
+                        {isVid && <Video className="w-3 h-3" />}
+                        <span>{isVid ? "▶ Video" : `${idx + 1}`}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="border border-dashed border-gray-300 bg-gray-50 p-6 text-center space-y-2">
+            <div className="text-xs font-mono font-bold text-gray-500 uppercase">
+              Visual Reference Placeholder: {currentLesson.deckSlideRef}
+            </div>
+            <p className="text-xs text-gray-400 max-w-md mx-auto">
+              Terminal layout and procedure screenshots correspond to {currentLesson.deckSlideRef} in the official cashier training deck.
+            </p>
+          </div>
+        )}
+
         {/* Ordered Step-by-Step Instructions */}
         <div className="bg-white border border-gray-200 p-6 sm:p-8 space-y-6">
           <h2 className="text-lg font-bold text-gray-900 uppercase tracking-tight border-b pb-2">
@@ -645,139 +805,16 @@ function LessonDetailContent() {
               </div>
             ))}
           </div>
-
-          {/* PowerPoint-Style Interactive Slide Viewer */}
-          {activeSlide ? (
-            <div className="space-y-3 pt-2">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold text-gray-600 border-b border-gray-200 pb-2">
-                <span className="uppercase text-[#E4002B]">
-                  {lang === "tl" ? "Opisyal na Gabay at Demonstrasyon" : "Official Deck Visual References & Demonstrations"}
-                </span>
-                <span className="text-gray-500">
-                  {lang === "tl" ? `Slide ${safeSlideIndex + 1} sa ${slides.length}` : `Slide ${safeSlideIndex + 1} of ${slides.length}`}
-                  {localizedLesson.deckSlideRef ? ` • ${localizedLesson.deckSlideRef}` : ""}
-                </span>
-              </div>
-
-              <div className="border border-gray-300 bg-white p-3 space-y-3 shadow-sm">
-                {/* Slide Toolbar */}
-                <div className="flex items-center justify-between gap-2">
-                  <span className="flex items-center text-[11px] font-mono font-bold">
-                    {activeSlide.src.endsWith(".mp4") ? (
-                      <>
-                        <Video className="w-3.5 h-3.5 text-blue-600 mr-1.5" />
-                        <span className="text-blue-700 uppercase">Video Walkthrough</span>
-                      </>
-                    ) : (
-                      <>
-                        <FileImage className="w-3.5 h-3.5 text-gray-500 mr-1.5" />
-                        <span className="text-gray-600 uppercase">
-                          {lang === "tl" ? `Larawan ${safeSlideIndex + 1}` : `Visual Reference ${safeSlideIndex + 1}`}
-                        </span>
-                      </>
-                    )}
-                  </span>
-
-                  {slides.length > 1 && (
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setActiveSlideIndex((i) => Math.max(0, i - 1))}
-                        disabled={safeSlideIndex === 0}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-gray-300 bg-gray-50 hover:bg-gray-100 text-gray-800 rounded disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                      >
-                        <ChevronLeft className="w-3.5 h-3.5" />
-                        <span>{lang === "tl" ? "Nakaraan" : "Prev"}</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveSlideIndex((i) => Math.min(slides.length - 1, i + 1))}
-                        disabled={safeSlideIndex >= slides.length - 1}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold border border-gray-800 bg-gray-900 hover:bg-gray-800 text-white rounded disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                      >
-                        <span>{lang === "tl" ? "Susunod" : "Next"}</span>
-                        <ChevronRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {/* Active Slide Frame */}
-                <div className="overflow-hidden bg-black border border-gray-300 flex items-center justify-center">
-                  {activeSlide.src.endsWith(".mp4") ? (
-                    <video
-                      key={activeSlide.src}
-                      controls
-                      playsInline
-                      preload="metadata"
-                      className="w-full max-h-[460px] bg-black"
-                      src={activeSlide.src}
-                    >
-                      Your browser does not support the video tag.
-                    </video>
-                  ) : (
-                    <div
-                      onClick={() => openLightbox(activeSlide)}
-                      className="relative group cursor-zoom-in w-full flex items-center justify-center bg-gray-950"
-                      title="Click to view enlarged image"
-                    >
-                      <img
-                        src={activeSlide.src}
-                        alt={activeSlide.alt}
-                        draggable={false}
-                        onDragStart={(e) => e.preventDefault()}
-                        className="w-full h-auto object-contain max-h-[460px] transition-transform duration-200 group-hover:scale-[1.01] select-none"
-                      />
-                      <div className="absolute top-2 right-2 bg-black/75 text-white text-[10px] font-bold px-2 py-1 rounded flex items-center space-x-1 opacity-85 group-hover:opacity-100 transition-opacity">
-                        <Maximize2 className="w-3 h-3" />
-                        <span>{lang === "tl" ? "Palakihin" : "Enlarge"}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-
-                {/* Slide Caption */}
-                <p className="text-xs sm:text-sm text-gray-800 font-sans text-center pt-1 font-semibold">
-                  {activeSlide.caption}
-                </p>
-
-                {/* Quick Slide Jump Pills */}
-                {slides.length > 1 && (
-                  <div className="flex flex-wrap items-center justify-center gap-1.5 pt-2 border-t border-gray-200">
-                    {slides.map((s, idx) => {
-                      const isVid = s.src.endsWith(".mp4");
-                      const isActive = idx === safeSlideIndex;
-                      return (
-                        <button
-                          key={idx}
-                          type="button"
-                          onClick={() => setActiveSlideIndex(idx)}
-                          className={`px-2.5 py-1 text-[11px] font-bold rounded border transition-colors cursor-pointer inline-flex items-center gap-1 ${
-                            isActive
-                              ? "bg-[#E4002B] text-white border-[#E4002B]"
-                              : "bg-gray-50 text-gray-700 border-gray-300 hover:bg-gray-100"
-                          }`}
-                        >
-                          {isVid && <Video className="w-3 h-3" />}
-                          <span>{isVid ? `Video` : `${idx + 1}`}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </div>
-          ) : (
-            <div className="border border-dashed border-gray-300 bg-gray-50 p-6 text-center space-y-2">
-              <div className="text-xs font-mono font-bold text-gray-500 uppercase">
-                Visual Reference Placeholder: {currentLesson.deckSlideRef}
-              </div>
-              <p className="text-xs text-gray-400 max-w-md mx-auto">
-                Terminal layout and procedure screenshots correspond to {currentLesson.deckSlideRef} in the official cashier training deck.
-              </p>
-            </div>
-          )}
         </div>
+
+        {/* Canva Quick F-Key Recap Check */}
+        {currentLesson.recapQuestions && currentLesson.recapQuestions.length > 0 && (
+          <RecapQuizCard
+            questions={currentLesson.recapQuestions}
+            lessonId={currentLesson.id}
+            lang={lang}
+          />
+        )}
 
         {/* Sticky Clear Next-Step Action Bar */}
         <div className="sticky bottom-0 z-20 bg-white border-t-2 sm:border-2 border-gray-300 shadow-lg px-3 py-2.5 sm:p-4 pb-[calc(0.625rem+env(safe-area-inset-bottom))] sm:pb-4 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2 sm:gap-3">

@@ -587,7 +587,7 @@ export default function DashboardPage() {
                     className="border-amber-400/40 text-amber-200 bg-amber-400/10 font-semibold flex items-center space-x-1 text-xs"
                   >
                     <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-                    <span>15-Minute Time Limit</span>
+                    <span>20-Minute Time Limit</span>
                   </Badge>
                 </div>
                 <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
