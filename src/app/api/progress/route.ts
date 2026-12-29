@@ -79,8 +79,37 @@ export async function POST(request: NextRequest) {
     }
     const userId = session.user.id;
 
-    const completedLessons = JSON.stringify(body.completedLessons || []);
-    const completedModules = JSON.stringify(body.completedModules || []);
+    const incomingLessons: string[] = Array.isArray(body.completedLessons)
+      ? body.completedLessons
+      : [];
+    const incomingModules: string[] = Array.isArray(body.completedModules)
+      ? body.completedModules
+      : [];
+
+    // Monotonic union with existing DB progress so concurrent/older POSTs never drop completions
+    const existingRows = await query<any[]>(
+      "SELECT completed_lessons, completed_modules FROM user_progress WHERE user_id = ?",
+      [userId]
+    );
+    let existingLessons: string[] = [];
+    let existingModules: string[] = [];
+    if (existingRows && existingRows.length > 0) {
+      try {
+        existingLessons = JSON.parse(existingRows[0].completed_lessons || "[]");
+      } catch {
+        existingLessons = [];
+      }
+      try {
+        existingModules = JSON.parse(existingRows[0].completed_modules || "[]");
+      } catch {
+        existingModules = [];
+      }
+    }
+    const mergedLessons = Array.from(new Set([...existingLessons, ...incomingLessons]));
+    const mergedModules = Array.from(new Set([...existingModules, ...incomingModules]));
+
+    const completedLessons = JSON.stringify(mergedLessons);
+    const completedModules = JSON.stringify(mergedModules);
     const lastActiveLessonId = body.lastActiveLessonId || null;
     const lastActiveModuleId = body.lastActiveModuleId || null;
     const certDate = toMysqlDate(body.certificationCompletedAt);
@@ -109,9 +138,9 @@ export async function POST(request: NextRequest) {
     );
 
     // Normalized Lesson Completions
-    if (Array.isArray(body.completedLessons)) {
-      for (const item of body.completedLessons) {
-        const lessonId = typeof item === "string" ? item : item?.lessonId;
+    if (mergedLessons.length > 0) {
+      for (const item of mergedLessons) {
+        const lessonId = typeof item === "string" ? item : (item as any)?.lessonId;
         if (lessonId) {
           const parts = lessonId.replace("les-", "").split("-");
           const modNum = parts[0] || "1";

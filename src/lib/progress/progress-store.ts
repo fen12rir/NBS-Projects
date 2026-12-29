@@ -1,4 +1,5 @@
 import { TRAINING_MODULES } from "@/data/modules";
+import { getScenarioForLesson } from "@/data/scenarios";
 
 export interface AttemptRecord {
   id: string;
@@ -122,29 +123,62 @@ export function computeCompletedModules(completedLessons: string[]): string[] {
   return completed;
 }
 
+let pendingSyncPromise: Promise<void> | null = null;
+
+function derivePassedLessonIds(attempts: AttemptRecord[]): string[] {
+  if (!Array.isArray(attempts) || attempts.length === 0) return [];
+  const passedScenarioIds = new Set(
+    attempts.filter((a) => a.passed).map((a) => a.scenarioId)
+  );
+  const derived: string[] = [];
+  for (const mod of TRAINING_MODULES) {
+    for (const lesson of mod.lessons) {
+      const scen = getScenarioForLesson(lesson.id);
+      if (scen && passedScenarioIds.has(scen.id)) {
+        derived.push(lesson.id);
+      }
+    }
+  }
+  return derived;
+}
+
 async function syncToMariaDb(progress: UserProgress, newAttempt?: AttemptRecord): Promise<void> {
   if (typeof window === "undefined") return;
-  try {
-    const userId = progress.userId || getActiveUserId();
-    if (!userId || userId === "anonymous" || userId.startsWith("demo-")) return;
-    await fetch("/api/progress", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        userId,
-        completedLessons: progress.completedLessons,
-        completedModules: progress.completedModules,
-        lastActiveLessonId: progress.lastActiveLessonId,
-        lastActiveModuleId: progress.lastActiveModuleId,
-        certificationCompletedAt: progress.certificationCompletedAt,
-        certificateId: progress.certificateId,
-        scenarioAttempts: progress.scenarioAttempts,
-        newAttempt,
-      }),
+  const userId = progress.userId || getActiveUserId();
+  if (!userId || userId === "anonymous" || userId.startsWith("demo-")) return;
+
+  const previous = pendingSyncPromise || Promise.resolve();
+  const next = previous
+    .catch(() => {})
+    .then(async () => {
+      try {
+        await fetch("/api/progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId,
+            completedLessons: progress.completedLessons,
+            completedModules: progress.completedModules,
+            lastActiveLessonId: progress.lastActiveLessonId,
+            lastActiveModuleId: progress.lastActiveModuleId,
+            certificationCompletedAt: progress.certificationCompletedAt,
+            certificateId: progress.certificateId,
+            scenarioAttempts: progress.scenarioAttempts,
+            newAttempt,
+          }),
+        });
+      } catch {
+        // Background Sync Fallback
+      }
     });
-  } catch {
-    // Background Sync Fallback
-  }
+
+  pendingSyncPromise = next;
+  next.finally(() => {
+    if (pendingSyncPromise === next) {
+      pendingSyncPromise = null;
+    }
+  });
+  return next;
 }
 
 export async function fetchProgressFromMariaDb(): Promise<UserProgress | null> {
@@ -155,16 +189,25 @@ export async function fetchProgressFromMariaDb(): Promise<UserProgress | null> {
     if (!userId || userId === "anonymous" || userId.startsWith("demo-")) {
       return getLocalProgress();
     }
+    // Wait for any in-flight save so navigation right after practice reads committed state
+    if (pendingSyncPromise) {
+      try {
+        await pendingSyncPromise;
+      } catch {}
+    }
     const url = `/api/progress?userId=${encodeURIComponent(userId)}`;
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) return null;
     const data = await res.json();
     if (data && Array.isArray(data.completedLessons)) {
-      const serverLessons: string[] = data.completedLessons || [];
-      const serverModules = computeCompletedModules(serverLessons);
       const serverAttempts: AttemptRecord[] = Array.isArray(data.scenarioAttempts)
         ? data.scenarioAttempts
         : [];
+      const derivedLessons = derivePassedLessonIds(serverAttempts);
+      const serverLessons: string[] = Array.from(
+        new Set([...(data.completedLessons || []), ...derivedLessons])
+      );
+      const serverModules = computeCompletedModules(serverLessons);
       const serverProgress: UserProgress = addCertificationCompletionDate({
         userId,
         completedLessons: serverLessons,
@@ -177,8 +220,10 @@ export async function fetchProgressFromMariaDb(): Promise<UserProgress | null> {
       });
       localStorage.setItem(getStorageKey(userId), JSON.stringify(serverProgress));
       window.dispatchEvent(new Event("nbs_progress_updated"));
-      // Sync Newly Unlocked Certification
+      // Sync Newly Reconciled Lessons or Certification
+      const addedDerivedLessons = serverLessons.length > (data.completedLessons?.length || 0);
       if (
+        addedDerivedLessons ||
         (!data.certificationCompletedAt && serverProgress.certificationCompletedAt) ||
         (!data.certificateId && serverProgress.certificateId)
       ) {
@@ -255,12 +300,24 @@ export function markLessonAsCompleted(lessonId: string, moduleId: string): UserP
   return updated;
 }
 
-export function recordScenarioAttempt(attempt: AttemptRecord): UserProgress {
+export function recordScenarioAttempt(
+  attempt: AttemptRecord,
+  completedLesson?: { lessonId: string; moduleId: string }
+): UserProgress {
   const current = getLocalProgress();
   const scenarioAttempts = [attempt, ...current.scenarioAttempts];
+  const completedLessons = completedLesson
+    ? Array.from(new Set([...current.completedLessons, completedLesson.lessonId]))
+    : current.completedLessons;
+  const autoModules = computeCompletedModules(completedLessons);
+  const completedModules = Array.from(new Set([...current.completedModules, ...autoModules]));
   const updated = addCertificationCompletionDate({
     ...current,
+    completedLessons,
+    completedModules,
     scenarioAttempts,
+    lastActiveLessonId: completedLesson?.lessonId ?? current.lastActiveLessonId,
+    lastActiveModuleId: completedLesson?.moduleId ?? current.lastActiveModuleId,
   });
   saveLocalProgress(updated, attempt);
   return updated;
@@ -273,8 +330,15 @@ export function isModuleLessonsCompleted(
 ): boolean {
   const mod = TRAINING_MODULES.find((m) => m.id === moduleId);
   if (!mod || mod.lessons.length === 0) return true;
-  if (!progress?.completedLessons) return false;
-  return mod.lessons.every((l) => progress.completedLessons.includes(l.id));
+  const completedLessons = progress?.completedLessons || [];
+  const passedScenarioIds = new Set(
+    (progress?.scenarioAttempts || []).filter((a) => a.passed).map((a) => a.scenarioId)
+  );
+  return mod.lessons.every((l) => {
+    if (completedLessons.includes(l.id)) return true;
+    const scen = getScenarioForLesson(l.id);
+    return Boolean(scen && passedScenarioIds.has(scen.id));
+  });
 }
 
 export function hasPassedModuleAssessment(

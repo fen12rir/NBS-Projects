@@ -75,7 +75,7 @@ import {
   getScenarioById 
 } from "@/data/scenarios";
 import { TRAINING_MODULES } from "@/data/modules";
-import { recordScenarioAttempt, markLessonAsCompleted } from "@/lib/progress/progress-store";
+import { recordScenarioAttempt } from "@/lib/progress/progress-store";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -1470,22 +1470,24 @@ function SimulatorContent() {
       const passed = !timedOut && score >= activeScenario.passingScore;
       const attemptId = `attempt-${Date.now()}`;
       setCompletedAttemptId(attemptId);
-      recordScenarioAttempt({
-        id: attemptId,
-        scenarioId: activeScenario.id,
-        scenarioTitle: activeScenario.title,
-        timestamp: new Date().toISOString(),
-        score,
-        passed,
-        stepsCompleted: currentStepIndex,
-        totalSteps: activeScenario.steps.length,
-        mistakes,
-        hintsUsed,
-        timeSpentSeconds: timeSpent,
-      });
-      if (passed && isLessonSpecific && targetLessonId && targetModuleId) {
-        markLessonAsCompleted(targetLessonId, targetModuleId);
-      }
+      recordScenarioAttempt(
+        {
+          id: attemptId,
+          scenarioId: activeScenario.id,
+          scenarioTitle: activeScenario.title,
+          timestamp: new Date().toISOString(),
+          score,
+          passed,
+          stepsCompleted: currentStepIndex,
+          totalSteps: activeScenario.steps.length,
+          mistakes,
+          hintsUsed,
+          timeSpentSeconds: timeSpent,
+        },
+        passed && isLessonSpecific && targetLessonId && targetModuleId
+          ? { lessonId: targetLessonId, moduleId: targetModuleId }
+          : undefined
+      );
     }
   }, [
     isExamCompleted,
